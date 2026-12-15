@@ -179,3 +179,10 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+
+# 项目工作区（下载的源文、基线、脚本输出，不入库）
+.work/
+.mimosa/
+
+# Rust 构建产物
+tools/**/target/
