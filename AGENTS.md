@@ -50,7 +50,7 @@
 - 禁止 HTML：正文、表格、图片、提示块一律使用 Markdown；不得出现 `<div>`、`<table>`、`<img>`、`<span>` 等标签。
 - 提示块使用 `>` 引用，关键词加粗，如 `> **注意：** …`；对应原文的 Note/Important/Warning。
 - 表格使用 GFM 管道表，分隔行与表头对齐；单元格内不得换行。
-- 代码块使用围栏；能判断语言时使用 `sh`、`c`、`ini` 等；禁止使用 `text` 作为围栏标记。
+- 代码块使用围栏；能判断语言时使用 `sh`、`c`、`ini` 等；禁止使用 `text` 作为围栏标记。驱动名、软件名、参数清单等非代码内容应转为 GFM 列表，不放入代码块。
 - 代码块内的命令、配置、输出不得改动；英文注释翻译为中文，保持缩进与行数。
 - 命令行前缀：`#` 表示 root，`$` 表示普通用户；不使用 `sudo`。
 - 路径与 IP：正文中的路径（如 `/etc/rc.conf`）与 IP 使用加粗，不用反引号；命令、选项、参数、变量使用行内代码。
@@ -79,7 +79,7 @@
 
 - 技术文档语体，简洁、准确、可操作；避免机翻腔、欧化长句、无必要的被动句。
 - 保留原文的警告、限制条件与前提，不得弱化或省略。
-- 原文的错误、过时信息与死链不静默改写；用译者注说明。
+- 原文的错误、过时信息与死链保留原样；用译者注说明正确值或现状。
 
 ## 翻译工作流
 
@@ -120,8 +120,8 @@
 | `mulu.yml` | `SUMMARY.md` 变更 | 复制 `SUMMARY.md` → `mu-lu.md` |
 | `markdown-lint2.yml` | push/PR | markdownlint 检查 |
 | `file-name-check.yml` | push/PR | 检查 `SUMMARY.md` 引用文件存在 |
-| `md-padding.yml` | 待补 | CJK 与英文/数字间补空格 |
-| `links.yml` | 待补 | lychee 死链检查 |
+| `md-padding.yml` | push/PR | AutoCorrect 与 `md-padding` 检查 CJK 空格和 Markdown 格式 |
+| 本地链接 | 手动 | `sync-dfly-docs check` 校验站内相对链接、图片与 SUMMARY 覆盖；不检查外部 URL |
 
 ## 维护
 

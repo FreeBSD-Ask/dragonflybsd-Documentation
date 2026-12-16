@@ -67,3 +67,10 @@
 - 复核上游 `ikiwiki.git`：HEAD 为 `d0b0e77dc8eb05208fb1f3149c065cd79ee860c9`，较 `748c2b8` 仅涉及 `HowToManageThisSite`、`sandbox`、`local.css`、`favicon.ico` 与 `robots.txt`，均不在 107 页翻译范围，页面正文无变化。
 - 版本钉更新至 `d0b0e77dc8eb05208fb1f3149c065cd79ee860c9`，同步记录写入 `en/SOURCE.md`。
 - 按“保留原文并加注”规则回退 `Configuration` 的 `dc1`、`kern.maxfile` 与 mbuf 算式三处更正，原文写法保留，译者注给出正确值。
+
+### 围栏化与 CI 调整
+
+- 启动全仓库代码块围栏化与代码注释翻译，按页推进，进度记录在 `.work/fencepass/progress.tsv`。
+- 新增 `.github/workflows/md-padding.yml`：使用 `huacnlee/autocorrect-action`（固定 SHA）与 `md-padding@1.10.0` 双重检查 CJK 空格与 Markdown 格式。
+- 不新增外链检查工作流；站内链接与图片继续由 `sync-dfly-docs check` 校验，外部链接保持上游原样。
+- 更新 `AGENTS.md`：非代码清单转 GFM 列表；源文错误保留原文并加注。
