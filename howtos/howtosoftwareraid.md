@@ -1,22 +1,22 @@
 # 如何使用 DragonFlyBSD 与 natacontrol 设置简易软件 RAID
 
-# 场景
+## 场景
 
 我运行的是 2.11-DEVELOPMENT DragonFly 64 位，i5 Core，Intel® Server-Mainboard S1200BT，8GB RAM。主系统位于两块 500GB 磁盘组成的 RAID1 镜像上。
 
 我想把 dfBSD 用作公司的重要备份文件服务器。我还找到一块旧的（用得不多）Dawi 控制器（带 Silicon 的 SiL 芯片），有 4 个 SATA 端口，想用它来做备份文件服务器。
 
-## 目标
+### 目标
 
 在已运行的系统上，我想添加一个廉价的小型磁盘池，保存关键任务数据。容错比速度更重要。因此这里展示使用 natacontrol(8) 设置软件 RAID 有多容易。
 
-# 前置步骤
+## 前置步骤
 
-## 不要在 BIOS 中配置 SATA 适配器
+### 不要在 BIOS 中配置 SATA 适配器
 
 请确保适配器未配置（BIOS 之后、dfBSD 启动之前）为 RAID——只需把磁盘单独暴露给 DragonFly。我们将设置软件 RAID。
 
-## 识别磁盘
+### 识别磁盘
 
 启动系统后，请检查将要使用的适配器是否被正确找到。
 
@@ -24,7 +24,7 @@ dmesg 显示：
 
     atapci1: <SiI 3114 SATA150 controller> port 0xe100-0xe10f,0xe110-0xe113,0xe120-0xe127,0xe130-0xe133,0xe140-0xe147 mem 0xfe4a1000-0xfe4a13ff irq 21 at device 0.0 on pci1
 
-### 让 natacontrol 查找可能的驱动器
+#### 让 natacontrol 查找可能的驱动器
 
     su-4.2# natacontrol list
     ATA channel 2:
@@ -54,7 +54,7 @@ dmesg 显示：
 
 完美，它们在这里：ad8 .. ad14 ![:-)](../assets/smileys/smile.png)
 
-#### 找不到磁盘？
+##### 找不到磁盘？
 
 但你在 dmesg 消息中看到控制器了吗？首先，natacontrol 可能因为 ATA 通道未附加而找不到它们。那么先附加它！可以用以下命令操作通道：
 
@@ -77,7 +77,7 @@ dmesg 显示：
 
 或例如 devattr -d ad\*
 
-## 选择合适的 RAID
+### 选择合适的 RAID
 
 你可以在互联网上查找各种 RAID 计算器。一个非常有帮助的通用信息页面是：
 
@@ -97,7 +97,7 @@ https://www.icc-usa.com/raid-calculator/
 
 由于我只有 4 块 1TB 磁盘，我认为如上所述 RAID0+1 是最佳方案。
 
-# 创建阵列
+## 创建阵列
 
 让我们进入实际练习，用一条简单命令设置 RAID：
 
@@ -121,33 +121,33 @@ https://www.icc-usa.com/raid-calculator/
 
 呀，看起来不错 ![;-)](../assets/smileys/smile4.png)
 
-## 配置 RAID
+### 配置 RAID
 
 该设置允许你的磁盘与计算机上可能安装的其他操作系统正确配合，且不会混淆其他操作系统的 fdisk 工具。建议在新磁盘安装时使用此方法。
 
 接下来是常规操作：
 
-### 用 fdisk 初始化新的伪磁盘 ar1
+#### 用 fdisk 初始化新的伪磁盘 ar1
 
     fdisk -BI /dev/ar1
 
-### 编辑 disklabel
+#### 编辑 disklabel
 
     # 打标签
     disklabel64 -B -w -r /dev/ar1s1 auto
     # 编辑刚创建的 disklabel 并添加分区。本例中，取消 a 切片注释并把 4.2BSD 替换为 HAMMER 非常合适 ;-)
     disklabel64 -e ar1s1
 
-### 用 HAMMER 格式化
+#### 用 HAMMER 格式化
 
     newfs_hammer -L DATA /dev/ar1s1a
 
-### 挂载并设置 fstab
+#### 挂载并设置 fstab
 
     mkdir /mnt/data
     vi /etc/fstab               # 把适当条目加入 `/etc/fstab`
     mount /mnt/data
 
-# 重启并开心！![:-)](../assets/smileys/smile.png)
+## 重启并开心！![:-)](../assets/smileys/smile.png)
 
     shutdown -r now

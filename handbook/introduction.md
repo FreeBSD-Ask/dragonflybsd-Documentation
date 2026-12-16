@@ -36,7 +36,7 @@ DragonFly 是一个面向 AMD64（x86_64）架构的、[基于 4.4BSD-Lite](http
 
 DragonFly 的用途真正只受你的想象力限制。从软件开发到工厂自动化，从库存控制到远程卫星天线的方位校正；凡是能用商业 UNIX 产品完成的事情，DragonFly 多半也能完成！DragonFly 还显著受益于世界各地研究中心与大学开发的数千个高质量应用，这些应用通常几乎免费甚至完全免费。商业应用也可用，并且每天都在增多。
 
-由于 DragonFly 自身的源代码通常是可获得的，系统也可以针对特殊应用或项目进行几乎闻所未闻程度的定制，而且方式往往是大多数主要商业厂商的操作系统无法做到的。以下是人们目前使用 DragonFly 的一些应用示例：
+由于 DragonFly 自身的源代码通常是可获得的，系统也可以针对特殊应用或项目进行定制，达到几乎闻所未闻的程度，而且方式往往是大多数主要商业厂商的操作系统无法做到的。以下是人们目前使用 DragonFly 的一些应用示例：
 
 DragonFly 内置的健壮 TCP/IP 网络功能，使其成为各种互联网服务的理想平台，例如：
 
@@ -78,7 +78,7 @@ DragonFly 可通过匿名 FTP 或 GIT 获取。有关获取 DragonFly 的更多�
 
 ### DragonFly 简史
 
-FreeBSD 的开发者之一 Matthew Dillon 对 FreeBSD 项目 5 发行版的方向越来越不满。FreeBSD 5 发行版多次延期，并且与此前的 FreeBSD 发行版相比存在性能问题。DragonFly 于 2003 年 6 月发布。代码库取自 FreeBSD 4.8 发行版，该版本提供了更好的性能与更完整的功能。此后，在 Matt Dillon 与一群开发者的努力下，开发进展非常迅速，修复了长期存在的 BSD 缺陷，并使新的 DragonFly 系统现代化。
+FreeBSD 的开发者之一 Matthew Dillon 对 FreeBSD 项目 5 发行版的方向越来越不满。FreeBSD 5 发行版多次延期，并且与此前的 FreeBSD 发行版相比存在性能问题。DragonFly 于 2003 年 6 月公布。代码库取自 FreeBSD 4.8 发行版，该版本提供了更好的性能与更完整的功能。此后，在 Matt Dillon 与一群开发者的努力下，开发进展非常迅速，修复了长期存在的 BSD 缺陷，并使新的 DragonFly 系统现代化。
 
 ### DragonFly 项目目标
 

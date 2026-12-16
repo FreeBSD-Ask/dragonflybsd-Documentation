@@ -1,14 +1,14 @@
 # 如何将 VMware 磁盘迁移到 VirtualBox
 
-# 场景
+## 场景
 
 我此前在 Windows XP 宿主机的 VMware Workstation 6.5 中安装了 DragonFly BSD。后来升级到 Windows 7，并决定使用 VirtualBox 4.04。我安装了 VirtualBox 4.04，但需要一种把 DragonFly BSD 客户机迁移到 VirtualBox 的方法。幸运的是，把 VMware VMDK 镜像迁移到 VirtualBox 相当简单。只需打开 VirtualBox，在存储设置中搜索磁盘镜像，选择要导入的主 VMDK 镜像。但我的问题从这里开始，这也是把 VMware 磁盘迁移到 VirtualBox，或在服务器之间迁移磁盘的解决方案。我要感谢邮件列表中所有帮助我解决这个问题的人。你可以搜索 2011 年 2 月 20 日至 24 日的邮件存档找到这些邮件。
 
-# 用新导入的磁盘镜像启动 VirtualBox
+## 用新导入的磁盘镜像启动 VirtualBox
 
 做了一些小的配置更改后，我启动了 VirtualBox 中的 DragonFly BSD 客户机。进入常规的 F1 启动菜单并选择默认启动。我的问题从这里开始。片刻之后，我遇到错误消息：`Mounting root from hammer:serno/000000000000000000001.s1d tryroot serno/0000000000000000000001.s1d no disk named 'serno/00000000000000000000001.s1d' hammer_mountroot: can't find devvp boot mount failed: 6`，然后只剩 mountroot 提示符。我尝试了 hammer:ad0s1、hammer:ad0s1a、hammer:ad0s1d 以及 ad0s1，都无济于事。我也试过 ufs:ad0s1a，但只是得到另一个错误。于是我把问题发布到 users@crater.dragonflybsd.org。很快得到帮助，有人建议我使用 Live DragonFlyBSD ISO 挂载磁盘。
 
-# 找到问题并让系统重新启动
+## 找到问题并让系统重新启动
 
 用 DragonFlyBSD ISO 启动后，我可以以 root 登录。以下是我所做的。我执行 `ls -l /dev/serno/*`、`ls -l /dev/ad*`，并记下 /dev/serno/ 与 /dev/ad* 下可用的设备。然后用 `mount_hammer /dev/ad0s1d /mnt` 与 `mount -t ufs /dev/ad0s1a /mnt/boot` 挂载设备，并用 `cat` 检查 /etc/fstab 与 /boot/loader.conf。我的旧 /etc/fstab 如下：
 

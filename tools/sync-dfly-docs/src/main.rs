@@ -42,8 +42,11 @@ fn main() {
         "fetch-images" => fetch_images(&root),
         "export" => export(&root),
         "check" => check(&root),
+        "normalize" => normalize(&root, args.iter().any(|a| a == "--apply")),
         _ => {
-            eprintln!("用法：sync-dfly-docs <prepare|fetch-images|check> [--root <仓库根目录>]");
+            eprintln!(
+                "用法：sync-dfly-docs <prepare|fetch-images|export|check|normalize> [--root <仓库根目录>] [--apply]"
+            );
             std::process::exit(2);
         }
     };
@@ -918,6 +921,86 @@ fn export(root: &Path) -> Result<(), String> {
 
 // ---------------------------------------------------------------- 校验
 
+// ---------------------------------------------------------------- 标题规范化
+
+fn heading_level(line: &str) -> Option<usize> {
+    if !line.starts_with('#') {
+        return None;
+    }
+    let level = line.bytes().take_while(|b| *b == b'#').count();
+    if (1..=6).contains(&level) && line.as_bytes().get(level) == Some(&b' ') {
+        Some(level)
+    } else {
+        None
+    }
+}
+
+/// 保留页首 H1，把第二个 H1 及其后的所有标题（含其下级标题）降一级。
+/// 第二个 H1 之前的直属小节标题保持原级；代码围栏内的行不处理。
+fn demote_after_second_h1(text: &str) -> (String, usize) {
+    let mut result = String::new();
+    let mut in_fence = false;
+    let mut h1_seen = 0usize;
+    let mut extra_at: Option<usize> = None;
+    let mut changed = 0usize;
+    for (index, line) in text.lines().enumerate() {
+        let trimmed = line.trim_start();
+        if trimmed.starts_with("```") || trimmed.starts_with("~~~") {
+            in_fence = !in_fence;
+            result.push_str(line);
+            result.push('\n');
+            continue;
+        }
+        if !in_fence {
+            if let Some(level) = heading_level(line) {
+                if level == 1 {
+                    h1_seen += 1;
+                    if h1_seen == 2 {
+                        extra_at = Some(index);
+                    }
+                }
+                if extra_at.is_some_and(|start| index >= start) && level < 6 {
+                    result.push_str(&"#".repeat(level + 1));
+                    result.push_str(&line[level..]);
+                    result.push('\n');
+                    changed += 1;
+                    continue;
+                }
+            }
+        }
+        result.push_str(line);
+        result.push('\n');
+    }
+    (result, changed)
+}
+
+fn normalize(root: &Path, apply: bool) -> Result<(), String> {
+    let pages = load_pages(root)?;
+    let mut total = 0usize;
+    for page in &pages {
+        let path = root.join(&page.out);
+        if !path.is_file() {
+            continue;
+        }
+        let text = fs::read_to_string(&path).map_err(|e| format!("读取 {} 失败：{e}", page.out))?;
+        let (new_text, changed) = demote_after_second_h1(&text);
+        if changed > 0 {
+            println!("{}：调整 {changed} 个标题", page.out);
+            total += changed;
+            if apply {
+                fs::write(&path, new_text)
+                    .map_err(|e| format!("写入 {} 失败：{e}", page.out))?;
+            }
+        }
+    }
+    if apply {
+        println!("已调整 {total} 个标题。");
+    } else {
+        println!("共 {total} 个标题待调整；使用 --apply 写入。");
+    }
+    Ok(())
+}
+
 fn check(root: &Path) -> Result<(), String> {
     let pages = load_pages(root)?;
     let mut known_paths: HashSet<String> = HashSet::new();
@@ -928,10 +1011,17 @@ fn check(root: &Path) -> Result<(), String> {
     let summary_path = root.join("SUMMARY.md");
     let summary = fs::read_to_string(&summary_path).unwrap_or_default();
     let mut summary_targets: HashSet<String> = HashSet::new();
+    let mut summary_titles: HashMap<String, String> = HashMap::new();
     for line in summary.lines() {
         if let Some(link) = markdown_link_target(line) {
             if !link.starts_with("http") && !link.starts_with('#') {
-                summary_targets.insert(link.trim_start_matches("./").to_string());
+                let target = link.trim_start_matches("./").to_string();
+                summary_targets.insert(target.clone());
+                if let (Some(start), Some(end)) = (line.find('['), line.find("](")) {
+                    if start < end {
+                        summary_titles.insert(target, line[start + 1..end].trim().to_string());
+                    }
+                }
             }
         }
     }
@@ -945,9 +1035,38 @@ fn check(root: &Path) -> Result<(), String> {
             continue;
         }
         let text = fs::read_to_string(&path).map_err(|e| format!("读取 {} 失败：{e}", page.out))?;
-        if !text.lines().any(|l| l.starts_with("# ")) {
-            println!("缺少 H1：{}", page.out);
+        let mut in_fence = false;
+        let mut h1_count = 0usize;
+        let mut first_h1: Option<String> = None;
+        for line in text.lines() {
+            let trimmed = line.trim_start();
+            if trimmed.starts_with("```") || trimmed.starts_with("~~~") {
+                in_fence = !in_fence;
+                continue;
+            }
+            if in_fence {
+                continue;
+            }
+            if let Some(level) = heading_level(line) {
+                if level == 1 {
+                    h1_count += 1;
+                    if first_h1.is_none() {
+                        first_h1 = Some(line[2..].trim().to_string());
+                    }
+                }
+            }
+        }
+        if h1_count != 1 {
+            println!("H1 数量为 {h1_count}（应为 1）：{}", page.out);
             problems += 1;
+        }
+        if let Some(title) = first_h1.as_deref() {
+            if let Some(expected) = summary_titles.get(&page.out) {
+                if title != expected {
+                    println!("H1 与 SUMMARY 不一致：{}（H1“{}”，SUMMARY“{}”）", page.out, title, expected);
+                    problems += 1;
+                }
+            }
         }
         if text.contains('「') || text.contains('」') {
             println!("存在直角引号：{}", page.out);
@@ -1058,4 +1177,41 @@ fn markdown_links(text: &str) -> Vec<String> {
         }
     }
     links
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn single_h1_is_unchanged() {
+        let text = "# 标题\n\n## 小节\n\n### 细节\n";
+        let (out, changed) = demote_after_second_h1(text);
+        assert_eq!(out, text);
+        assert_eq!(changed, 0);
+    }
+
+    #[test]
+    fn demotes_second_h1_subtree_only() {
+        let text = "# 标题\n\n## 直属小节\n\n# 第一节\n\n## 子节\n";
+        let (out, changed) = demote_after_second_h1(text);
+        assert_eq!(out, "# 标题\n\n## 直属小节\n\n## 第一节\n\n### 子节\n");
+        assert_eq!(changed, 2);
+    }
+
+    #[test]
+    fn keeps_fenced_code_intact() {
+        let text = "# 标题\n\n# 第一节\n\n```sh\n# 命令\n```\n";
+        let (out, changed) = demote_after_second_h1(text);
+        assert_eq!(out, "# 标题\n\n## 第一节\n\n```sh\n# 命令\n```\n");
+        assert_eq!(changed, 1);
+    }
+
+    #[test]
+    fn never_exceeds_h6() {
+        let text = "# 标题\n\n# 第一节\n\n##### 深节\n\n###### 最深节\n";
+        let (out, changed) = demote_after_second_h1(text);
+        assert_eq!(out, "# 标题\n\n## 第一节\n\n###### 深节\n\n###### 最深节\n");
+        assert_eq!(changed, 2);
+    }
 }

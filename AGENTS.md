@@ -45,8 +45,8 @@
 
 ### 格式
 
-- 页首 H1 为页面标题，由 `SUMMARY.md` 驱动，必须与对应条目一致。
-- 原文正文中的各级标题按原文层级保留；上游页面常含多个平级 H1，不得擅自降级或升级。为适配 GFM 把表格内的分组标签提升为标题时，须在译者注中说明。
+- 每页有且仅有一个 H1，即页面标题，由 `SUMMARY.md` 驱动，必须与对应条目一致。
+- 原文各节标题的层级以相对关系为准：原文一级标题位于页标题之下时统一降为 H2，其下级标题同步降一级；不得把分节标题留作第二个 H1，也不得为消除多 H1 而拆页。为适配 GFM 把表格内的分组标签提升为标题时，须在译者注中说明。
 - 禁止 HTML：正文、表格、图片、提示块一律使用 Markdown；不得出现 `<div>`、`<table>`、`<img>`、`<span>` 等标签。
 - 提示块使用 `>` 引用，关键词加粗，如 `> **注意：** …`；对应原文的 Note/Important/Warning。
 - 表格使用 GFM 管道表，分隔行与表头对齐；单元格内不得换行。
@@ -102,7 +102,8 @@
 
 - `sync-dfly-docs prepare`：从抓取的 HTML 生成英文基线，改写链接与图片。
 - `sync-dfly-docs fetch-images`：下载图片清单到 `assets/`。
-- `sync-dfly-docs check`：校验中文页、链接、SUMMARY 覆盖与格式红线。
+- `sync-dfly-docs normalize`：把第二个及后续 H1 子树整体降一级，保证每页仅一个 H1；默认预览，`--apply` 写入。
+- `sync-dfly-docs check`：校验中文页、链接、SUMMARY 覆盖与格式红线，含唯一 H1 与 H1/SUMMARY 一致性。
 - 工具只读本地文件与已抓取数据；不执行源文内容，不联网（`fetch-images` 除外）。
 - 构建：`cargo build --release`（在 `tools/sync-dfly-docs/`）。
 

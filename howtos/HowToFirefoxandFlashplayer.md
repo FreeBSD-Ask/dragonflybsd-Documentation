@@ -48,7 +48,7 @@
 
 - 现在重启 Firefox 浏览器。
 
-# 替代方案：使用 nspluginwrapper 与原生 Flash 插件
+## 替代方案：使用 nspluginwrapper 与原生 Flash 插件
 
 这里描述的方法使用来自 ***pkgsrc*** 的 ***nspluginwrapper*** 与原生浏览器；理论上，与通用模拟浏览器相比，性能会好得多。
 
@@ -56,18 +56,18 @@
 
 **注意**：撰写本文时，64 位 DragonFly 上的 Linux 模拟支持尚不可用——因此目前想让此方法工作，需要运行 32 位 DragonFly。
 
-## 第 1 步：设置 Linux 模拟环境
+### 第 1 步：设置 Linux 模拟环境
 
 Nspluginwrapper 需要 Linux 模拟基础设施到位，才能正确处理 Linux 格式的 Flash 插件。
 
-### 安装 Linux 兼容软件包与 multimedia/libflashsupport
+#### 安装 Linux 兼容软件包与 multimedia/libflashsupport
 
 这会安装 Flash 支持所需的 Linux 软件包，并安装核心 Linux 模拟环境；可以这样执行：
 
     # cd /usr/pkgsrc/multimedia/libflashsupport
     # bmake package clean
 
-### 配置 DragonFlyBSD 运行 Linux 二进制
+#### 配置 DragonFlyBSD 运行 Linux 二进制
 
 要使用 Linux 模拟二进制，需要做一些 Linux 兼容层设置。
 
@@ -107,7 +107,7 @@ Nspluginwrapper 需要 Linux 模拟基础设施到位，才能正确处理 Linux
 
 要在启动时启用 Linux 模拟，请在 rc.conf 中设置 `linux_enable="YES"`，并为 proc 文件系统创建 fstab 条目。
 
-### 安装 nspluginwrapper 与 ns-flash
+#### 安装 nspluginwrapper 与 ns-flash
 
 Linux 模拟系统已配置并测试，现在该设置实际的 Flash 部分：
 
@@ -141,7 +141,7 @@ Linux 模拟系统已配置并测试，现在该设置实际的 Flash 部分：
 
 显然可以忽略——因为它仍然工作。
 
-## 此方法的音频/视频同步问题
+### 此方法的音频/视频同步问题
 
 未测试——以下内容由 ahornung@ 在 2010 年 9 月 30 日于 docs@ 列表提到：
 
@@ -156,7 +156,7 @@ Linux 模拟系统已配置并测试，现在该设置实际的 Flash 部分：
     以及这里，我认为：
     http://leaf.dragonflybsd.org/~hofmann/libflashsupport.so
 
-## 进一步测试 nspluginwrapper、尝试其他版本等
+### 进一步测试 nspluginwrapper、尝试其他版本等
 
 如果想尝试其他 Flash 版本等——或可能用于其他仅限 Linux 的插件——以下步骤适用，之前曾用 flash7 与 seamonkey 浏览器测试。
 

@@ -2,7 +2,7 @@
 
 本页由我设置 SSD 作为 swapcache 的笔记整理而成。我使用的是 Intel 40 GB X25-V SATA II MLC。
 
-# 为新驱动器格式化
+## 为新驱动器格式化
 
 安装驱动器后，应能从 dmesg 中找到它。对于 Intel，只需 grep INTEL：
 
@@ -30,7 +30,7 @@
 
 现在保存文件。
 
-# 将磁盘加入 fstab
+## 将磁盘加入 fstab
 
 编辑 /etc/fstab，注释掉任何现有交换分区。只需在行前加 \#。
 
@@ -40,7 +40,7 @@
 
     /dev/ad6s1b          none            swap    sw              0       0
 
-# 设置 swapcache 开机启动
+## 设置 swapcache 开机启动
 
 要在启动时启用 swapcache，编辑 /etc/sysctl.conf 并添加：
 
@@ -49,6 +49,6 @@
 
 其他 sysctl 选项（如 vm.swapcache.data_enable）见 [swapcache(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=swapcache&section=8)。
 
-# 激活 swapcache
+## 激活 swapcache
 
 此时最简单的方法就是重启机器。

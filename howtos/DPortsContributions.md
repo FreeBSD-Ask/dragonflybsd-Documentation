@@ -29,47 +29,47 @@
 3. 在[分阶段构建机](https://ironman.dragonflybsd.org/dports/logs/Report)上对 potential tree 进行完整构建。每个构建成功的软件包都会进入 `ports/staged` 分支，并在 DeltaPorts 主分支中留下构建结果记录（每个 Port 目录下的 STATUS 文件）。
 4. 构建完成后，对当前失败情况做一次快照，见[失败快照](https://ironman.dragonflybsd.org/dports/snap-failures/)，然后开始修复 Port 构建问题。
 
-# 如何提供帮助
+## 如何提供帮助
 
-## 测试 DPorts 并报告缺陷
+### 测试 DPorts 并报告缺陷
 
 最简单的做法是自己试用这些 Port，并报告任何问题：可以提交 [GitHub issue](https://github.com/DragonFlyBSD/DPorts/issues)，也可以通过我们的[缺陷跟踪器](https://bugs.dragonflybsd.org/)报告，其中有专门的 DPorts 分类。
 
-## 保持文档最新
+### 保持文档最新
 
 我们处理 DPorts 的方式会随时间演变，因此文档需要维护，而这需要时间。如果发现内容过时，欢迎提出修改建议。
 
 这适用于本页与 [DPorts 使用](DPortsUsage.md)，也适用于 [DPorts(7) 手册页](https://man.dragonflybsd.org/?command=dports&section=ANY)。
 
-## 在缺陷跟踪器上
+### 在缺陷跟踪器上
 
-### 整理工单
+#### 整理工单
 
 检查未关闭的工单并尝试回答，会很有帮助。
 
-## 在 GitHub 上
+### 在 GitHub 上
 
-### 测试 DeltaPorts PR
+#### 测试 DeltaPorts PR
 
 有时人们会发现某个已构建的 Port 行为异常，于是在 GitHub 上提交 PR 来修复。你可以查看该 PR 在做什么，尝试复现最初的问题，并在 PR 中评论它是否按预期工作。
 
-### 检查开放的 PR
+#### 检查开放的 PR
 
 有时 PR 可能提交不当、发错存储库，或在我们遵循 FreeBSD Ports 节奏时试图更新某个 Port 的版本等。因此，检查哪些 PR 处于开放状态并加以筛选，对 DPorts 维护者很有帮助。
 
-## 自行修复 DPorts 构建失败
+### 自行修复 DPorts 构建失败
 
 这时就需要你介入并帮助我们。
 
-### 找出在下一个工作分支中无法正常构建的 Port
+#### 找出在下一个工作分支中无法正常构建的 Port
 
 你可以在 [ironman](https://ironman.dragonflybsd.org/dports/logs/Report) 上查看当前 DPorts staged 分支构建的进度，并查找 “failed” 或 “skipped”。“ignored” 的 Port 要么完全不适用于我们（例如我们不支持的架构），要么因为需要大量移植而无人抽时间处理。
 
-### 找出在当前已发行分支中无法正常构建的 Port
+#### 找出在当前已发行分支中无法正常构建的 Port
 
 你可以查看 [thor](https://thor.dragonflybsd.org/dports/)（基于最新 master 构建）与 [loki](https://loki.dragonflybsd.org/dports/)（基于我们最新的发行版本构建），并查找 “failed” 或 “skipped”。“ignored” 的 Port 要么完全不适用于我们（例如我们不支持的架构），要么因为需要大量移植而无人抽时间处理。
 
-#### 设置环境
+##### 设置环境
 
 本指南中的基础目录为 `/build/chroot`。
 
@@ -142,7 +142,7 @@
     cp -r ${POTENTIAL}/$1 /usr/dports/$1
     cd /usr/dports/$1
 
-#### 检查最新失败
+##### 检查最新失败
 
 最新失败可以在这里查看：
 
@@ -150,7 +150,7 @@
 
 通常你会按 Skip 对报告数据排序。Skip 表示因该 Port 而在构建期间被跳过的 Port 数量。
 
-#### 修复 Port 构建失败
+##### 修复 Port 构建失败
 
 请注意，这里的所有命令都是在 chroot 内运行的。
 
@@ -247,33 +247,33 @@
 
 现在它应该可以提交了。
 
-#### 提交你的工作
+##### 提交你的工作
 
-##### 布局
+###### 布局
 
 下面列出 PR 中可能需要包含的关键元素。DeltaPorts 存储库中已有许多示例，你所需的大多数做法都可以从中获得。
 
-##### Makefile.DragonFly
+###### Makefile.DragonFly
 
 每次 Port 构建时都会评估该文件。应尽可能把内容放在这里，例如变量覆盖或修改、sed 命令等。
 
-##### diffs/\*.diff
+###### diffs/\*.diff
 
 一种直接修补 Port 目录内文件的方式。例如，`diffs/Makefile.diff` 会应用到该 Port 的 Makefile。
 
-##### diffs/TOREMOVE
+###### diffs/TOREMOVE
 
 该文件包含要从 Port 中删除的文件，每行一个。
 
-##### dragonfly/
+###### dragonfly/
 
 该目录存放 DragonFly 专用的补丁。规则与 FreeBSD 文件相同，即每个文件只有一个补丁，等等。
 
-##### 如何提交
+###### 如何提交
 
 在这里创建带有相应更改的 PR：<https://github.com/DragonFlyBSD/DeltaPorts/pulls>
 
-#### chroot 的本地存储库
+##### chroot 的本地存储库
 
 有些软件包会有相当多的依赖，而你将要频繁使用 dsynth 构建，因此最好在 chroot 中保留一个本地二进制存储库。这样就能快速安装特定构建所需的软件包。你可以在 pkg 存储库配置中把该存储库添加为本地存储库。
 

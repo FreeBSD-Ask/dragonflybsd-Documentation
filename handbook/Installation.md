@@ -6,9 +6,9 @@
 
 ------------------------------------------------------------------------
 
-# 从 CD 或 USB 安装
+## 从 CD 或 USB 安装
 
-## 下载 DragonFly BSD
+### 下载 DragonFly BSD
 
 选择最近的[镜像](https://www.dragonflybsd.org/mirrors/)站点，进入 `iso-images/` 目录。然后选择安装镜像：
 
@@ -25,13 +25,13 @@
     (MD5) dfly-x86_64-X.X.X_REL.iso: OK
     (MD5) dfly-x86_64-X.X.X_REL.iso.bz2: OK
 
-## 创建安装介质
+### 创建安装介质
 
 如果下载的镜像已压缩，请先解压：
 
     % bzip2 -d dfly-x86_64-X.X.X_REL.iso.bz2
 
-### 闪存盘
+#### 闪存盘
 
 通过接入目标设备并用 [dd(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=dd&section=1) 复制镜像，可以创建可启动 USB 闪存盘。
 
@@ -39,7 +39,7 @@
 
     # dd if=dfly-x86_64-*_REL.img of=/dev/sd8 bs=1m
 
-### CD
+#### CD
 
 DragonFly 的镜像太大，无法放入 CD-ROM，但可以放入 DVD。
 
@@ -47,7 +47,7 @@ DragonFly 的镜像太大，无法放入 CD-ROM，但可以放入 DVD。
 
     # cdrecord -tao dfly-x86_64-*_REL.iso
 
-## 执行简单安装
+### 执行简单安装
 
 安装程序设计为以最少的用户干预安装 DragonFly BSD。事实上，你通常只需按 \[Enter\] 就能获得良好的 DragonFly BSD 安装，只有在做选择时才需要把手移到键盘其他位置。
 
@@ -64,7 +64,7 @@ DragonFly 的镜像太大，无法放入 CD-ROM，但可以放入 DVD。
 
 输入 `installer` 并按 \[Enter\]，然后按说明操作。
 
-# 手动安装（所有类型，假定整盘）
+## 手动安装（所有类型，假定整盘）
 
 **警告！** 这些说明假定 `da0` 是你要安装到的驱动器，并且你从其他地方启动。这些说明中的 `da0` 不得包含你用于启动系统的任何内容。通常你会从其他介质启动，例如 USB 盘、CD 或网络。
 
@@ -86,7 +86,7 @@ DragonFly 的镜像太大，无法放入 CD-ROM，但可以放入 DVD。
 
 如果打算使用 HAMMER2 文件系统，只需在 d: 行用 HAMMER2 代替 HAMMER。
 
-# 手动非加密安装
+## 手动非加密安装
 
 格式化文件系统并挂载它们：
 
@@ -124,7 +124,7 @@ DragonFly 的镜像太大，无法放入 CD-ROM，但可以放入 DVD。
     # umount /mnt
     # reboot
 
-# 手动加密安装
+## 手动加密安装
 
 要设置加密系统，请按上面的通用非加密步骤操作。确保启动驱动器上有 “/boot/kernel/initrd.img.gz” 文件，因为系统需要通过 MD0 引导才能挂载加密的根。在本例中，我也加密了交换分区。
 
@@ -188,7 +188,7 @@ DragonFly 的镜像太大，无法放入 CD-ROM，但可以放入 DVD。
     # umount /mnt
     # reboot
 
-# 使用 rEFInd 在多启动环境中安装到磁盘切片
+## 使用 rEFInd 在多启动环境中安装到磁盘切片
 
 目前，DragonFly BSD 安装程序只支持整盘安装。显然，这种设置不适合与其他操作系统多启动，因为每个操作系统都驻留在自己的硬盘切片上。因此，多启动时需要把 DragonFly 安装到硬盘切片。为此，必须进行手动安装。
 
@@ -204,7 +204,7 @@ DragonFly 的镜像太大，无法放入 CD-ROM，但可以放入 DVD。
 
 IDE/SCSI 驱动器会被识别为 ad0/da0（见[磁盘切片、分区与本地 UNIX 文件系统](UnixBasics.md)），现代 SSD 会被识别为 nvme0。为简单起见，下文假定是 nvme 设备。如果你有 IDE/SCSI 驱动器，只需在以下说明中用 ad0/da0 代替 nvme0。
 
-## 对硬盘分区
+### 对硬盘分区
 
 为安全起见，先清除磁盘驱动器起始扇区中此前分区留下的残余：
 
@@ -288,7 +288,7 @@ nvme0: Disk nvme0 ns=1 blksize=512 lbacnt=1000215216 cap=476GB serno=S33UNB0J606
 
     # gpt label -i 3 -l "Linux"
 
-## 将 rEFInd 安装到 ESP
+### 将 rEFInd 安装到 ESP
 
 用 FAT 文件系统格式化 ESP 切片：
 
@@ -378,7 +378,7 @@ nvme0: Disk nvme0 ns=1 blksize=512 lbacnt=1000215216 cap=476GB serno=S33UNB0J606
 
 现在可以继续用你选择的文件系统格式化 DragonFly disklabel 分区，并按上文“手动非加密安装”一节所述安装 DragonFly。重启后，你应该会看到 rEFInd 菜单提示选择要启动的操作系统。
 
-# 使用扩展 HAMMER2 磁盘布局的手动安装
+## 使用扩展 HAMMER2 磁盘布局的手动安装
 
 [HAMMER](https://leaf.dragonflybsd.org/cgi/web-man?command=hammer&section=ANY) 是一种允许在其中创建伪文件系统（PFS）的文件系统，这些 PFS 动态共享公共存储空间。简而言之，可以把 HAMMER 看作带有非固定大小逻辑卷（PFS）的逻辑卷管理器（LVM）。每个 PFS 从 HAMMER 文件系统获得所需的空间。这里我们考虑 [HAMMER2](https://leaf.dragonflybsd.org/cgi/web-man?command=hammer2&section=ANY) 文件系统，它是 HAMMER 的后继者。
 

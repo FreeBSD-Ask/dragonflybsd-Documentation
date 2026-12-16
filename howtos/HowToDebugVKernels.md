@@ -1,12 +1,12 @@
 # 如何调试 vkernel
 
-# 简介
+## 简介
 
 本文旨在向读者介绍 vkernel 调试。vkernel 架构允许我们在用户态运行 DragonFly 内核。这些虚拟内核可以被 panic 或以其他方式滥用，而不影响宿主操作系统。
 
 为了让事情更有趣，我们将使用一个真实例子。
 
-# 从前
+## 从前
 
 ……我写了一个使用 AIO 接口的简单程序。结果发现我们不支持该功能，但当时我并不知道。
 
@@ -24,11 +24,11 @@
 
 我的本意是跟踪 t_aio 的系统调用，但我输入的命令实际上会禁用所有进程到 ktrace.out（默认跟踪文件）的所有跟踪。纯属运气，发现了一个缺陷。
 
-# 设置 vkernel
+## 设置 vkernel
 
 要设置 vkernel，请参阅[此手册页](https://leaf.dragonflybsd.org/cgi/web-man?command=vkernel&section=ANY)。非常直接。
 
-# 重现问题
+## 重现问题
 
 我们启动 vkernel：
 
@@ -79,7 +79,7 @@
 
 这里 sys_ktrace、allproc_scan 等代表函数名。函数按调用顺序的*反向*列出。因此在这个例子中，最后被调用的是 ktrdestroy()。括号中的十六进制值是栈上前五项。由于 ddb 并不真正知道函数接受多少参数，它总是打印五个。最后一个十六进制值是[指令地址](http://en.wikipedia.org/wiki/Program_counter)。
 
-# Gdb
+## Gdb
 
 引用 [vkernel(7)](https://leaf.dragonflybsd.org/cgi/web-man?command=vkernel&section=7)：
 
@@ -179,7 +179,7 @@ Gdb 停止 vkernel 执行，gdb 缓冲区弹出消息：
 
 糟糕。该进程没有任何指向 vnode 的跟踪。代码会尝试访问 p-\>p_tracenode-\>kn_vp，注定崩溃。这就是我们之前看到的*零虚拟地址*。看来内核试图不加区分地禁用所有进程的跟踪，甚至包括未被跟踪的进程。现在知道了问题根源，我们编写[补丁](http://gitweb.dragonflybsd.org/dragonfly.git/commit/a4a639859f6bc14f9f55142b4bd2289b2a56d7f2)，并请人审查/提交。
 
-# 可能的困惑之处
+## 可能的困惑之处
 
     (gdb) bt
     #0  0x282d4c10 in sigsuspend () from /usr/lib/libc.so.6
@@ -193,9 +193,9 @@ Gdb 停止 vkernel 执行，gdb 缓冲区弹出消息：
 
 当 vkernel 停在 db\> 提示符时，除处理 db\> 提示符本身的线程外，代表虚拟 CPU 的所有 vkernel 线程都会暂停在 stopsig() 中。回溯只能看到 N 个线程中的一个。
 
-# 附加说明
+## 附加说明
 
-## 访问 vkernel 内存
+### 访问 vkernel 内存
 
 对于使用 HEAD 的人，libkvm 有一些更改，现在可以直接通过 /proc/\$pid/mem 访问 vkernel 内存。
 
@@ -215,9 +215,9 @@ Gdb 停止 vkernel 执行，gdb 缓冲区弹出消息：
      0     0     0   0   0 -52     0    0 -      ?    con-   0:00.00  ()
      0   188     1   2 153   0   788 3068 poll   I     v0-   0:00.00  (dhclient) 
 
-# 缺陷
+## 缺陷
 
-## Gdb + vkernel 问题
+### Gdb + vkernel 问题
 
 gdb 与 vkernel（无论是否 SMP）不再很好地配合。可能进入这样的状态：vkernel 处于 “stop” 状态，vkernel 处于 “wait” 状态，一切都不再推进。唯一的帮助是杀掉 gdb，这要么让 vkernel 重新运行，要么也把它杀掉。
 

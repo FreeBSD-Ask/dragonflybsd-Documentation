@@ -1,10 +1,10 @@
 # 如何设置 ipw2200
 
-# 前言
+## 前言
 
 本文由一名 DragonFlyBSD 新手为其他新手编写，因此设置 ipw2200 wlan 适配器可能有更好的方法。它在 Asus V6800 笔记本上测试过，但希望适用于所有带 ipw2200 适配器的笔记本。目前（2006 年 4 月）WPA 加密不可用，我也没能让 wlan 适配器建立 WEP 连接，因此只有未受保护的 WiFi 连接，但这可能是我笔记本或路由器的问题。
 
-# 前提
+## 前提
 
 设置 ipw2200 适配器需要两样东西：
 
@@ -12,7 +12,7 @@
 
 - ipw2200 wlan 适配器的固件
 
-# 加载 if_iwi 内核模块
+## 加载 if_iwi 内核模块
 
 如果全新安装了 DragonFlyBSD，内核模块应该已经“可用”。加载方法：
 
@@ -65,13 +65,13 @@
       # mv ipw-2.3-bss_ucode.fw iwi-ucode-bss.fw
       # mv ipw-2.3-ibss.fw iwi-ibss.fw
 
-# 加载固件
+## 加载固件
 
 现在可以加载固件：
 
       # iwicontrol iwi0 -d /usr/libdata/if_iwi
 
-# 配置 WLAN 接口
+## 配置 WLAN 接口
 
 现在可以配置 ipw2200 适配器。
 
@@ -103,7 +103,7 @@
 
 如开头所说，我未能连接到启用了 WEP 的路由器/AP，但按理说应该可行（tm）。我只能在启用 SSID 广播时建立连接，也许你会更幸运 ![;-)](../assets/smileys/smile4.png)
 
-# DragonFlyBSD 主机接入点
+## DragonFlyBSD 主机接入点
 
 DragonFlyBSD 可以充当接入点（AP），从而无需购买硬件 AP 或运行 ad-hoc 网络。当 DragonFlyBSD 机器充当通往其他网络（例如互联网）的网关时，这尤其有用。
 

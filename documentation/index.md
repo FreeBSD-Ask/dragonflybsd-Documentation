@@ -54,7 +54,7 @@
 - [GEM DRM KMS](../developer/GEMdrmKMS.md)
 - [手动构建 X 及更多组件](../developer/manually_build_x_and_beyond.md)
 
-## Google Summer of Code 笔记与页面
+## Summer of Code 笔记与页面
 
 - [AMD64 GSoC](../developer/AMD64GSoC.md)
 - [Enhance DMA GSoC](../developer/EnhanceDmaGSoC.md)
@@ -121,6 +121,6 @@
 
 - [如何使用 Git 镜像 DragonFly](../howtos/How_to_mirror_DragonFly_with_Git.md)
 
-## DragonFly 与 HAMMER 的实际部署
+## 真实环境中的 DragonFly 与 HAMMER 实现
 
 - [面向 Microsoft Windows、Linux、BSD 与 Mac OS X 客户端的实时备份服务器](../real_time_backup_server_for_microsoft_windows__44___linux__44___bsd_and_mac_os_x_clients.md)

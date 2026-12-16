@@ -6,41 +6,41 @@
 
 DragonFly 特有术语用星号（\*）表示。
 
-# ACPI
+## ACPI
 
 高级配置与电源接口。它定义一个标准，规定操作系统与 BIOS 之间的电源与配置管理接口。它旨在取代 APM 标准（用于电源管理），同时也为硬件设备的识别与配置提供通用接口。
 
-# BGL
+## BGL
 
 Big Giant Lock（大巨锁）。一种涵盖整个运行系统的互斥机制。
 
-# CAPS\*
+## CAPS\*
 
 由 Matt Dillon 首次引入的含义不明的缩写。一种面向应用的消息式 IPC 机制；基本上是向用户态暴露的 LWKT 消息端口服务。
 
 CAPS 设施实现在 [lwkt_caps.c](http://www.dragonflybsd.org/cgi-bin/cvsweb.cgi/~checkout~/src/sys/kern/lwkt_caps.c)（http://www.dragonflybsd.org/cgi-bin/cvsweb.cgi/~checkout~/src/sys/kern/lwkt_caps.c）。
 
-# IPI
+## IPI
 
 处理器间中断。
 
-# KPI
+## KPI
 
 内核编程接口。与 API（应用编程接口）含义相同，但特指内核中的 API。
 
-# KVA
+## KVA
 
 内核虚拟地址空间。内核（独占）使用的虚拟内存。（注意：这与 KVM 有何不同？）
 
-# KVM
+## KVM
 
 内核虚拟内存。内核（独占）使用的虚拟内存。（注意：这与 KVA 有何不同？）
 
-# LKM
+## LKM
 
 可加载内核模块。允许在运行时扩展内核功能，而无需重新编译甚至重启系统。这些模块通常是设备驱动与操作系统特性。
 
-# LWKT\*
+## LWKT\*
 
 轻量级内核线程。DragonFly BSD 中实现的新内核线程与调度机制。LWKT 调度器只对内核应用其调度决策，独立于用户态 4.4BSD 调度器。
 
@@ -48,7 +48,7 @@ LWKT 拥有完全 MP 干净的 API，并允许按线程关闭 BGL；这符合把
 
 LWKT 设施实现在 src/sys/kern/lwkt\_\*.c；特别是 [lwkt_thread.c](http://www.dragonflybsd.org/cgi-bin/cvsweb.cgi/~checkout~/src/sys/kern/lwkt_thread.c)（http://www.dragonflybsd.org/cgi-bin/cvsweb.cgi/~checkout~/src/sys/kern/lwkt_thread.c）、[lwkt_msgport.c](http://www.dragonflybsd.org/cgi-bin/cvsweb.cgi/~checkout~/src/sys/kern/lwkt_msgport.c)（http://www.dragonflybsd.org/cgi-bin/cvsweb.cgi/~checkout~/src/sys/kern/lwkt_msgport.c）与 [lwkt_token.c](http://www.dragonflybsd.org/cgi-bin/cvsweb.cgi/~checkout~/src/sys/kern/lwkt_token.c)（http://www.dragonflybsd.org/cgi-bin/cvsweb.cgi/~checkout~/src/sys/kern/lwkt_token.c）。
 
-# MSFBUF\*
+## MSFBUF\*
 
 多页超快缓冲区。一个用于管理页列表、UIO、任意缓冲区及其他数据源的临时 KVM 映射的 API。所描述的大多数数据源最终都归结为与底层页关联。不过，如果数据不由 VM 页支持（例如用户态缓冲区），则会自动引入后备支持，并有效缓存映射。
 
@@ -56,39 +56,39 @@ MSFBUF 设施实现在 [kern_msfbuf.c](http://www.dragonflybsd.org/cgi-bin/cvswe
 
 缓存临时映射的最初想法由 FreeBSD 项目的 David Greenman 为 [sendfile(2)](https://leaf.dragonflybsd.org/cgi/web-man?section#2&commandsendfile)（http://leaf.dragonflybsd.org/cgi/web-man?section=2&command=sendfile）系统调用引入，用于最小化冗余数据复制。
 
-# RTC
+## RTC
 
 实时时钟
 
-# SMP
+## SMP
 
 对称多处理器。
 
-# SSI
+## SSI
 
 单一系统映像。一个机器网络集群，看起来像一台机器。
 
-# TLB
+## TLB
 
 转换旁视缓冲区。CPU 虚拟内存管理硬件中的组件，在虚拟内存地址（用户态程序使用）与物理内存地址（内核使用）之间转换。
 
-# TLS
+## TLS
 
 线程局部存储。线程本地的内存存储。
 
-# UIO
+## UIO
 
 用户空间（\<-\>内核空间）（？）输入/输出。BSD 在用户态与内核之间传递数据的传统机制，例如在系统调用期间。
 
-# 变体符号链接（varsym）\*
+## 变体符号链接（varsym）\*
 
 变体符号链接。一种可根据用户环境设置指向不同位置的符号链接。
 
-# VFS
+## VFS
 
 虚拟文件系统层。类 UNIX 内核中的一层，把对文件的抽象请求转换为更底层的操作。
 
-# XIO\*
+## XIO\*
 
 X（“cross-”）输入/输出。一种用于管理 VM 页列表的内核编程接口。虽然最初旨在快速复制批量数据（例如在用户态与内核之间，如 UIO 所做），但该 API 几乎用于任何需要管理页列表的地方。它与 MSFBUF API 互补，后者管理 VM 页列表的临时映射。
 

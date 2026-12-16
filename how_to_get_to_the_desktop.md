@@ -146,13 +146,13 @@ X Window 系统的安装包含几个步骤。我们从最基础的一步开始�
 
 如果一切正常，应看到白色终端，并能移动鼠标。点击进入终端并测试键盘布局。然后在终端输入 exit，会返回 TTY。如果一切正常，可以继续安装桌面环境；否则必须手动编辑 /etc/X11/xorg.conf。也请查看 X.org 文档与 DragonFly 手册，可能找到问题解决方案。
 
-# 软件包
+## 软件包
 
-## 安装桌面环境
+### 安装桌面环境
 
 本部分解释如何安装 Lumina、Mate、KDE 与 Xfce 桌面环境；如果偏好 GNOME 或独立窗口管理器，需要阅读其他指南或文档。
 
-### Lumina
+#### Lumina
 
 安装 Lumina 桌面：
 
@@ -181,7 +181,7 @@ ttyv8 " /usr/local.bin/xdm -nodaemon" xterm on secure
 
 （注意：在 /etc/rc.conf 中放入 `xdm_enable="YES"` 不会启动 xdm，上述方法才会）
 
-### LXDE
+#### LXDE
 
     #pkg install lxde-meta
 
@@ -198,7 +198,7 @@ hald_enable="YES"
 exec startlxde
 ```
 
-### Window Maker（窗口管理器）
+#### Window Maker（窗口管理器）
 
      #pkg install windowmaker
 
@@ -208,7 +208,7 @@ exec startlxde
 exec wmaker
 ```
 
-### Mate
+#### Mate
 
 安装 Mate 只需以 root 安装 mate 元包：
 
@@ -228,7 +228,7 @@ exec wmaker
     # pkg install xdm
     $ echo "exec mate-session" > .xsession
 
-### KDE
+#### KDE
 
 KDE 代表 K Desktop Environment，是一个现代桌面环境，基于 Nokia 的 QT 框架，有许多不错的应用。如果计算机内存少于 1Gb，最好安装本指南后面介绍的 Xfce4。由于 KDE 与 QT 软件包相当大，使用二进制包可节省大量时间。有两个不同的 KDE 元包：KDE3 与 KDE4。KDE3 是较旧但更稳定的发行版，KDE4 有许多新功能但也有新缺陷。由你决定安装哪一个。
 
@@ -244,7 +244,7 @@ KDE 代表 K Desktop Environment，是一个现代桌面环境，基于 Nokia �
 
 一些用户可能偏好图形登录，KDE 为此提供自己的显示管理器：kdm。它比 X 显示管理器 xdm 更好看，并提供更多选项。要在启动时启动它，只需把 /etc/ttys 中的 ttyv8 行改为 ttyv8 “/usr/pkg/bin/kdm -nodaemon” xterm on secure。
 
-### Xfce4
+#### Xfce4
 
     # pkg install xfce
 
@@ -263,7 +263,7 @@ exec startxfce4
 
     $startxfce4
 
-# 如何继续？
+## 如何继续？
 
 安装基本桌面后，你可能想添加浏览器（例如 Firefox）等附加应用：
 

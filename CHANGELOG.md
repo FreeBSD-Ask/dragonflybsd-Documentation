@@ -29,7 +29,14 @@
 ### CI
 
 - 新增 `.github/workflows/mulu.yml`（SUMMARY → mu-lu）、`file-name-check.yml`（目录引用存在性）、`markdown-lint2.yml`（markdownlint）。
-- 新增 `.github/.markdownlint.json`，按中文文档与上游格式关闭 MD001/014/025/026/030/034/036/046 等规则；`markdown-lint2.yml` 显式指定该配置，本地检查 115 个文件、0 问题。
+- 新增 `.github/.markdownlint.json`，按中文文档与上游格式关闭 MD001/014/026/030/034/036/046 等规则；`markdown-lint2.yml` 显式指定该配置，本地检查 115 个文件、0 问题。
+
+### 单 H1 规范化
+
+- 明确每页有且仅有一个 H1（页面标题，与 `SUMMARY.md` 一致）；不拆页，保持一页一 slug。
+- 扩展 `sync-dfly-docs`：新增 `normalize` 子命令，把第二个及后续 H1 子树整体降一级，保留相对层级；`check` 增加唯一 H1 与 H1/SUMMARY 一致性校验，并补 4 个单元测试。
+- 对 23 页执行标题降级，共调整 255 个标题；`GlossaryOfTerms` 由 20 个 H1 变为 1 个 H1 + 19 个 H2。
+- 启用 markdownlint MD025；`sync-dfly-docs check` 与 markdownlint 均零问题。
 
 ### 复核与补遗
 

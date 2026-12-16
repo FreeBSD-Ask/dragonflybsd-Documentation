@@ -2,7 +2,7 @@
 
 **\* 本指南不完整 \***
 
-# 场景
+## 场景
 
 我有一块 250GB SATA 硬盘，安装了 DragonFlyBSD 2.3.2 32 位。
 
@@ -10,9 +10,9 @@
 
 虽然可以使用多种方法，但这是 HAMMER 安装，我将使用 HAMMER 的 mirror-{read,write} 能力。这假定你无法把 PFS 存储到另一块 HAMMER 磁盘，因此必须把物理数据压缩存储到文件，放到你拥有的任何共享上。这里我将使用 NFS 共享。
 
-# 前置步骤
+## 前置步骤
 
-## HAMMER 版本
+### HAMMER 版本
 
 应检查 HAMMER 版本至少为 2（NORM 2.3——新目录项布局）。
 
@@ -24,15 +24,15 @@
 
 如果不是，需要使用 hammer version-upgrade。详情见 [hammer(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=hammer&section=8)。
 
-## LiveCD
+### LiveCD
 
 需要 DragonFlyBSD LiveCD 来执行新安装的步骤。建议使用 2.4.0 或更高发行版。从[这里](http://www.dragonflybsd.org/mirrors/)下载 ISO。
 
-## /boot 分区
+### /boot 分区
 
 注意，如果 /boot 位于 ROOT HAMMER 文件系统之外，也应复制其数据，以便在新安装中恢复当前内核。内核与用户态不同步有时会出问题。特此警告。
 
-# 数据备份
+## 数据备份
 
 此时应准备好一个位置，用于存放将要生成的所有压缩文件。我们的情况是：
 
@@ -66,13 +66,13 @@
 
 确保所用共享存储可供 LiveCD 访问。
 
-# 新安装过程
+## 新安装过程
 
-## 启动 LiveCD
+### 启动 LiveCD
 
 在要安装的机器上启动 LiveCD。可以在 “LiveCD utilities” 选项下运行安装程序，为 LiveCD 环境做一些基本配置，然后退出回到 shell。
 
-## 备份数据可访问性
+### 备份数据可访问性
 
 准备存放备份数据的共享：
 
@@ -82,7 +82,7 @@
     Filesystem                   Size   Used  Avail Capacity  Mounted on
     192.168.3.1:/home/data/pfs   364G   247G    98G    72%    /root/pfs
 
-## 创建磁盘布局
+### 创建磁盘布局
 
 这部分很关键。这样做会丢失所选磁盘上的所有数据。
 
@@ -173,7 +173,7 @@
 
     [....]
 
-## 准备挂载点
+### 准备挂载点
 
 现在设置实际恢复数据所用的挂载点。
 
@@ -187,7 +187,7 @@
 
 必须创建一个中间从 PFS 才能恢复/挂载。PFS#0 不能降级为从，因此这里别无选择。
 
-# 恢复数据
+## 恢复数据
 
 开始把数据恢复到物理介质：
 
@@ -214,7 +214,7 @@
     # cpdup -vv -I /root/target/pfs/rootcopy/ /root/target/
     # cd /root/target/pfs/rootcopy/boot && cpdup . /root/target/boot
 
-# 修复配置
+## 修复配置
 
 下一步是把所有从 PFS 设为主 PFS，并清除临时的 rootcopy。
 
@@ -245,6 +245,6 @@
 
 最后，修改 /etc/fstab 以匹配新的切片条目！
 
-# 启动
+## 启动
 
 新安装后可能出现的问题。
