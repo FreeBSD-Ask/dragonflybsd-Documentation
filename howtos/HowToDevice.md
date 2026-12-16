@@ -18,7 +18,9 @@
 
     hw.ata.atapi_dma="1"
     hw.ata.ata_dma="1"
-    hw.ata.wc="1"（写缓存，断电可能导致数据丢失！）
+    hw.ata.wc="1"
+
+**注意：** `hw.ata.wc="1"` 启用写缓存，断电可能导致数据丢失！
 
 更多细节见：http://leaf.dragonflybsd.org/cgi/web-man?command#ata&section4
 
@@ -122,29 +124,29 @@ if_iwi 的已知问题：
 
 以 root 把必要行加入 /etc/devices.conf。例如，允许用户挂载第一个软盘驱动器：
 
-    # Allow all users to mount the floppy disk.
+    # 允许所有用户挂载软盘。
     fd0    root:operator    666
 
 允许 operator 组用户挂载 CD-ROM 驱动器：
 
-    # Allow members of the group operator to mount CD-ROMs.
+    # 允许 operator 组成员挂载 CD-ROM。
     *cd0* root:operator 660
 
 最后，把行 vfs.usermount=1 加入 /etc/sysctl.conf，以便系统启动时重新设置。
 
 现在所有用户都可以把软盘 /dev/fd0 挂载到自己的目录：
 
-    % mkdir ~/my-mount-point
-    % mount -t msdos /dev/fd0 ~/my-mount-point
+    $ mkdir ~/my-mount-point
+    $ mount -t msdos /dev/fd0 ~/my-mount-point
 
 operator 组用户现在可以把 CDROM /dev/acd0c 挂载到自己的目录：
 
-    % mkdir ~/my-mount-point
-    % mount -t cd9660 /dev/acd0c ~/my-mount-point
+    $ mkdir ~/my-mount-point
+    $ mount -t cd9660 /dev/acd0c ~/my-mount-point
 
 卸载设备很简单：
 
-    % umount ~/my-mount-point
+    $ umount ~/my-mount-point
 
 不过，启用 vfs.usermount 有负面安全影响。访问 MS-DOS® 格式介质的更好方法是在 Ports 集合中使用 emulators/mtools 软件包。
 

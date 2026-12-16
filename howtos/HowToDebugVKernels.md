@@ -162,7 +162,7 @@ Gdb 停止 vkernel 执行，gdb 缓冲区弹出消息：
 
     276                     allproc_scan(ktrace_clear_callback, &info);
 
-我们 `step` 进去。alloproc_scan() 函数遍历进程列表，并为每个进程调用 ktrace_clear_callback()。之后我们看到：
+我们 `step` 进去。allproc_scan() 函数遍历进程列表，并为每个进程调用 ktrace_clear_callback()。之后我们看到：
 
     347                     if (p->p_tracenode->kn_vp == info->tracenode->kn_vp) {
 
@@ -219,7 +219,7 @@ Gdb 停止 vkernel 执行，gdb 缓冲区弹出消息：
 
 ### Gdb + vkernel 问题
 
-gdb 与 vkernel（无论是否 SMP）不再很好地配合。可能进入这样的状态：vkernel 处于 “stop” 状态，vkernel 处于 “wait” 状态，一切都不再推进。唯一的帮助是杀掉 gdb，这要么让 vkernel 重新运行，要么也把它杀掉。
+gdb 与 vkernel（无论是否 SMP）不再很好地配合。可能进入这样的状态：gdb 处于 “stop”，vkernel 处于 “wait”，一切都不再推进。唯一的帮助是杀掉 gdb，这要么让 vkernel 重新运行，要么也把它杀掉。
 
 另见 [bugs.dragonflybsd.org/issues/1301](http://bugs.dragonflybsd.org/issues/1301)。
 

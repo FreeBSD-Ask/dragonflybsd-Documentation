@@ -20,7 +20,7 @@
 
 然后下载 `md5.txt` 并验证镜像：
 
-    % md5 -C md5.txt dfly-x86_64-X.X.X_REL.*
+    $ md5 -C md5.txt dfly-x86_64-X.X.X_REL.*
     (MD5) dfly-x86_64-X.X.X_REL.img.bz2: OK
     (MD5) dfly-x86_64-X.X.X_REL.iso: OK
     (MD5) dfly-x86_64-X.X.X_REL.iso.bz2: OK
@@ -29,7 +29,7 @@
 
 如果下载的镜像已压缩，请先解压：
 
-    % bzip2 -d dfly-x86_64-X.X.X_REL.iso.bz2
+    $ bzip2 -d dfly-x86_64-X.X.X_REL.iso.bz2
 
 #### 闪存盘
 
@@ -115,7 +115,7 @@ DragonFly 的镜像太大，无法放入 CD-ROM，但可以放入 DVD。
     serno/SERIALNUMOFDISK.s1a    /boot           ufs     rw              1 1
     serno/SERIALNUMOFDISK.s1b    none            swap    sw              0 0
     serno/SERIALNUMOFDISK.s1d    /               hammer  rw              1 1
-    #following line for HAMMER2
+    # 下一行为 HAMMER2
     #serno/SERIALNUMOFDISK.s1d    /               hammer2  rw              1 1
 
 最后，卸载分区并重启机器。机器进入重置状态后、到达 BIOS 之前，拔下安装介质：
@@ -174,7 +174,7 @@ DragonFly 的镜像太大，无法放入 CD-ROM，但可以放入 DVD。
 
     serno/SERIALNUMOFDISK.s1a    /boot           ufs     rw              1 1
     /dev/mapper/root              /               hammer  rw              1 1
-    #following line for HAMMER2
+    # 下一行为 HAMMER2
     #/dev/mapper/rootd              /               hammer2  rw              1 1
 
 你可以通过 “/etc/rc.local” 文件用以下行设置加密交换分区：

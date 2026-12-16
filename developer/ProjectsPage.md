@@ -220,7 +220,7 @@ Live 镜像可以通过不假定 QWERTY 键盘布局而变得更易用。
 
 ### 从 FreeBSD 同步无线基础设施/驱动
 
-- Rui Paulo 在不久前的历史中从 FreeBSD 向 DragonFly 移植了无线基础设施与 ath 驱动。此后发生了很多变化，基础设施应同步/更新到 FreeBSD 的最新状态。至少应测试目前在 DragonFly 中工作的驱动，确保功能正常，并尽可能更新或改进。
+- Rui Paulo 不久前从 FreeBSD 向 DragonFly 移植了无线基础设施与 ath 驱动。此后发生了很多变化，基础设施应同步/更新到 FreeBSD 的最新状态。至少应测试目前在 DragonFly 中工作的驱动，确保功能正常，并尽可能更新或改进。
 
 ### 添加硬件相关的信息性 sysctl
 

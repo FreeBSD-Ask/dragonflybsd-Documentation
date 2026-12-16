@@ -49,7 +49,7 @@ ttyd0 "/usr/libexec/getty std.9600" dialup on secure
 
 #### hammer
 
-根 PFS 不能被镜像到。如果文件系统被完全填满，请执行 hammer viconfig 缩短快照保留时间，然后运行 hammer prune，也许还要 hammer reblock。把 /pfs/ 中的 PFS 符号链接保持在同一个文件系统上。
+根 PFS 不能作为镜像目标。如果文件系统被完全填满，请执行 hammer viconfig 缩短快照保留时间，然后运行 hammer prune，也许还要 hammer reblock。把 /pfs/ 中的 PFS 符号链接保持在同一个文件系统上。
 
 #### pkgsrc
 

@@ -350,7 +350,7 @@ PCMCIA 支持。如果使用笔记本电脑，你会需要它。
 
     device          ppi        # Parallel port interface device
 
-通用 I/O（*\**geek port）+ IEEE1284 I/O。
+通用 I/O（*geek port*）+ IEEE1284 I/O。
 
     #device         vpo        # Requires scbus and da
 
@@ -420,13 +420,13 @@ PCMCIA 支持。如果使用笔记本电脑，你会需要它。
 
 **注意：** 如果在构建内核时遇到问题，务必保留一个 `GENERIC` 或其他已知可用的内核，并以不同名称存放，以免下次构建时被删除。不能依赖 `kernel.old`，因为安装新内核时，`kernel.old` 会被最后安装的内核覆盖，而后者可能无法工作。此外，尽快把可工作的内核移到正确的 `kernel` 位置，否则 [ps(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=ps&section=1) 等命令将无法正常工作。“解锁” `make` 安装的内核文件（以便永久移回另一个内核）的正确命令是：
 
-     % chflags noschg /boot/kernel
+     $ chflags noschg /boot/kernel
 
 如果发现无法执行，你可能正运行在大于零的 [securelevel(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=securelevel&section=8)。编辑 `/etc/rc.conf` 中的 `kern_securelevel`，设为 `-1`，然后重启。当你对新内核满意后，可以改回之前的设置。
 
 另外，如果你想锁定新内核（或任何文件）使其无法被移动或篡改：
 
-    % chflags schg /boot/kernel
+    $ chflags schg /boot/kernel
 
 构建自定义内核时可能发生五类问题：
 
@@ -436,6 +436,6 @@ PCMCIA 支持。如果使用笔记本电脑，你会需要它。
 
 - 安装新内核失败：如果内核编译正常但安装失败（`make install` 或 `make installkernel` 命令失败），首先要检查系统是否运行在 securelevel 1 或更高（见 [init(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=init&section=8)）。内核安装会尝试移除内核的不可变标志，并在新内核上设置不可变标志。由于 securelevel 1 或更高会阻止取消系统上任何文件的不可变标志，内核安装需要在 securelevel 0 或更低时执行。
 
-- 内核无法启动：如果新内核无法启动或无法识别设备，不要惊慌！幸运的是，DragonFly 有出色的机制来从内核不兼容中恢复。只需在 DragonFly 引导加载器处选择要启动的内核。当系统从 10 倒计时时即可进入；按除 *Enter* 键以外的任意键，输入 `unload`，然后输入 `boot kernel.old`，或其他能正常启动的内核文件名。重新配置内核时，始终最好保留一个已知可用的内核。用良好内核启动后，可以检查配置文件并重试构建。一个有用的资源是 `/var/log/messages` 文件，它记录每次成功启动的所有内核消息等。此外，[dmesg(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=dmesg&section8) 命令会打印当前启动的内核消息。
+- 内核无法启动：如果新内核无法启动或无法识别设备，不要惊慌！幸运的是，DragonFly 有出色的机制来从内核不兼容中恢复。只需在 DragonFly 引导加载器处选择要启动的内核。当系统从 10 倒计时时即可进入；按除 *Enter* 键以外的任意键，输入 `unload`，然后输入 `boot kernel.old`，或其他能正常启动的内核文件名。重新配置内核时，始终最好保留一个已知可用的内核。用良好内核启动后，可以检查配置文件并重试构建。一个有用的资源是 `/var/log/messages` 文件，它记录每次成功启动的所有内核消息等。此外，[dmesg(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=dmesg&section=8) 命令会打印当前启动的内核消息。
 
 - 内核能工作，但 [ps(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=ps&section=1) 不再工作：如果安装的内核版本与系统工具构建时使用的版本不同，许多系统状态命令（如 [ps(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=ps&section=1) 与 [vmstat(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=vmstat&section=8)）将不再工作。必须重新编译 `libkvm` 库以及这些工具。这也是通常不应让内核版本与操作系统其余部分不同的原因之一。

@@ -1,5 +1,7 @@
 # 用户与基本账户管理
 
+> **译者注：** 原文若干处存在笔误或失效的章节引用：`/etc/rc.conf` 应为 `/etc/login.conf`；`id` 示例缺少两处 `=`；相关章节引用已改为语义化描述。
+
 ## 概要
 
 Unix 是多用户、多任务系统。因此，许多用户同时登录到一台计算机、并且每个用户都在运行许多不同任务，是完全可能且非常常见的。虽然只有一个用户能实际坐在计算机前使用与之相连的显示器、键盘与鼠标，但其他人可以通过网络登录来完成工作。
@@ -207,7 +209,7 @@ UNIX® 环境中有各种不同命令可用于操作用户账户。下表总结�
     Home Phone:
     Other information:
 
-**注意：** [chfn(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=chfn&section=1) 与 [chsh(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=chsh&section=1) 只是 [chpass(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=chpass&section=1) 的链接，[ypchpass(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=ypchpass&section=1)、[ypchfn(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=ypchfn&section=1) 与 [ypchsh(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=ypchsh&section=1) 也是如此。NIS 支持是自动的，因此不必在命令前指定 `yp`。如果这让你困惑，不必担心，NIS 将在\[advanced-networking.html 第 19 章\]中介绍。
+**注意：** [chfn(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=chfn&section=1) 与 [chsh(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=chsh&section=1) 只是 [chpass(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=chpass&section=1) 的链接，[ypchpass(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=ypchpass&section=1)、[ypchfn(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=ypchfn&section=1) 与 [ypchsh(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=ypchsh&section=1) 也是如此。NIS 支持是自动的，因此不必在命令前指定 `yp`。如果这让你困惑，不必担心，NIS 将在关于高级网络的章节中介绍。
 
 ### passwd
 
@@ -217,7 +219,7 @@ UNIX® 环境中有各种不同命令可用于操作用户账户。下表总结�
 
 **示例 8-5. 更改你的密码**
 
-    % passwd
+    $ passwd
 
     Changing local password for jru.
     Old password:
@@ -244,14 +246,13 @@ UNIX® 环境中有各种不同命令可用于操作用户账户。下表总结�
 
 #### 备注
 
-| `-s` 使 [adduser(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=adduser&section=8) 默认安静运行。稍后当我们想更改默认值时会使用 `-v`。 |
-| --- |
+**注意：** `-s` 使 [adduser(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=adduser&section=8) 默认安静运行。稍后当我们想更改默认值时会使用 `-v`。
 
 ## 限制用户
 
 如果你有用户，可能已经想到限制他们的系统使用。DragonFly 提供多种方式让管理员限制个人可使用的系统资源量。这些限制分为两部分：磁盘配额与其他资源限制。
 
-磁盘配额限制用户的磁盘使用量，并提供一种无需每次计算就能快速检查使用量的方法。配额在\[quotas.html 第 12.12 节\]中讨论。
+磁盘配额限制用户的磁盘使用量，并提供一种无需每次计算就能快速检查使用量的方法。磁盘配额不在本文范围内。
 
 其他资源限制包括限制用户可消耗的 CPU、内存及其他资源量。这些限制通过登录类定义，并在此讨论。
 
@@ -267,11 +268,11 @@ UNIX® 环境中有各种不同命令可用于操作用户账户。下表总结�
 
   **注意：** 这是对消耗的 CPU ***时间*** 的限制，而不是 [top(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=top&section=1) 与 [ps(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=ps&section=1) 某些字段中显示的 CPU 百分比。撰写本文时，对后者的限制无法实现，而且相当无用：例如，合法使用编译器很容易在某个时间段内占用几乎 100% 的 CPU。
 
-- `filesize`：用户可拥有的文件最大大小。与\[quotas.html 磁盘配额\]不同，该限制针对单个文件，而不是用户拥有的所有文件集合。
+- `filesize`：用户可拥有的文件最大大小。与磁盘配额不同，该限制针对单个文件，而不是用户拥有的所有文件集合。
 
 - `maxproc`：用户可运行的最大进程数。这包括前台与后台进程。出于明显原因，该值不得大于 `kern.maxproc` [sysctl(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=sysctl&section=8) 指定的系统限制。还要注意，设置得太小可能会妨碍用户生产力：多次登录或执行管道通常很有用。某些任务（例如编译大型程序）也会产生多个进程（例如 [make(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=make&section=1)、[cc(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=cc&section=1) 及其他中间预处理器）。
 
-- `memorylocked`：进程可请求锁定到主内存的最大内存量（例如参见 [mlock(2)](https://leaf.dragonflybsd.org/cgi/web-man?command=mlock&section2)）。某些系统关键程序（例如 [amd(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=amd&section=8)）会锁定到主内存，以便在被换出时不会在系统困难时期加剧系统抖动。
+- `memorylocked`：进程可请求锁定到主内存的最大内存量（例如参见 [mlock(2)](https://leaf.dragonflybsd.org/cgi/web-man?command=mlock&section=2)）。某些系统关键程序（例如 [amd(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=amd&section=8)）会锁定到主内存，以便在被换出时不会在系统困难时期加剧系统抖动。
 
 - `memoryuse`：进程在任何给定时间可消耗的最大内存量。它包括核心内存与交换空间使用。这不是限制内存消耗的万能限制，但是一个好的起点。
 
@@ -285,13 +286,13 @@ UNIX® 环境中有各种不同命令可用于操作用户账户。下表总结�
 
 - 由 `/etc/rc` 在系统启动时启动的进程被分配到 `daemon` 登录类。
 
-- 尽管系统自带的 `/etc/rc.conf` 为大多数限制提供了合理的值，但只有你（管理员）知道什么适合你的系统。设置得太高可能让系统面临滥用，设置得太低可能影响生产力。
+- 尽管系统自带的 `/etc/login.conf` 为大多数限制提供了合理的值，但只有你（管理员）知道什么适合你的系统。设置得太高可能让系统面临滥用，设置得太低可能影响生产力。
 
 - X Window 系统（X11）用户可能应被授予比其他用户更多的资源。X11 本身占用大量资源，而且鼓励用户同时运行更多程序。
 
 - 记住，许多限制适用于单个进程，而不是用户整体。例如，把 `openfiles` 设为 50 意味着用户运行的每个进程最多可打开 50 个文件。因此，用户可打开的文件总量是 `openfiles` 的值乘以 `maxproc` 的值。这也适用于内存消耗。
 
-关于资源限制以及登录类与能力的一般信息，请查阅相关手册页：[cap_mkdb(1)](https://leaf.dragonflybsd.org/cgi/web-man?command#cap_mkdb&section1)、[getrlimit(2)](https://leaf.dragonflybsd.org/cgi/web-man?command=getrlimit&section=2)、[login.conf(5)](https://leaf.dragonflybsd.org/cgi/web-man?command=login.conf&section=5)。
+关于资源限制以及登录类与能力的一般信息，请查阅相关手册页：[cap_mkdb(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=cap_mkdb&section=1)、[getrlimit(2)](https://leaf.dragonflybsd.org/cgi/web-man?command=getrlimit&section=2)、[login.conf(5)](https://leaf.dragonflybsd.org/cgi/web-man?command=login.conf&section=5)。
 
 ## 个性化用户
 
@@ -301,9 +302,9 @@ UNIX® 环境中有各种不同命令可用于操作用户账户。下表总结�
 
 组就是一列用户。组由组名与 GID（组 ID）标识。在 DragonFly（以及大多数其他类 UNIX® 系统）中，内核用来决定进程是否被允许做某事的两个因素是用户 ID 及其所属组列表。与用户 ID 不同，进程有一个与之关联的组列表。你可能会听到某些地方提到用户或进程的***组 ID***；大多数时候，这只是指列表中的第一个组。
 
-组名到组 ID 的映射在 `/etc/group` 中。这是一个纯文本文件，包含四个冒号分隔的字段。第一个字段是组名，第二个是加密密码，第三个是组 ID，第四个是逗号分隔的成员列表。可以安全地手动编辑它（当然，前提是不要犯语法错误！）。关于语法的更完整描述，请参见 [group(5)](https://leaf.dragonflybsd.org/cgi/web-man?command#group&section5) 手册页。
+组名到组 ID 的映射在 `/etc/group` 中。这是一个纯文本文件，包含四个冒号分隔的字段。第一个字段是组名，第二个是加密密码，第三个是组 ID，第四个是逗号分隔的成员列表。可以安全地手动编辑它（当然，前提是不要犯语法错误！）。关于语法的更完整描述，请参见 [group(5)](https://leaf.dragonflybsd.org/cgi/web-man?command=group&section=5) 手册页。
 
-如果你不想手动编辑 `/etc/group`，可以使用 [pw(8)](https://leaf.dragonflybsd.org/cgi/web-man?command#pw&section8) 命令添加与编辑组。例如，要添加名为 `teamtwo` 的组并确认它存在，可以使用：
+如果你不想手动编辑 `/etc/group`，可以使用 [pw(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=pw&section=8) 命令添加与编辑组。例如，要添加名为 `teamtwo` 的组并确认它存在，可以使用：
 
 **示例 8-7. 使用 pw(8) 添加组**
 
@@ -323,14 +324,14 @@ UNIX® 环境中有各种不同命令可用于操作用户账户。下表总结�
 
     teamtwo:*:1100:jru
 
-`-M` 选项的参数是组成员用户的逗号分隔列表。从前面的章节可知，密码文件中也为每个用户包含一个组。后者（用户）由系统自动加入组列表；使用 `groupshow` 命令查询 [pw(8)](https://leaf.dragonflybsd.org/cgi/web-man?command#pw&section8) 时，该用户不会显示为成员，但通过 [id(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=id&section=1) 或类似工具查询时会显示。换句话说，[pw(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=pw&section=8) 只操作 `/etc/group` 文件；它永远不会尝试从 `/etc/passwd` 读取额外数据。
+`-M` 选项的参数是组成员用户的逗号分隔列表。从前面的章节可知，密码文件中也为每个用户包含一个组。后者（用户）由系统自动加入组列表；使用 `groupshow` 命令查询 [pw(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=pw&section=8) 时，该用户不会显示为成员，但通过 [id(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=id&section=1) 或类似工具查询时会显示。换句话说，[pw(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=pw&section=8) 只操作 `/etc/group` 文件；它永远不会尝试从 `/etc/passwd` 读取额外数据。
 
 **示例 8-9. 使用 id(1) 确定组成员关系**
 
-    % id jru
+    $ id jru
 
-    uid#1001(jru) gid1001(jru) groups=1001(jru), 1100(teamtwo)
+    uid=1001(jru) gid=1001(jru) groups=1001(jru), 1100(teamtwo)
 
 如你所见，`jru` 是组 `jru` 与 `teamtwo` 的成员。
 
-关于 [pw(8)](https://leaf.dragonflybsd.org/cgi/web-man?command#pw&section8) 的更多信息，请参见其手册页；关于 `/etc/group` 格式的更多信息，请查阅 [group(5)](https://leaf.dragonflybsd.org/cgi/web-man?command=group&section=5) 手册页。
+关于 [pw(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=pw&section=8) 的更多信息，请参见其手册页；关于 `/etc/group` 格式的更多信息，请查阅 [group(5)](https://leaf.dragonflybsd.org/cgi/web-man?command=group&section=5) 手册页。

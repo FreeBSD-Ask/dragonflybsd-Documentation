@@ -32,7 +32,7 @@
 
 ## 源代码管理
 
-在 DragonFly BSD 中，与其他 {\*}BSD 不同，我们使用 git 进行源代码管理。它非常强大，又易于使用。
+在 DragonFly BSD 中，与其他 *BSD 不同，我们使用 git 进行源代码管理。它非常强大，又易于使用。
 
 - git clone \<repo\> *对远程存储库做初始本地复制*
 - git pull \<repo\> *从远程存储库更新本地存储库*

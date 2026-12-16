@@ -2,7 +2,7 @@
 
 ## 第 18 章 串行通信
 
-**\*由 Ivailo Mladenov 重新组织并改写部分内容。\***
+**由 Ivailo Mladenov 重新组织并改写部分内容。**
 
 ## 概要
 
@@ -20,9 +20,9 @@ UNIX® 一直支持串行通信。事实上，最早的 UNIX 机器就依靠串�
 
 阅读本章之前，你应该：
 
-- 知道如何配置与安装新内核（\[kernelconfig.html 第 10 章\]）。
+- 知道如何配置与安装新内核（参见[配置自定义内核](../handbook/ConfigureKernel.md)）。
 
-- 理解 UNIX 权限与进程（\[basics.html 第 3 章\]）。
+- 理解 UNIX 权限与进程（参见 [UNIX 基础](../handbook/UnixBasics.md)）。
 
 - 能够获取你希望在 DragonFly 中使用的串行硬件（调制解调器或多端口卡）的技术手册。
 
@@ -89,9 +89,9 @@ UNIX® 一直支持串行通信。事实上，最早的 UNIX 机器就依靠串�
 
 在 DragonFly 中，通过 `/dev` 目录中的条目访问每个串行端口。有两种不同的条目：
 
-- 呼入端口命名为 `/dev/ttyd`***N\****，其中 `***N***` 是端口编号，从零开始。通常使用呼入端口连接终端。呼入端口要求串行线路断言数据载波检测（DCD）信号才能正常工作。
+- 呼入端口命名为 **/dev/ttydN**，其中 *N* 是端口编号，从零开始。通常使用呼入端口连接终端。呼入端口要求串行线路断言数据载波检测（DCD）信号才能正常工作。
 
-- 呼出端口命名为 `/dev/cuaa`***N\****。通常不为终端使用呼出端口，而只用于调制解调器。如果串行线缆或终端不支持载波检测信号，可以使用呼出端口。
+- 呼出端口命名为 **/dev/cuaaN**。通常不为终端使用呼出端口，而只用于调制解调器。如果串行线缆或终端不支持载波检测信号，可以使用呼出端口。
 
 如果把终端连接到第一个串行端口（MS-DOS® 中的 `COM1`），则使用 `/dev/ttyd0` 指代该终端。如果终端在第二个串行端口（也称为 `COM2`），使用 `/dev/ttyd1`，依此类推。
 
@@ -116,7 +116,7 @@ DragonFly 默认支持四个串行端口。在 MS-DOS 世界中，它们称为 `
     sio3 at 0x2e8-0x2ef irq 9 on isa
     sio3: type 16550A
 
-如果内核未识别所有串行端口，你可能需要为系统配置自定义 DragonFly 内核。关于配置内核的详细信息，请参见\[kernelconfig.html 第 12 章\]。
+如果内核未识别所有串行端口，你可能需要为系统配置自定义 DragonFly 内核。关于配置内核的详细信息，请参见[配置自定义内核](../handbook/ConfigureKernel.md)。
 
 内核配置文件的相关设备行如下：
 
@@ -129,7 +129,7 @@ DragonFly 默认支持四个串行端口。在 MS-DOS 世界中，它们称为 `
 
 ### 18.1.4 设备特殊文件
 
-内核中的大多数设备通过位于 `/dev` 目录的***设备特殊文件***访问。`sio` 设备通过 `/dev/ttyd`*N*（呼入）与 `/dev/cuaa`***N***（呼出）设备访问。DragonFly 还提供初始化设备（`/dev/ttyid`*N* 与 `/dev/cuaia`***N***）与锁定设备（`/dev/ttyld`*N* 与 `/dev/cuala`***N***）。初始化设备用于每次打开端口时初始化通信端口参数，例如为使用 `RTS/CTS` 信号进行流控的调制解调器设置 `crtscts`。锁定设备用于锁定端口标志，防止用户或程序更改某些参数；关于终端设置、锁定与初始化设备以及设置终端选项的信息，请分别参见 [termios(4)](https://leaf.dragonflybsd.org/cgi/web-man?command#termios&section4)、[sio(4)](https://leaf.dragonflybsd.org/cgi/web-man?command=sio&section=4) 与 [stty(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=stty&section=1) 手册页。
+内核中的大多数设备通过位于 `/dev` 目录的***设备特殊文件***访问。`sio` 设备通过 `/dev/ttyd`*N*（呼入）与 `/dev/cuaa`***N***（呼出）设备访问。DragonFly 还提供初始化设备（`/dev/ttyid`*N* 与 `/dev/cuaia`***N***）与锁定设备（`/dev/ttyld`*N* 与 `/dev/cuala`***N***）。初始化设备用于每次打开端口时初始化通信端口参数，例如为使用 `RTS/CTS` 信号进行流控的调制解调器设置 `crtscts`。锁定设备用于锁定端口标志，防止用户或程序更改某些参数；关于终端设置、锁定与初始化设备以及设置终端选项的信息，请分别参见 [termios(4)](https://leaf.dragonflybsd.org/cgi/web-man?command=termios&section=4)、[sio(4)](https://leaf.dragonflybsd.org/cgi/web-man?command=sio&section=4) 与 [stty(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=stty&section=1) 手册页。
 
 ### 18.1.5 串行端口配置
 
@@ -197,7 +197,7 @@ X 终端是可用终端中最复杂的一种。它们通常不连接串行端口
 
 本节介绍在 DragonFly 系统上需要配置什么，才能启用终端登录会话。它假定你已配置内核支持终端所连接的串行端口，并且已经连接好。
 
-回忆\[boot.html 第 10 章\]，`init` 进程负责系统启动时的所有进程控制与初始化。`init` 执行的任务之一是读取 `/etc/ttys` 文件，并在可用终端上启动 `getty` 进程。`getty` 进程负责读取登录名并启动 `login` 程序。
+回忆[启动过程](../handbook/Booting.md)，`init` 进程负责系统启动时的所有进程控制与初始化。`init` 执行的任务之一是读取 `/etc/ttys` 文件，并在可用终端上启动 `getty` 进程。`getty` 进程负责读取登录名并启动 `login` 程序。
 
 因此，要为 DragonFly 系统配置终端，应以 `root` 执行以下步骤：
 
@@ -213,7 +213,7 @@ X 终端是可用终端中最复杂的一种。它们通常不连接串行端口
 
 6.  强制 `init` 重新读取 `/etc/ttys` 文件。
 
-作为可选步骤，你可以在 `/etc/gettytab` 中创建条目，为第 2 步创建自定义 `***getty***` 类型。本章不解释如何这样做；建议查阅 [gettytab(5)](https://leaf.dragonflybsd.org/cgi/web-man?command#gettytab&section5) 与 [getty(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=getty&section=8) 手册页了解更多信息。
+作为可选步骤，你可以在 `/etc/gettytab` 中创建条目，为第 2 步创建自定义 `***getty***` 类型。本章不解释如何这样做；建议查阅 [gettytab(5)](https://leaf.dragonflybsd.org/cgi/web-man?command=gettytab&section=5) 与 [getty(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=getty&section=8) 手册页了解更多信息。
 
 #### 18.2.2.1 向 `/etc/ttys` 添加条目
 
@@ -228,7 +228,7 @@ X 终端是可用终端中最复杂的一种。它们通常不连接串行端口
     ttyd1   "/usr/libexec/getty std.38400"  wy50  on  insecure
     ttyd5   "/usr/libexec/getty std.19200"  vt100  on  insecure
 
-第一个字段通常指定终端特殊文件的名称，即它在 `/dev` 中的名称。第二个字段是该行要执行的命令，通常是 [getty(8)](https://leaf.dragonflybsd.org/cgi/web-man?command#getty&section8)。`getty` 初始化并打开线路、设置速度、提示输入用户名，然后执行 [login(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=login&section=1)。
+第一个字段通常指定终端特殊文件的名称，即它在 `/dev` 中的名称。第二个字段是该行要执行的命令，通常是 [getty(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=getty&section=8)。`getty` 初始化并打开线路、设置速度、提示输入用户名，然后执行 [login(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=login&section=1)。
 
 `getty` 程序接受一个（可选）命令行参数，即 `***getty***` 类型。`***getty***` 类型配置终端线路特性，例如 bps 速率与校验位。`getty` 程序从 `/etc/gettytab` 文件读取这些特性。
 
@@ -352,7 +352,7 @@ DragonFly 支持基于 NS8250、NS16450、NS16550 与 NS16550A 的 EIA RS-232C�
 
 #### 18.3.4.1 `/etc/gettytab`
 
-`/etc/gettytab` 是 [getty(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=getty&section=8) 的 [termcap(5)](https://leaf.dragonflybsd.org/cgi/web-man?command#termcap&section5) 风格配置文件。关于文件格式与能力列表的完整信息，请参见 [gettytab(5)](https://leaf.dragonflybsd.org/cgi/web-man?command=gettytab&section=5) 手册页。
+`/etc/gettytab` 是 [getty(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=getty&section=8) 的 [termcap(5)](https://leaf.dragonflybsd.org/cgi/web-man?command=termcap&section=5) 风格配置文件。关于文件格式与能力列表的完整信息，请参见 [gettytab(5)](https://leaf.dragonflybsd.org/cgi/web-man?command=gettytab&section=5) 手册页。
 
 ##### 18.3.4.1.1 锁定速度配置
 
@@ -363,7 +363,7 @@ DragonFly 支持基于 NS8250、NS16450、NS16550 与 NS16550A 的 EIA RS-232C�
 需要在 `/etc/gettytab` 中设置一个条目，向 `getty` 提供调制解调器所用速度的信息。如果有 2400 bps 调制解调器，可能可以使用现有的 `D2400` 条目。
 
     #
-    # Fast dialup terminals, 2400/1200/300 rotary (can start either way)
+    # 快速拨号终端，2400/1200/300 轮转（可从任一速度开始）
     #
     D2400|d2400|Fast-Dial-2400:\
             :nx#D1200:tc2400-baud:
@@ -375,7 +375,7 @@ DragonFly 支持基于 NS8250、NS16450、NS16550 与 NS16550A 的 EIA RS-232C�
 如果有更高速的调制解调器，可能需要在 `/etc/gettytab` 中添加条目；以下条目可用于接口最高速度为 19.2 Kbps 的 14.4 Kbps 调制解调器：
 
     #
-    # Additions for a V.32bis Modem
+    # V.32bis 调制解调器的补充条目
     #
     um|V300|High Speed Modem at 300,8-bit:\
             :nx#V19200:tcstd.300:
@@ -395,8 +395,8 @@ DragonFly 支持基于 NS8250、NS16450、NS16550 与 NS16550A 的 EIA RS-232C�
 如果有 28.8 Kbps 调制解调器，和/或希望在 14.4 Kbps 调制解调器上利用压缩，需要使用高于 19.2 Kbps 的通信速率。以下是从 57.6 Kbps 开始的 `gettytab` 条目示例：
 
     #
-    # Additions for a V.32bis or V.34 Modem
-    # Starting at 57.6 Kbps
+    # V.32bis 或 V.34 调制解调器的补充条目
+    # 从 57.6 Kbps 开始
     #
     vm|VH300|Very High Speed Modem at 300,8-bit:\
             :nx#VH57600:tcstd.300:
@@ -413,11 +413,11 @@ DragonFly 支持基于 NS8250、NS16450、NS16550 与 NS16550A 的 EIA RS-232C�
 
 #### 18.3.4.2 `/etc/ttys`
 
-`/etc/ttys` 文件的配置已在[示例 17-1](https://www.dragonflybsd.org/docs/docs/newhandbook/serial_communications/term.html#EX-ETC-TTYS)中介绍。调制解调器配置类似，但必须向 `getty` 传递不同参数，并指定不同终端类型。锁定速度与匹配速度配置的一般格式是：
+`/etc/ttys` 文件的配置已在前文“向 `/etc/ttys` 添加条目”中介绍。调制解调器配置类似，但必须向 `getty` 传递不同参数，并指定不同终端类型。锁定速度与匹配速度配置的一般格式是：
 
-    ttyd0   "/usr/libexec/getty `***xxx***`"   dialup on
+    ttyd0   "/usr/libexec/getty xxx"   dialup on
 
-上述行中的第一项是该条目的设备特殊文件——`ttyd0` 表示 `/dev/ttyd0` 是此 `getty` 要监视的文件。第二项 `"/usr/libexec/getty`***xxx***`"`（`***xxx***` 将替换为初始 `gettytab` 能力）是 `init` 将在设备上运行的进程。第三项 `dialup` 是默认终端类型。第四个参数 `on` 向 `init` 表示该线路可操作。还可以有第五个参数 `secure`，但只应用于物理安全的终端（例如系统控制台）。
+上述行中的第一项是该条目的设备特殊文件——`ttyd0` 表示 `/dev/ttyd0` 是此 `getty` 要监视的文件。第二项 `"/usr/libexec/getty xxx"`（其中 `xxx` 将替换为初始 `gettytab` 能力）是 `init` 将在设备上运行的进程。第三项 `dialup` 是默认终端类型。第四个参数 `on` 向 `init` 表示该线路可操作。还可以有第五个参数 `secure`，但只应用于物理安全的终端（例如系统控制台）。
 
 默认终端类型（上例中的 `dialup`）可能取决于本地偏好。`dialup` 是拨号线路上的传统默认终端类型，以便用户定制登录脚本，在终端为 `dialup` 时自动调整终端类型。不过，作者发现其站点更容易把默认终端类型指定为 `vt102`，因为用户只是在远程系统上使用 VT102 仿真。
 
@@ -433,7 +433,7 @@ DragonFly 支持基于 NS8250、NS16450、NS16550 与 NS16550A 的 EIA RS-232C�
 
     ttyd0   "/usr/libexec/getty std.19200"   dialup on
 
-如果调制解调器锁定在不同数据速率，请用适当的 `std.`***speed\**** 值代替 `std.19200`。确保使用 `/etc/gettytab` 中列出的有效类型。
+如果调制解调器锁定在不同数据速率，请用适当的 `std.` 与相应速度值组合代替 `std.19200`。确保使用 `/etc/gettytab` 中列出的有效类型。
 
 ##### 18.3.4.2.2 匹配速度配置
 
@@ -447,7 +447,7 @@ DragonFly 支持基于 NS8250、NS16450、NS16550 与 NS16550A 的 EIA RS-232C�
 
 例如，要在串行端口 #1（`COM2`）的呼入与呼出初始化设备上设置 `termios` 标志 `crtscts`，可以把以下行加入 `/etc/rc.serial`：
 
-    # Serial port initial configuration
+    # 串行端口初始配置
     stty -f /dev/ttyid1 crtscts
     stty -f /dev/cuaia1 crtscts
 
@@ -537,7 +537,7 @@ U.S. Robotics Sportster 14,400 外置调制解调器还有一些需要设置的 
 
 而调制解调器尚未接受呼叫，这意味着 `getty` 已完成对通信端口的打开。这可能表明线缆问题或调制解调器配置错误，因为调制解调器断言 CD（载波检测）之前，`getty` 不应能够打开通信端口。
 
-如果没有看到任何 `getty` 进程等待打开所需 `ttyd`***N\**** 端口，请再次检查 `/etc/ttys` 中的条目是否有误。同时检查日志文件 `/var/log/messages`，查看是否有来自 `init` 或 `getty` 的关于问题的日志消息。如果有任何消息，请再三检查配置文件 `/etc/ttys` 与 `/etc/gettytab`，以及相应的设备特殊文件 `/dev/ttydN`，查找错误、缺失条目或缺失设备特殊文件。
+如果没有看到任何 `getty` 进程等待打开所需 `ttydN` 端口，请再次检查 `/etc/ttys` 中的条目是否有误。同时检查日志文件 `/var/log/messages`，查看是否有来自 `init` 或 `getty` 的关于问题的日志消息。如果有任何消息，请再三检查配置文件 `/etc/ttys` 与 `/etc/gettytab`，以及相应的设备特殊文件 `/dev/ttydN`，查找错误、缺失条目或缺失设备特殊文件。
 
 #### 18.3.6.2 尝试拨入
 
@@ -579,9 +579,9 @@ Hayes 驱动不够智能，无法识别较新调制解调器的一些高级特�
 
 或者以 `root` 使用 `cu`，命令如下：
 
-    # cu -l`***line***` -s`***speed***`
+    # cu -l line -s speed
 
-`***line***` 是串行端口（例如 `/dev/cuaa0`），`***speed***` 是速度（例如 `57600`）。输入完 AT 命令后，按 **~.** 退出。
+*line* 是串行端口（例如 `/dev/cuaa0`），*speed* 是速度（例如 `57600`）。输入完 AT 命令后，按 **~.** 退出。
 
 ### 18.4.3 pn 能力中的 `@` 符号不起作用！
 
@@ -652,7 +652,7 @@ Hayes 驱动不够智能，无法识别较新调制解调器的一些高级特�
 
 **Ctrl** + **P** 是默认的***强制***字符，用于告诉 `tip` 下一个字符是字面数据。可以用 `~s` 转义把强制字符设置为任何其他字符，`~s` 意为***设置变量***。
 
-输入 `~sforce=`***single-char\****，后跟换行。`***single-char***` 是任何单个字符。如果省略 `***single-char***`，强制字符是 nul 字符，可以通过按 **Ctrl** + **2** 或 **Ctrl** + **Space** 得到。`***single-char***` 的一个不错值是 **Shift** + **Ctrl** + **6**，它只在某些终端服务器上使用。
+输入 `~sforce=`*single-char*，后跟换行。*single-char* 是任何单个字符。如果省略 *single-char*，强制字符是 nul 字符，可以通过按 **Ctrl** + **2** 或 **Ctrl** + **Space** 得到。*single-char* 的一个不错值是 **Shift** + **Ctrl** + **6**，它只在某些终端服务器上使用。
 
 可以在 `$HOME/.tiprc` 文件中指定以下内容，让强制字符随心所欲：
 
@@ -673,9 +673,9 @@ Hayes 驱动不够智能，无法识别较新调制解调器的一些高级特�
 
 如果与另一台 UNIX® 系统通信，可以用 `~p`（put）与 `~t`（take）发送和接收文件。这些命令在远程系统上运行 `cat` 与 `echo` 来接收和发送文件。语法是：
 
-`~p` local-file \[remote-file\]
+`~p local-file [remote-file]`
 
-`~t` remote-file \[local-file\]
+`~t remote-file [local-file]`
 
 没有错误检查，因此你可能应使用其他协议，例如 zmodem。
 
@@ -683,7 +683,7 @@ Hayes 驱动不够智能，无法识别较新调制解调器的一些高级特�
 
 要接收文件，请在远端启动发送程序，然后输入 `~C rz` 在本地开始接收。
 
-要发送文件，请在远端启动接收程序，然后输入 `~C sz`***files\**** 把它们发送到远程系统。
+要发送文件，请在远端启动接收程序，然后输入 `~C sz` **文件名** 把它们发送到远程系统。
 
 ------------------------------------------------------------------------
 
@@ -693,13 +693,13 @@ Hayes 驱动不够智能，无法识别较新调制解调器的一些高级特�
 
 DragonFly 能够在串行端口上仅使用哑终端作为控制台的系统上启动。这种配置对两类人有用：希望在没有连接键盘或显示器的机器上安装 DragonFly 的系统管理员，以及希望调试内核或设备驱动的开发者。
 
-如\[boot.html 第 10 章\]所述，DragonFly 采用三阶段引导。前两个阶段位于引导块代码中，存储在启动磁盘上 DragonFly 切片开头。引导块随后加载并运行引导加载器（`/boot/loader`）作为第三阶段代码。
+如[启动过程](../handbook/Booting.md)所述，DragonFly 采用三阶段引导。前两个阶段位于引导块代码中，存储在启动磁盘上 DragonFly 切片开头。引导块随后加载并运行引导加载器（`/boot/loader`）作为第三阶段代码。
 
 要设置串行控制台，必须配置引导块代码、引导加载器代码与内核。
 
 ### 18.5.2 串行控制台配置（简版）
 
-本节假定你使用默认设置，知道如何连接串行端口，只想要串行控制台的快速概览。如果这些步骤遇到困难，请参阅\[serialconsole-setup.html#SERIALCONSOLE-HOWTO 第 18.5.3 节\]中对所有选项与高级设置的更详细解释。
+本节假定你使用默认设置，知道如何连接串行端口，只想要串行控制台的快速概览。如果这些步骤遇到困难，请参阅下文“串行控制台配置”中对所有选项与高级设置的更详细解释。
 
 1.  连接串行端口。串行控制台将在 COM1 上。
 
@@ -713,7 +713,7 @@ DragonFly 能够在串行端口上仅使用哑终端作为控制台的系统上�
 
 1.  准备串行线缆。
 
-    你需要空调制解调器线缆，或标准串行线缆加空调制解调器适配器。关于串行线缆的讨论见[第 18.1.2 节](https://www.dragonflybsd.org/docs/docs/newhandbook/serial_communications/serial.html#SERIAL-CABLES-PORTS)。
+    你需要空调制解调器线缆，或标准串行线缆加空调制解调器适配器。关于串行线缆的讨论见上文“线缆与端口”。
 
 2.  拔下键盘。
 
@@ -747,7 +747,7 @@ DragonFly 能够在串行端口上仅使用哑终端作为控制台的系统上�
 
     device sio0 at isa? port IO_COM1 flags 0x10 irq 4
 
-    更多细节见 [sio(4)](https://leaf.dragonflybsd.org/cgi/web-man?command#sio&section4) 手册页。
+    更多细节见 [sio(4)](https://leaf.dragonflybsd.org/cgi/web-man?command=sio&section=4) 手册页。
 
     如果未设置标志，需要在另一个控制台上运行 UserConfig，或重新编译内核。
 
@@ -765,7 +765,7 @@ DragonFly 能够在串行端口上仅使用哑终端作为控制台的系统上�
 
     使用 `-P` 选项自动选择控制台，或使用 `-h` 选项激活串行控制台。
 
-    也可以包含 [boot(8)](https://leaf.dragonflybsd.org/cgi/web-man?command#boot&section8) 中描述的其他选项。
+    也可以包含 [boot(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=boot&section=8) 中描述的其他选项。
 
     除 `-P` 外，这些选项会传给引导加载器（`/boot/loader`）。引导加载器仅通过检查 `-h` 选项状态来确定内部视频或串行端口哪个应成为控制台。这意味着如果在 `/boot.config` 中指定 `-D` 但未指定 `-h`，串行端口只能在引导块期间用作控制台；引导加载器将使用内部视频显示作为控制台。
 
@@ -802,7 +802,7 @@ DragonFly 能够在串行端口上仅使用哑终端作为控制台的系统上�
 
     如果希望使用串行控制台但在串行终端上看不到提示，说明设置有问题。与此同时，可以输入 `-h` 并按 Enter/Return（如果可能），告诉引导块（以及随后的引导加载器与内核）选择串行端口作为控制台。系统运行后，再回头检查出了什么问题。
 
-引导加载器加载并进入启动过程第三阶段后，仍可以通过在引导加载器中设置适当环境变量，在内部控制台与串行控制台之间切换。见\[serialconsole-setup.html#SERIALCONSOLE-LOADER 第 18.5.6 节\]。
+引导加载器加载并进入启动过程第三阶段后，仍可以通过在引导加载器中设置适当环境变量，在内部控制台与串行控制台之间切换。见下文“从引导加载器更改控制台”。
 
 ### 18.5.4 小结
 
@@ -874,7 +874,7 @@ DragonFly 能够在串行端口上仅使用哑终端作为控制台的系统上�
 
 5.  重新构建并安装内核。
 
-6.  用 [disklabel(8)](https://leaf.dragonflybsd.org/cgi/web-man?command#disklabel&section8) 把引导块写入启动磁盘，并从新内核启动。
+6.  用 [disklabel(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=disklabel&section=8) 把引导块写入启动磁盘，并从新内核启动。
 
 #### 18.5.5.3 从串行线路进入 DDB 调试器
 
@@ -937,7 +937,7 @@ DragonFly 能够在串行端口上仅使用哑终端作为控制台的系统上�
 
 #### 18.5.6.2 使用 `sio0` 以外的串行端口作为控制台
 
-使用 `sio0` 以外的串行端口作为串行控制台需要重新编译引导加载器。请遵循\[serialconsole-setup.html#SERIALCONSOLE-COM2 第 18.5.5.2 节\]所述步骤。
+使用 `sio0` 以外的串行端口作为串行控制台需要重新编译引导加载器。请遵循上文“使用 `sio0` 以外的串行端口作为控制台”所述步骤。
 
 ### 18.5.7 注意事项
 

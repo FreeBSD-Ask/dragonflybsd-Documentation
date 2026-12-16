@@ -4,7 +4,7 @@
 
 启动计算机并加载操作系统的过程称为***引导过程（bootstrap process）***，或简称为***启动（booting）***。DragonFly 的启动过程在定制系统启动时的行为方面提供了很大的灵活性，允许你从同一台计算机上安装的不同操作系统，甚至同一操作系统的不同版本或已安装内核中选择。
 
-本章详述可以设置的配置选项，以及如何自定义 DragonFly 启动过程。这涵盖从启动开始直到 DragonFly 内核启动、探测设备并启动 [init(8)](https://leaf.dragonflybsd.org/cgi/web-man?command#init&section8) 之前发生的一切。如果你不太确定这发生在什么时候，它发生在文字颜色从亮白色变为灰色之时。
+本章详述可以设置的配置选项，以及如何自定义 DragonFly 启动过程。这涵盖从启动开始直到 DragonFly 内核启动、探测设备并启动 [init(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=init&section=8) 之前发生的一切。如果你不太确定这发生在什么时候，它发生在文字颜色从亮白色变为灰色之时。
 
 阅读本章后，你将了解：
 
@@ -12,7 +12,7 @@
 
 - 可以传给 DragonFly 引导各组件的选项，用于控制启动过程。
 
-- [device.hints(5)](https://leaf.dragonflybsd.org/cgi/web-man?command#device.hints&section5&manpath=FreeBSD+5.2-current) 的基础知识。
+- [device.hints(5)](https://leaf.dragonflybsd.org/cgi/web-man?command=device.hints&section=5&manpath=FreeBSD+5.2-current) 的基础知识。
 
   **仅限 x86：** 本章只描述运行在 x86 系统上的 DragonFly 启动过程。
 

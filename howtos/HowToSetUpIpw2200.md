@@ -18,25 +18,25 @@
 
       # kldload if_iwi 
 
-    如果没有错误消息，必要模块已加载。如果看到：
+如果没有错误消息，必要模块已加载。如果看到：
 
       kldload: can't load if_iwi: File exists
 
-    也没问题，表示模块已为你加载。顺便说一句，可以用以下命令检查是否已加载：
+也没问题，表示模块已为你加载。顺便说一句，可以用以下命令检查是否已加载：
 
-      # kldstat | grep if_iwi 
+      # kldstat | grep if_iwi
 
-    如果模块已加载，应返回类似：
+如果模块已加载，应返回类似：
 
       6    1 0xc0759000 c2c8     if_iwi.ko
 
-    如果没有该内核模块，必须构建新内核。必要信息见 [“DragonFlyBSD 手册第 9 章”](http://leaf.dragonflybsd.org/~justin/handbook/kernelconfig.htm)：（http://leaf.dragonflybsd.org/~justin/handbook/kernelconfig.html）。
+如果没有该内核模块，必须构建新内核。必要信息见[构建自定义内核的说明](http://leaf.dragonflybsd.org/~justin/handbook/kernelconfig.htm)。
 
-    之后可以通过 /boot/loader.conf 自动加载内核驱动。
+之后可以通过 /boot/loader.conf 自动加载内核驱动。
 
-    # 获取固件
+## 获取固件
 
-    如果已在机器上设置 pkgsrc 系统，可以这样安装：
+如果已在机器上设置 pkgsrc 系统，可以这样安装：
 
       # cd /usr/pkgsrc/sysutils/iwi-firmware
       # make install clean

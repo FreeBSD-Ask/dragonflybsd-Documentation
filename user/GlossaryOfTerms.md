@@ -44,7 +44,7 @@ CAPS 设施实现在 [lwkt_caps.c](http://www.dragonflybsd.org/cgi-bin/cvsweb.cg
 
 轻量级内核线程。DragonFly BSD 中实现的新内核线程与调度机制。LWKT 调度器只对内核应用其调度决策，独立于用户态 4.4BSD 调度器。
 
-LWKT 拥有完全 MP 干净的 API，并允许按线程关闭 BGL；这符合把内核子系统线程化的目标，并提供清晰直接的路径，把子系统从 BGL 下移出。
+LWKT 拥有完全支持多处理器（MP）的 API，并允许按线程关闭 BGL；这符合把内核子系统线程化的目标，并提供清晰直接的路径，把子系统从 BGL 下移出。
 
 LWKT 设施实现在 src/sys/kern/lwkt\_\*.c；特别是 [lwkt_thread.c](http://www.dragonflybsd.org/cgi-bin/cvsweb.cgi/~checkout~/src/sys/kern/lwkt_thread.c)（http://www.dragonflybsd.org/cgi-bin/cvsweb.cgi/~checkout~/src/sys/kern/lwkt_thread.c）、[lwkt_msgport.c](http://www.dragonflybsd.org/cgi-bin/cvsweb.cgi/~checkout~/src/sys/kern/lwkt_msgport.c)（http://www.dragonflybsd.org/cgi-bin/cvsweb.cgi/~checkout~/src/sys/kern/lwkt_msgport.c）与 [lwkt_token.c](http://www.dragonflybsd.org/cgi-bin/cvsweb.cgi/~checkout~/src/sys/kern/lwkt_token.c)（http://www.dragonflybsd.org/cgi-bin/cvsweb.cgi/~checkout~/src/sys/kern/lwkt_token.c）。
 

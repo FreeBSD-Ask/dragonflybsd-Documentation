@@ -259,7 +259,7 @@ pkgsrc 在*软件包目录*（默认 `/usr/pkgsrc/<category>/<package>`）中包
 
 如果你打算把程序移植到 DragonFly 并希望分享工作，pkgsrc 是理想选择。首先要查询该应用是否已在集合中。如果不在，你可以自由添加工作并注册为 Port 维护者。
 
-本节尝试提供一些向 pkgsrc 集合提交更改的最低限度指导。这些信息不完整，真正提交前请仔细查阅[提交与提交](http://www.netbsd.org/docs/pkgsrc/submit.html)页面。
+本节尝试提供一些向 pkgsrc 集合提交更改的最低限度指导。这些信息不完整，真正提交前请仔细查阅[提交与提交更改](http://www.netbsd.org/docs/pkgsrc/submit.html)页面。
 
 源代码软件包可以通过 gtk-send-pr 软件包（pr=Problem Report）提交，或访问 [NetBSD Problem Report](http://www.netbsd.org/support/send-pr.html) 页面。pkgsrc 开发者指南关于该工具的说明总结如下：
 

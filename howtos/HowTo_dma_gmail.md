@@ -42,7 +42,7 @@ dma：属于 DragonFly 基本系统，因此你已经有它了。
 
     INSECURE
 
-\*\*注意：使用上面的 INSECURE 指令前，请先阅读 man dma
+> **注意：** 使用上面的 INSECURE 指令前，请先阅读 man dma。
 
 #### mutt
 

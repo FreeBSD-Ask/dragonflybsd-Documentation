@@ -142,7 +142,7 @@ shell 会打印出 `rm foo[BEEP].bar`。
 
 再例如，以非 root 运行 `ls`：
 
-    % ls
+    $ ls
 
 记住，如果你愿意，也可以以 root 运行（好像你有选择似的；现在让我们快速创建一个新用户）。
 
@@ -166,29 +166,29 @@ shell 会打印出 `rm foo[BEEP].bar`。
 
 现在命令提示符中应该会看到 `%` 字符。试试：
 
-    % whoami
+    $ whoami
 
 在继续之前，你应该了解命令参数。命令参数是命令之后的字符/单词：
 
-    % ls /usr
+    $ ls /usr
 
 在这个例子中，**/usr** 是 **ls** 的参数。
 
 命令也有选项。选项是跟在 **-**（短选项）或 **--**（长选项）后面的参数。输入：
 
-    % ls -a -l
+    $ ls -a -l
 
 等价于：
 
-    % ls -al
+    $ ls -al
 
 也等价于：
 
-    % ls -la
+    $ ls -la
 
 以及：
 
-    % ls -l -a
+    $ ls -l -a
 
 ### 使用 root 账户
 
@@ -196,7 +196,7 @@ shell 会打印出 `rm foo[BEEP].bar`。
 
 要使用 root 账户，只需输入：
 
-    % su
+    $ su
     Password:
     #
 
@@ -224,9 +224,9 @@ shell 的另一个功能是环境变量。环境变量是存储在 shell 环境�
 
 每个用户都可以通过使用不同的 shell、编辑器、键绑定、语言等，设置自己的环境以适应系统使用方式。
 
-设置环境变量因 shell 而异。例如，要在 csh(1) 或 tcsh(1) 下设置或修改 `EDITOR` 环境变量，可以这样把 `EDITOR` 设为 **/bin/ed**：
+设置环境变量因 shell 而异。例如，要在 csh(1) 或 tcsh(1) 下设置或修改 `EDITOR` 环境变量，可以这样把 `EDITOR` 设为 **/usr/local/bin/ed**：
 
-    % setenv EDITOR /usr/local/bin/ed
+    $ setenv EDITOR /usr/local/bin/ed
 
 在 Bourne shell 下：
 
@@ -258,39 +258,39 @@ DragonFly 上最全面的文档形式是手册页。系统上几乎每个程序�
 
 这些手册可以用 man(1) 命令查看。man(1) 的用法很简单：
 
-    % man command
+    $ man command
 
 **command** 是你想了解的命令名称。例如，要了解更多关于 man(1) 命令的信息，输入：
 
-    % man man
+    $ man man
 
 某些情况下，同一主题可能出现在在线手册的多个章节中。例如，有 chmod(1) 用户命令与 chmod(2) 系统调用。此时，可以通过指定章节告诉 man(1) 你想要哪一个：
 
-    % man 2 chmod
+    $ man 2 chmod
 
 这会显示系统调用 chmod(2) 的手册页。
 
 如果你知道命令名称，只想了解如何使用它，这很好；但如果你记不起命令名称呢？可以用 apropos(1) 在命令描述中搜索关键字：
 
-    % apropos mail
+    $ apropos mail
 
 使用该命令，你会看到描述中包含 **mail** 关键字的命令列表。这与使用以下命令在功能上等价：
 
-    % man -k mail
+    $ man -k mail
 
 所以，你看着 **/usr/bin** 中那些花哨的命令却不知道它们做什么，可以使用 whatis(1)：
 
-    % whatis vi
+    $ whatis vi
 
 这与使用以下命令在功能上等价：
 
-    % man -f vi
+    $ man -f vi
 
 ### GNU Info 文件
 
 DragonFly 包含许多由自由软件基金会（FSF）生产的应用与工具。除手册页外，这些程序还附带更详尽的超文本文档，称为 info 文件，可以用 info(1) 命令查看；如果安装了 **emacs**，也可以用 **emacs** 的 info 模式查看。要使用 info(1) 命令，只需输入：
 
-    % info
+    $ info
 
 要获得简短介绍，输入 `h`。要获得快速命令参考，输入 `?`。
 
@@ -312,7 +312,7 @@ DragonFly 中的许多配置通过编辑文本文件完成。因此，熟悉文�
 
 最容易、最简单的编辑器是 ee(1)，意为 easy editor。要启动 ee(1)，可在命令行输入：
 
-    % ee filename
+    $ ee filename
 
 其中 `filename` 是要编辑的文件名。例如，要编辑 **/etc/rc.conf**，输入：
 
@@ -326,11 +326,11 @@ DragonFly 基本系统还自带更强大的文本编辑器，例如 vi(1)；其�
 
 如果不知道如何使用 vim(1)：
 
-    % vimtutor
+    $ vimtutor
 
 如果不知道如何使用 emacs(1)，请执行：
 
-    % emacs
+    $ emacs
 
 然后按 **Ctrl - h t**。
 
@@ -357,7 +357,7 @@ DragonFly 作为 BSD UNIX® 的直接后裔，基于若干关键 UNIX 概念。�
 
 你可以对 ls(1) 使用 `-l` 命令行参数查看长目录列表，其中包含一列显示文件对所有者、组与其他所有人的权限信息。例如，在任意目录中执行 `ls -l` 可能显示：
 
-    % ls -l
+    $ ls -l
     total 530
     -rw-r--r--  1 root  wheel     512 Sep  5 12:31 myfile
     -rw-r--r--  1 root  wheel     512 Sep  5 12:31 otherfile
@@ -397,11 +397,11 @@ DragonFly 作为 BSD UNIX® 的直接后裔，基于若干关键 UNIX 概念。�
 
 这些值与 chmod(1) 命令一起使用，方式与之前相同，但使用字母。例如，可以使用以下命令阻止其他用户访问 `FILE`：
 
-    % chmod go=FILE
+    $ chmod go=FILE
 
 当必须对文件进行多组更改时，可以提供逗号分隔的列表。例如，以下命令会移除组与 ***world*** 对 `FILE` 的写权限，然后为所有人添加执行权限：
 
-    % chmod go-w,a+x FILE
+    $ chmod go-w,a+x FILE
 
 ### DragonFly 文件标志
 
@@ -547,7 +547,7 @@ umount(8) 命令接受挂载点、设备名，或 `-a`、`-A` 选项之一作为
 
 **多文件系统的优点**
 
-- 不同文件系统可以有不同的***挂载选项***。例如，通过仔细规划，根文件系统可以以只读方式挂载，使你无法无意中删除或编辑关键文件。把用户可写的文件系统（例如 `/home`）与其他文件系统分开，还可以让它们以 ***nosuid*** 挂载；该选项会阻止文件系统上存储的可执行文件的 ***suid***/***guid*** 位生效，可能提高安全性。
+- 不同文件系统可以有不同的***挂载选项***。例如，通过仔细规划，根文件系统可以以只读方式挂载，使你无法无意中删除或编辑关键文件。把用户可写的文件系统（例如 `/home`）与其他文件系统分开，还可以让它们以 ***nosuid*** 挂载；该选项会阻止文件系统上存储的可执行文件的 ***suid***/***sgid*** 位生效，可能提高安全性。
 
 - UFS 文件系统会根据文件系统的使用方式自动优化文件布局。因此，包含许多频繁写入的小文件的文件系统，与包含较少较大文件的文件系统会有不同的优化。如果只有一个大型文件系统，这种优化就会失效。
 
@@ -656,7 +656,7 @@ DragonFly 是多任务操作系统。这意味着看起来有多个程序同时�
 
 默认情况下，`ps` 只显示你拥有的、正在运行的命令。例如：
 
-    % ps
+    $ ps
        PID  TT  STAT      TIME COMMAND
       1334  0  I0s      0:00.04 -tcsh (tcsh)
       1344  0  S3+      1:44.95 toxic
@@ -675,10 +675,10 @@ ps(1) 支持许多不同选项来改变显示的信息。最有用的选项组�
 
 top(1) 的输出类似。一个示例会话如下：
 
-    % top
+    $ top
     load averages:  2.27,  2.53,  2.49;               up 0+08:40:44        04:17:09
     49 processes: 1 running, 49 active
-    CPU states:     % user,     % nice,     % system,     % interrupt,     % idle
+    CPU states:     $ user,     $ nice,     $ system,     $ interrupt,     $ idle
     Memory: 4K Active, 4K Inact, 131098G Wired, 131088G Cache, 391M Buf, 536870904G
     Swap: 8192M Total, 100M Used, 8092M Free, 1% Inuse
 
@@ -728,7 +728,7 @@ top(1) 每五秒自动更新显示；可以用 `s` 选项更改。
 
 1.  找到要发送信号的进程 ID。使用 ps(1) 与 grep(1) 完成。grep(1) 命令用于搜索输出，查找你指定的字符串。该命令以普通用户运行，而 inetd(8) 以 `root` 运行，因此必须给 ps(1) 提供 `ax` 选项：
 
-        % ps -ax | grep inetd
+        $ ps -ax | grep inetd
         198  ??  IWs    0:00.00 inetd -wW
 
     因此 inetd(8) 的 PID 是 198。某些情况下，`grep inetd` 命令本身也可能出现在此输出中。这是因为 ps(1) 查找运行进程列表的方式。

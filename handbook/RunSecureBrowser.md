@@ -1,8 +1,10 @@
 # 如何运行更安全的浏览器
 
+> **译者注：** 原文将组文件写作 `/etc/groups`，按 DragonFly/BSD 的实际路径校正为 `/etc/group`。
+
 在你可能安装的所有应用中，浏览器大概是最有用的，同时也是最容易暴露于第三方漏洞利用的。以下是一些简单但稍显复杂（如果你熟悉 BSD/Linux，就会觉得容易）的说明，教你如何让浏览器更安全一些。
 
-我们 DragonFlyBSD 建议你在与主账户不同的账户下运行浏览器。为此可以创建一个或多个附加用户账户（我使用 `dfw1`、`dfw2` 与 `dfw3`），其唯一用途就是运行浏览器。以 **`dfw1`** 为例。你需要创建该账户，在其中设置 `.ssh/authorized_keys` 以接受来自主账户的 ssh，并把新账户加入 `/etc/groups` 中的 `video` 组，使其能够访问 GPU 加速功能。此外，登录主账户时，你还需要把 `.Xauthority` 文件复制到附加用户账户。完成这些设置后，就可以从主账户用类似下面的命令运行浏览器；也可以把该脚本编程为你喜欢的窗口管理器或桌面环境中的按钮，以便操作：
+我们 DragonFlyBSD 建议你在与主账户不同的账户下运行浏览器。为此可以创建一个或多个附加用户账户（我使用 `dfw1`、`dfw2` 与 `dfw3`），其唯一用途就是运行浏览器。以 **`dfw1`** 为例。你需要创建该账户，在其中设置 `.ssh/authorized_keys` 以接受来自主账户的 ssh，并把新账户加入 `/etc/group` 中的 `video` 组，使其能够访问 GPU 加速功能。此外，登录主账户时，你还需要把 `.Xauthority` 文件复制到附加用户账户。完成这些设置后，就可以从主账户用类似下面的命令运行浏览器；也可以把该脚本编程为你喜欢的窗口管理器或桌面环境中的按钮，以便操作：
 
     ssh localhost -l dfw1 -n "env DISPLAY=:0.0 chrome --site-per-process"
 
@@ -26,7 +28,7 @@
     Use password-based authentication? [yes]: no
     Lock out the account after creation? [no]:
     Username   : dfw1
-    Password   : <disabled>
+    Password   :
     Full Name  : Dummy User1
     Uid        : 1006
     Class      :
@@ -116,7 +118,7 @@
 
 - 主账户的 `.ssh/id_rsa*` 文件如果尚未受保护，应设为*受密码保护*。我在 `~/bin/go` 脚本开头放置的 `ssh-add` 命令，是为了让你在 X 会话中使用自己的密钥之前先获得访问权限。
 
-- 如果怀疑遭到入侵，首先要断开工作站与互联网的连接，然后用 `killall` 停止（而不是杀死）以 `dfw1`、`dfw2` 与 `dfw3` 运行的任何进程。然后停止任何看起来可疑的进程。接着深入系统，更仔细地检查，直到你满意为止。
+- 如果怀疑遭到入侵，首先要断开工作站与互联网的连接，然后用 `killall` 向以 `dfw1`、`dfw2` 与 `dfw3` 运行的所有进程发送 STOP 信号（而不是 KILL 信号）。然后对任何看起来可疑的进程发送 STOP 信号。接着深入系统，更仔细地检查，直到你满意为止。
 
 ## chrome 的 `--site-per-process` 选项
 

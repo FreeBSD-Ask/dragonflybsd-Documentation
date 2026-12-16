@@ -21,7 +21,7 @@ DragonFlyBSD 社区维基（Community Wiki）8 个文档分区的简体中文翻
 
 ## 目录结构
 
-```text
+```sh
 dragonflybsd-Documentation/
 ├── SUMMARY.md              # GitBook 目录（唯一数据源）
 ├── mu-lu.md                # 目录副本

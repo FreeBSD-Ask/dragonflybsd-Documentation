@@ -6,7 +6,7 @@
 
 ## CPU C 状态
 
-让 CPU 切换到比默认 C1 更低的 C 状态。在 DragonFly 中，这可以通过 *hw.acpi.cpu.cx_lowest* 或 *hw.cpu\[NUM\].cx_lowest* [sysctl(8)](https://leaf.dragonflybsd.org/cgi/web-man/?command#sysctl&section8) 控制。CPU 必须支持更低状态。用 *hw.acpi.cpu.cx_lowest* 可以一次控制所有 CPU（核心），用 *hw.cpu\[NUM\].cx_lowest* 可单独控制每个 CPU。*hw.cpu\[NUM\].cx_supported* 给出受支持 C 状态列表及每个状态的延迟（从 Cx 切换到 C0 需要多久）。*hw.cpu\[NUM\].cx_usage* 给出一些统计。
+让 CPU 切换到比默认 C1 更低的 C 状态。在 DragonFly 中，这可以通过 *hw.acpi.cpu.cx_lowest* 或 *hw.cpu\[NUM\].cx_lowest* [sysctl(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=sysctl&section=8) 控制。CPU 必须支持更低状态。用 *hw.acpi.cpu.cx_lowest* 可以一次控制所有 CPU（核心），用 *hw.cpu\[NUM\].cx_lowest* 可单独控制每个 CPU。*hw.cpu\[NUM\].cx_supported* 给出受支持 C 状态列表及每个状态的延迟（从 Cx 切换到 C0 需要多久）。*hw.cpu\[NUM\].cx_usage* 给出一些统计。
 
 通常你会希望一次控制所有 CPU：
 
@@ -47,7 +47,7 @@ ACPI 只支持到 C3 状态，但现代移动 CPU 支持到 C6。可以强制 CP
 
 ## 频率调节
 
-使用 [powerd(8)](https://leaf.dragonflybsd.org/cgi/web-man/?command=powerd&section=8) 进行频率调节，把 `powerd_enable="YES"` 加入 */etc/rc.conf*。然后可以在 sysctl 中观察频率值（示例来自 leaf.dragonflybsd.org 机器）：
+使用 [powerd(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=powerd&section=8) 进行频率调节，把 `powerd_enable="YES"` 加入 */etc/rc.conf*。然后可以在 sysctl 中观察频率值（示例来自 leaf.dragonflybsd.org 机器）：
 
      $ sysctl hw.acpi.cpu | grep px
      hw.acpi.cpu.px_dom3.available: 2600 1300
@@ -70,9 +70,9 @@ ACPI 只支持到 C3 状态，但现代移动 CPU 支持到 C6。可以强制 CP
 
 可以查看：
 
-- [acpi_video(4)](https://leaf.dragonflybsd.org/cgi/web-man/?command#acpi_video&section4)——ACPI 视频扩展。应在每台现代笔记本上工作，但接口……混乱……
-- [acpi_thinkpad(4)](https://leaf.dragonflybsd.org/cgi/web-man/?command#acpi_thinkpad&section4)——用于 IBM/Lenovo Thinkpad 笔记本各种功能的 ACPI 驱动。亮度控制在新款笔记本上工作不佳，修复在我的 TODO 中。
-- [acpi_toshiba(4)](https://leaf.dragonflybsd.org/cgi/web-man/?command#acpi_toshiba&section4)——用于 Toshiba 笔记本所用的 HCI（硬件控制接口）的 ACPI 驱动。我没有 Toshiba，未测试。
+- [acpi_video(4)](https://leaf.dragonflybsd.org/cgi/web-man?command=acpi_video&section=4)——ACPI 视频扩展。应在每台现代笔记本上工作，但接口……混乱……
+- [acpi_thinkpad(4)](https://leaf.dragonflybsd.org/cgi/web-man?command=acpi_thinkpad&section=4)——用于 IBM/Lenovo Thinkpad 笔记本各种功能的 ACPI 驱动。亮度控制在新款笔记本上工作不佳，修复在我的 TODO 中。
+- [acpi_toshiba(4)](https://leaf.dragonflybsd.org/cgi/web-man?command=acpi_toshiba&section=4)——用于 Toshiba 笔记本所用的 HCI（硬件控制接口）的 ACPI 驱动。我没有 Toshiba，未测试。
 - [xbacklight(1)](http://pkgsrc.se/x11/xbacklight)——使用 RandR 扩展调节背光亮度的用户态应用。应适用于所有 Intel 图形芯片与较新的 ATI/AMD 芯片。
 
 在我的 X61s 上，用 acpi_video(4) 把背光从 100% 调到 20%（仍完全可用），功耗约差 2.6W。
@@ -81,7 +81,7 @@ ACPI 只支持到 C3 状态，但现代移动 CPU 支持到 C6。可以强制 CP
 
 把未使用的网络接口 down 掉（ifconfig if\[NUM\] down）。这对功耗与温度都可能有巨大影响，尤其是无线设备。
 
-在我的 X61s 上配合 [ath(4)](https://leaf.dragonflybsd.org/cgi/web-man/?command=ath&section=4) 卡，功耗约差 2.5W，温度约差 10°C（根据 [acpi_thinkpad(4)](https://leaf.dragonflybsd.org/cgi/web-man/?command=acpi_thinkpad&section4) 传感器）。
+在我的 X61s 上配合 [ath(4)](https://leaf.dragonflybsd.org/cgi/web-man?command=ath&section=4) 卡，功耗约差 2.5W，温度约差 10°C（根据 [acpi_thinkpad(4)](https://leaf.dragonflybsd.org/cgi/web-man/?command=acpi_thinkpad&section4) 传感器）。
 
 ## 未使用的设备
 
@@ -89,9 +89,9 @@ DragonFly 允许把未使用的设备（未附加驱动）置于 D3（断电）�
 
 节能效果高度取决于硬件。以下是我的 X61s 上的一些数字：
 
-- [em(4)](https://leaf.dragonflybsd.org/cgi/web-man/?command#em&section4)——无差异
+- [em(4)](https://leaf.dragonflybsd.org/cgi/web-man?command=em&section=4)——无差异
 - [ath(4)](https://leaf.dragonflybsd.org/cgi/web-man/?command#ath&section4)——约 0.2W
-- [snd_hda(4)](https://leaf.dragonflybsd.org/cgi/web-man/?command#snd_hda&section4)——约 0.3W
+- [snd_hda(4)](https://leaf.dragonflybsd.org/cgi/web-man?command=snd_hda&section=4)——约 0.3W
 
 [这里](http://www.techarp.com/showarticle.aspx?artno=420&pgno=4)可以找到关于设备 D 状态的更多一般信息。
 

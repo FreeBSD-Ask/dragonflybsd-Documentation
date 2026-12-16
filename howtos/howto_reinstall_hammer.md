@@ -86,7 +86,7 @@
 
 这部分很关键。这样做会丢失所选磁盘上的所有数据。
 
-*\*警告：不建议使用 fdisk。在还能用时请使用其他分区工具 \**
+> **警告：** 不建议使用 fdisk。在还能用时请使用其他分区工具。
 
 初始化磁盘并分区。之后必须手动分区磁盘，而用 fdisk 可能很不好玩。
 
@@ -232,8 +232,6 @@
     pfs-upgrade of PFS#2 () succeeded
     # hammer pfs-upgrade /root/target/pfs/home
     pfs-upgrade of PFS#4 () succeeded
-    # hammer pfs-upgrade /root/target/pfs/var
-
     # hammer pfs-upgrade /root/target/pfs/var
     pfs-upgrade of PFS#1 () succeeded
     # hammer pfs-master /root/target/pfs/var.tmp

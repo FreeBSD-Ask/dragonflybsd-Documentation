@@ -280,7 +280,7 @@
     # fgrep -i packages= /etc/dsynth/dsynth.ini
     Directory_packages= /build/dsynth/live_packages
     # cat /usr/local/etc/pkg/repos/00_synth.conf
-    # Automatically generated.
+    # 自动生成。
 
     Synth: {
       url      : file:///build/dsynth/live_packages

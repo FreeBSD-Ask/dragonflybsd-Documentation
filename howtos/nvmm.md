@@ -249,7 +249,7 @@ NVMM 独特设计概览：\
 
 #### DHCP 与 DNS
 
-可以在网桥接口上运行 DHCP 服务器，为客人提供自动 IP 地址配置。同样，可以为客人提供 DNS 服务。
+可以在网桥接口上运行 DHCP 服务器，为客户机提供自动 IP 地址配置。同样，可以为客户机提供 DNS 服务。
 
 待办：`dnsmasq`
 
@@ -283,7 +283,7 @@ NVMM 独特设计概览：\
 - [libnvmm API 代码](https://gitweb.dragonflybsd.org/dragonfly.git/tree/HEAD:/lib/libnvmm)
 - [libnvmm 测试用例](https://gitweb.dragonflybsd.org/dragonfly.git/tree/HEAD:/test/testcases/libnvmm)
 - [nvmmctl 工具代码](https://gitweb.dragonflybsd.org/dragonfly.git/tree/HEAD:/usr.sbin/nvmmctl)
-- 示例：[calc-vm](https://gitweb.dragonflybsd.org/dragonfly.git/blob/HEAD:/test/nvmm/calc-vm.c)、[demo](https://gitweb.dragonflybsd.org/dragonfly.git/blob/HEAD:/test/nvmm/deomo)
+- 示例：[calc-vm](https://gitweb.dragonflybsd.org/dragonfly.git/blob/HEAD:/test/nvmm/calc-vm.c)、[demo](https://gitweb.dragonflybsd.org/dragonfly.git/blob/HEAD:/test/nvmm/demo)
 - [nvmm(4) 手册页](https://man.dragonflybsd.org/?command=nvmm&section=4)
 - [libnvmm(3) 手册页](https://man.dragonflybsd.org/?command=libnvmm&section=3)
 - [nvmmctl(8) 手册页](https://man.dragonflybsd.org/?command=nvmmctl&section=8)

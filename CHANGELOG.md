@@ -51,3 +51,13 @@
 - 移除失效的页内脚注锚点与 `#index` 锚点，站内链接改指本地页面；处理规则记入 `yi-zhe-shuo-ming.md`。
 - 移除 `.gitignore` 中误加的 `/en` 忽略规则，确保 `en/` 英文源归档与 `en/SOURCE.md` 随仓库发布。
 - 复核标题、链接、图片、列表、数字与版本号、长英文残留及 CJK 空格；`sync-dfly-docs check` 与 markdownlint 均为零问题。
+
+### 全局三校
+
+- 按 `.work/proofread3/progress.tsv` 逐页逐段遍历全部 107 页，完成第三轮全量校对；期间补译与修正的内容按页记录如下。
+- `handbook/Configuration.md`：修复 `fdisk(8)`、`gpt(8)`、`swapcache(8)` 等被拆散的链接与 `?command#...&sectionN` 形式的失效 URL；恢复 `syslog.conf`、`newsyslog.conf`、`crontab`、`/etc/hosts`、`rc.conf` 等被空行与缩进破坏的代码块；补齐三处缺失的 GFM 表头；删除失效脚注表与上游编辑注释；把章节交叉引用改为语义化链接或描述；翻译代码块内英文注释；更正 `dc1`→`em1`、`kern.maxfile`→`kern.maxfiles` 两处源文笔误并加译者注；整理 mbuf 容量算式。
+- `handbook/Security.md`：修复 22 处 `?command#...&sectionN` 失效手册链接；解码代码块中的 `&lt;`/`&gt;` 实体；清理 IPFW 语法行中被转义方括号与三连星号造成的 Markdown 失真；把 IPsec 内核配置注释译为中文；修正“——次性”错字与失效脚注标记；把章节引用改为本地内核配置页链接；整理缺失图片占位与译者注。
+- `newhandbook/serial_communications.md`：修复 8 处同型手册 URL；把“第 18 章/第 18.5.x 节”等引用改为语义化链接或上下文描述；恢复被转义方括号与星号破坏的 `tip` 语法；翻译 `gettytab`、`/etc/rc.serial` 等代码块内英文注释；修正 `ttyd0` 示例中的标记残留。
+- 统一命令行提示符：全仓库普通用户提示符由 `%` 改为 `$`，root 提示符保持 `#`；移除 `hammer cleanup` 前的 `sudo`，改由 root 提示符表达权限。
+- `README.md` 目录树代码块由禁止的 `text` 围栏改为 `sh`。
+- 复跑 `sync-dfly-docs check`（0 问题）与 CI 同版本 markdownlint（0 错误）。

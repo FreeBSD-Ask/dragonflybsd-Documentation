@@ -6,7 +6,7 @@ KDE 在 DragonFlyBSD 上以最新形态可用。你可以通过 pkgsrc 以二进
 
 以下是 KDE 的 pkgsrc 软件包：
 
-- x11/kde-i18n-*\*——KDE 桌面翻译（把 \** 替换为你的语言，例如 fr 表示法语等）
+- `x11/kde-i18n-*`——KDE 桌面翻译（把末尾的 `*` 替换为你的语言，例如 fr 表示法语等）
 
 - misc/kdeaccessibility3——KDE 集成 X11 桌面的辅助功能支持
 

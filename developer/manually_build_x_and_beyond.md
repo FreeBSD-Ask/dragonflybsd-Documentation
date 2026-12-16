@@ -168,7 +168,7 @@
 
 #### C99 fpclassify()
 
-曾需要类似下面的补丁，但现在似乎已在上游源代码中修复。*fpclassify()* 是 C99 引入的函数。可靠检测支持哪些 C99 特性总是一场冒险，因为很少有（如果有）操作系统实现该标准的全部内容。
+曾需要类似下面的补丁，但现在似乎已在上游源代码中修复。*fpclassify()* 是 C99 引入的函数。可靠检测支持哪些 C99 特性总是一场冒险，因为很少有操作系统（如果有的话）能实现该标准的全部内容。
 
     diff --git a/src/mesa/main/querymatrix.c b/src/mesa/main/querymatrix.c
     index ca292aa..a0969f6 100644
@@ -257,9 +257,9 @@
 
 Independent JPEG Group 的库 <http://www.ijg.org/> 版本 *8b* 可以只用 *configure* 安装（没有 autogen.sh）。
 
-LibTIFF <http://www.remotesensing.org/libtiff/> 有一个推荐的 jpeg 依赖。LibTIFF 版本 3.9.2 可以使用 *autogen.sh* 然后 *configure* 安装。
+LibTIFF <http://www.remotesensing.org/libtiff/> 建议依赖 jpeg。LibTIFF 版本 3.9.2 可以使用 *autogen.sh* 然后 *configure* 安装。
 
-在上述三个项目中的任何一个构建后运行 gmake check，似乎都产生通过的测试。
+在上述三个项目中的任何一个构建后运行 gmake check，测试似乎均通过。
 
 ### XML
 

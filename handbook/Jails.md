@@ -78,7 +78,7 @@ jail 环境的控制方系统。宿主系统可以访问所有可用硬件资源
 
 这就是开发 ***jail*** 的主要原因之一。
 
-jail 在多个方面改进了传统 [chroot(2)](https://leaf.dragonflybsd.org/cgi/web-man?command=chroot&section=2) 环境的概念。在传统 [chroot(2)](https://leaf.dragonflybsd.org/cgi/web-man?command=chroot&section=2) 环境中，进程仅在可访问的文件系统部分受到限制。其余系统资源（例如系统用户集合、运行中的进程或网络子系统）由 chroot 进程与宿主系统进程共享。jail 扩展了这一模型，不仅虚拟化文件系统访问，还虚拟化用户集合、DragonFly 内核的网络子系统以及其他一些内容。用于调整被 jail 环境访问权限的更完整的细粒度控制集合，见第 12.5 节。
+jail 在多个方面改进了传统 [chroot(2)](https://leaf.dragonflybsd.org/cgi/web-man?command=chroot&section=2) 环境的概念。在传统 [chroot(2)](https://leaf.dragonflybsd.org/cgi/web-man?command=chroot&section=2) 环境中，进程仅在可访问的文件系统部分受到限制。其余系统资源（例如系统用户集合、运行中的进程或网络子系统）由 chroot 进程与宿主系统进程共享。jail 扩展了这一模型，不仅虚拟化文件系统访问，还虚拟化用户集合、DragonFly 内核的网络子系统以及其他一些内容。用于调整被 jail 环境访问权限的更完整的细粒度控制集合，见下文“微调与管理”。
 
 ------------------------------------------------------------------------
 
@@ -94,7 +94,7 @@ jail 由四个要素构成：
 
 ------------------------------------------------------------------------
 
-除此之外，jail 可以拥有自己的用户集合与自己的 root 用户。自然，root 用户的权力在 jail 环境内受到限制；从宿主系统的角度看，jail 的 root 用户并非全能用户。此外，jail 的 root 用户不得对关联 jail(8) 环境之外的系统执行关键操作。关于 root 用户能力与限制的更多信息，将在下文第 12.5 节讨论。
+除此之外，jail 可以拥有自己的用户集合与自己的 root 用户。自然，root 用户的权力在 jail 环境内受到限制；从宿主系统的角度看，jail 的 root 用户并非全能用户。此外，jail 的 root 用户不得对关联 jail(8) 环境之外的系统执行关键操作。关于 root 用户能力与限制的更多信息，将在下文“微调与管理”讨论。
 
 ------------------------------------------------------------------------
 
@@ -131,7 +131,7 @@ jail 由四个要素构成：
 
 ------------------------------------------------------------------------
 
-安装 jail 后，可以使用 [jail(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=jail&section=8) 工具启动它。[jail(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=jail&section=8) 工具接受四个必需参数，见第 12.3.1 节。也可以指定其他参数，例如以特定用户的凭据运行被 jail 的进程。命令参数取决于 jail 类型；对于虚拟系统，***/etc/rc*** 是个好选择，因为它会复制真实 DragonFly 系统的启动序列。对于服务 jail，则取决于将在 jail 内运行的服务或应用。
+安装 jail 后，可以使用 [jail(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=jail&section=8) 工具启动它。[jail(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=jail&section=8) 工具接受四个必需参数，具体说明见该手册页。也可以指定其他参数，例如以特定用户的凭据运行被 jail 的进程。命令参数取决于 jail 类型；对于虚拟系统，***/etc/rc*** 是个好选择，因为它会复制真实 DragonFly 系统的启动序列。对于服务 jail，则取决于将在 jail 内运行的服务或应用。
 
 jail 常在启动时启动，DragonFly 的 rc 机制提供了一种简便方法。
 
@@ -139,17 +139,17 @@ jail 常在启动时启动，DragonFly 的 rc 机制提供了一种简便方法�
 
 应在 [rc.conf(5)](https://leaf.dragonflybsd.org/cgi/web-man?command=rc.conf&section=5) 文件中添加启动时启用启动的 jail 列表：
 
-    jail_enable="YES"   # Set to NO to disable starting of any jails
-    jail_list="www"     # Space separated list of names of jails
+    jail_enable="YES"   # 设为 NO 可禁用所有 jail 的启动
+    jail_list="www"     # 以空格分隔的 jail 名称列表
     #
 
 ------------------------------------------------------------------------
 
 对于 ***jail_list*** 中列出的每个 jail，应添加一组描述该特定 jail 的 [rc.conf(5)](https://leaf.dragonflybsd.org/cgi/web-man?command=rc.conf&section=5) 设置：
 
-    jail_www_rootdir="/usr/jail/www"     # jail's root directory
-    jail_www_hostname="www.example.org"  # jail's hostname
-    jail_www_ip="192.168.0.10"           # jail's IP address
+    jail_www_rootdir="/usr/jail/www"     # jail 的根目录
+    jail_www_hostname="www.example.org"  # jail 的主机名
+    jail_www_ip="192.168.0.10"           # jail 的 IP 地址
     #
 
 在 [rc.conf(5)](https://leaf.dragonflybsd.org/cgi/web-man?command=rc.conf&section=5) 中配置的 jail 默认启动时会运行 jail 的 ***/etc/rc*** 脚本，它假定 jail 是完整的虚拟系统。对于服务 jail，应通过适当设置 ***jail_jailname_exec_start*** 选项来更改默认启动命令。

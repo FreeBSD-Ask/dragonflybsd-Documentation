@@ -1,6 +1,6 @@
 # 如何同时使用 pf 处理 IPv6 与 IPv4
 
-我有一个运行服务的小型 LAN、一个 IPv6 隧道与一部 VoIP 电话。它的路由器是运行 DD-WRT 的 Linksys，但路由器不再显示端口转发列表，最终甚至无法在命令行下更改转发端口。我决定用一台名为 “zyxomma”（蜻蜓的最后一个词）的 DragonFly 机器配合 pf 来替换它。
+我有一个运行服务的小型 LAN、一个 IPv6 隧道与一部 VoIP 电话。它的路由器是运行 DD-WRT 的 Linksys，但路由器不再显示端口转发列表，最终甚至无法在命令行下更改转发端口。我决定用一台名为 “zyxomma”（蜻蜓中的终极之作）的 DragonFly 机器配合 pf 来替换它。
 
 我希望做到的是：
 
@@ -76,8 +76,8 @@
 
     block in on $ext_if6
     pass out on $ext_if6 keep state
-    #block in on $ext_if
-    #pass out on $ext_if keep state
+    # 在 $ext_if 上阻止入站
+    # 允许 $ext_if 出站并保持状态
 
     pass quick on { lo $int_if  $int_if6 } keep state
     antispoof for { lo $int_if $int_if6 $ext_if $ext_if6 }
@@ -95,7 +95,7 @@
 
 ## dhclient.conf
 
-    # option definitions common to all supported networks...
+    # 所有受支持网络通用的选项定义……
     option domain-name "ixazon.lan";
     option domain-name-servers leopard.ixazon.lan, chausie.ixazon.lan;
 

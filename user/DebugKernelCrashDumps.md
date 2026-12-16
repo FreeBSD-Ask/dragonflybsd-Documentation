@@ -6,14 +6,16 @@
 
 ## 配置系统
 
-通常，崩溃后转储会保存在交换分区中。下次重启时，[savecore(8)](https://leaf.dragonflybsd.org/cgi/web-man?command#savecore&section8) 会从该分区提取转储并存入 `/var/crash`。由于 `/var` 是相对较小的分区，如果转储大小超过剩余空间，可能无法保存。
+通常，崩溃后转储会保存在交换分区中。下次重启时，[savecore(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=savecore&section=8) 会从该分区提取转储并存入 `/var/crash`。由于 `/var` 是相对较小的分区，如果转储大小超过剩余空间，可能无法保存。
 
 为绕开此问题，可以更改 `/etc/rc.conf` 中的默认设置：
 
+| 变量 | 说明 |
+| --- | --- |
 | `dumpdev` | 表示系统崩溃时应把崩溃转储写入的设备（通常是交换分区）。 |
 | `dumpdir` | savecore(8) 会把该崩溃转储与内核副本保存到 dumpdir 变量指定的目录。默认值为 /var/crash。可以把它设为另一个分区上有更多空间的目录，以安全获得转储。 |
 
-如果不确定交换分区设备，请使用 [swapinfo(8)](https://leaf.dragonflybsd.org/cgi/web-man?command#swapinfo&section8) 或查看 `/etc/fstab`：
+如果不确定交换分区设备，请使用 [swapinfo(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=swapinfo&section=8) 或查看 `/etc/fstab`：
 
     # swapinfo 
     Device          1K-blocks     Used    Avail Capacity  Type
@@ -26,11 +28,11 @@
 
 如果运行自定义内核，必须添加以下行以编译带调试符号的内核：
 
-    makeoptions     DEBUG=-g                #Build kernel with gdb(1) debug symbols
+    makeoptions     DEBUG=-g                # 使用 gdb(1) 调试符号构建内核
 
-如果还想支持交互式内核调试器 [ddb(4)](https://leaf.dragonflybsd.org/cgi/web-man?command#ddb&section4) 与不变量调试，也请添加这些行：
+如果还想支持交互式内核调试器 [ddb(4)](https://leaf.dragonflybsd.org/cgi/web-man?command=ddb&section=4) 与不变量调试，也请添加这些行：
 
-    # Debugging for Development
+    # 开发用调试
     options         DDB
     options         DDB_TRACE
     options         INVARIANTS
@@ -39,7 +41,7 @@
 
 ## 崩溃是什么样子？
 
-简单回答：系统停止工作。复杂回答：系统发生 [panic(9)](https://leaf.dragonflybsd.org/cgi/web-man?command#panic&section9)，并进入 [ddb(4)](https://leaf.dragonflybsd.org/cgi/web-man?command=ddb&section=4)，即交互式内核调试器。
+简单回答：系统停止工作。复杂回答：系统发生 [panic(9)](https://leaf.dragonflybsd.org/cgi/web-man?command=panic&section=9)，并进入 [ddb(4)](https://leaf.dragonflybsd.org/cgi/web-man?command=ddb&section=4)，即交互式内核调试器。
 
 崩溃时的输出可能如下：
 
@@ -73,7 +75,7 @@
 
 ### 手动提取崩溃转储
 
-可以用 [savecore(8)](https://leaf.dragonflybsd.org/cgi/web-man?command#savecore&section8) 把当前运行的内核与相关崩溃转储复制到指定目录（示例中使用 `/usr/crash`）：
+可以用 [savecore(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=savecore&section=8) 把当前运行的内核与相关崩溃转储复制到指定目录（示例中使用 `/usr/crash`）：
 
     # mkdir -p /usr/crash
     # chmod 700 /usr/crash
@@ -90,7 +92,7 @@
 
 ## 使用 kgdb 调试崩溃转储
 
-[kgdb(1)](https://leaf.dragonflybsd.org/cgi/web-man?command#kgdb&section1) 工具是基于 gdb(1) 的调试器，允许调试内核核心文件。
+[kgdb(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=kgdb&section=1) 工具是基于 gdb(1) 的调试器，允许调试内核核心文件。
 
 ### kgdb 扩展
 
@@ -218,9 +220,9 @@ kgdb(1) 使你能够查看特定帧、显示变量内容并获取源代码（如
 
 关于如何使用调试器的更多信息，见：
 
-- [kgdb(1) 手册页](https://leaf.dragonflybsd.org/cgi/web-man?command#kgdb&section1)
+- [kgdb(1) 手册页](https://leaf.dragonflybsd.org/cgi/web-man?command=kgdb&section=1)
 
-- [gdb(1) 手册页](https://leaf.dragonflybsd.org/cgi/web-man?command#gdb&section1)
+- [gdb(1) 手册页](https://leaf.dragonflybsd.org/cgi/web-man?command=gdb&section=1)
 
 - [如何从内核模块获取符号](https://leaf.dragonflybsd.org/mailarchive/kernel/2005-11/msg00065.html)
 

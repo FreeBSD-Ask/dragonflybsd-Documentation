@@ -2,6 +2,8 @@
 
 *\*本主题已严重过时，例如 pkg_radd 命令已不再使用，改用 pkg install 命令。 \**
 
+> **译者注：** 原文的 `/usr/local.bin/xdm` 为笔误，已按实际路径改为 `/usr/local/bin/xdm`；kdm 配置行改用直引号以便直接使用。
+
 它的大部分内容也属冗余，因为与“安装与配置 X”主题[位于此处的新手册](handbook/X.md)重复。
 
 ## 使用推荐的包工具 pkg 或 DPorts
@@ -16,7 +18,7 @@
 
 对于大多数硬件，在命令行输入 startx 就应启动 X。
 
-如果失败，请查看 FreeBSD 手册第 5.4 节或 NetBSD 手册第 9 节。
+如果失败，请查看 FreeBSD 手册中关于 X 配置的章节或 NetBSD 手册的相关章节。
 
 除非需要或想使用 NetBSD 的 pkgsrc，否则跳过下面直到“安装桌面环境”之前的所有内容（安装 xorg 后）。
 
@@ -176,7 +178,7 @@ X Window 系统的安装包含几个步骤。我们从最基础的一步开始�
 并在 /etc/ttys 的以下行中把 off 改为 on：
 
 ```ini
-ttyv8 " /usr/local.bin/xdm -nodaemon" xterm on secure
+ttyv8 " /usr/local/bin/xdm -nodaemon" xterm on secure
 ```
 
 （注意：在 /etc/rc.conf 中放入 `xdm_enable="YES"` 不会启动 xdm，上述方法才会）
@@ -242,7 +244,11 @@ KDE 代表 K Desktop Environment，是一个现代桌面环境，基于 Nokia �
 
 现在已安装 KDE，还需要启动它。以用户编辑 ~/.xinitrc，注释掉 exec xterm 部分并添加 exec startkde。然后以用户执行 startx 启动。如果一切正常，应看到标准 KDE 桌面，可以探索它或阅读文档了解能做什么。
 
-一些用户可能偏好图形登录，KDE 为此提供自己的显示管理器：kdm。它比 X 显示管理器 xdm 更好看，并提供更多选项。要在启动时启动它，只需把 /etc/ttys 中的 ttyv8 行改为 ttyv8 “/usr/pkg/bin/kdm -nodaemon” xterm on secure。
+一些用户可能偏好图形登录，KDE 为此提供自己的显示管理器：kdm。它比 X 显示管理器 xdm 更好看，并提供更多选项。要在启动时启动它，只需把 `/etc/ttys` 中的 `ttyv8` 行改为：
+
+```ini
+ttyv8 "/usr/pkg/bin/kdm -nodaemon" xterm on secure
+```
 
 #### Xfce4
 

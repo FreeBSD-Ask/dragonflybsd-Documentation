@@ -30,8 +30,8 @@ vkernel 架构允许在用户态运行 DragonFly 内核。
 
 vkernel 架构需要一些位于 `/var/vkernel` 的文件。由于这些文件往往会变得相当大，而 `/var` 分区通常容量有限，我们建议把目录创建在 `/home` 分区，并在 `/var` 中建立指向它的链接：
 
-    % mkdir /home/var.vkernel
-    % ln -s /home/var.vkernel /var/vkernel
+    $ mkdir /home/var.vkernel
+    $ ln -s /home/var.vkernel /var/vkernel
 
 接下来，必须创建并填充虚拟内核使用的文件系统镜像（假设此前已构建 world）：
 
@@ -44,7 +44,7 @@ vkernel 架构需要一些位于 `/var/vkernel` 的文件。由于这些文件�
 
 如果在 `vnconfig` 中指定 `vn` 而不是 `vn0`，将创建一个新的 `vn` 设备，并显示一条消息说明创建了哪个 `vnX`。这实际上解除了 4 个 vn 设备的限制。
 
-假设你之前已经构建 world，现在可以填充镜像。如果没有构建 world，请参见[第 21 章](https://www.dragonflybsd.org/docs/handbook/updating-makeworld.html)。
+假设你之前已经构建 world，现在可以填充镜像。如果没有构建 world，请参见[构建 world 的说明](https://www.dragonflybsd.org/docs/handbook/updating-makeworld.html)。
 
     # cd /usr/src
     # make installworld DESTDIR=/mnt

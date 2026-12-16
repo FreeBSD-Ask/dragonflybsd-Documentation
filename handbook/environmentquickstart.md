@@ -179,7 +179,7 @@ PFS 是 HAMMER 文件系统内部的伪文件系统。在其中创建 PFS 的 HA
 
 系统每晚对 Hammer 文件系统做例行维护时，快照会自动出现。对于新卷，可以通过运行 `hammer cleanup` 立即做一次快照。除其他活动外，它会对文件系统做快照。
 
-    # sudo hammer cleanup
+    # hammer cleanup
     cleanup /                    - HAMMER UPGRADE: Creating snapshots
             Creating snapshots in /var/hammer/root
      handle PFS #0 using /var/hammer/root
@@ -275,7 +275,7 @@ PFS 是 HAMMER 文件系统内部的伪文件系统。在其中创建 PFS 的 HA
 
 ssh(1) 工具的用法与 rlogin(1) 类似。此时，如果你尝试 ssh 到 DragonFly，会得到以下错误：
 
-    % ssh sgeorge@172.16.50.62
+    $ ssh sgeorge@172.16.50.62
     The authenticity of host '172.16.50.62 (172.16.50.62)' can't be established.
     RSA key fingerprint is 46:77:28:c2:70:86:93:1a:23:32:5f:01:2c:80:de:de.
     Are you sure you want to continue connecting (yes/no)? yes
@@ -298,7 +298,7 @@ ssh(1) 工具的用法与 rlogin(1) 类似。此时，如果你尝试 ssh 到 Dr
 
 现在可以以普通用户登录 DragonFly 系统：
 
-    % ssh sgeorge@172.16.50.62
+    $ ssh sgeorge@172.16.50.62
     sgeorge at 172.16.50.62's password:
 
 登录会像使用 `rlogin` 或 `telnet` 创建会话时一样继续。SSH 利用密钥指纹系统在客户端连接时验证服务器真实性。仅在首次连接时提示用户输入 `yes`。以后的登录尝试都会与保存的指纹密钥进行验证。如果保存的指纹与后续登录时收到的指纹不同，SSH 客户端会提醒你。指纹保存在 **~/.ssh/known_hosts** 中，对于 SSH v2 指纹则为 **~/.ssh/known_hosts2**。
@@ -325,7 +325,7 @@ scp(1) 命令的用法与 rcp(1) 类似；它把文件复制到远程机器或�
 
 查看 **/etc/ssh**，会找到 SSH 主机密钥文件：
 
-    % ls /etc/ssh
+    $ ls /etc/ssh
     moduli                          ssh_host_ecdsa_key              ssh_host_rsa_key
     ssh_config                      ssh_host_ecdsa_key.pub          ssh_host_rsa_key.pub
     ssh_host_dsa_key                ssh_host_ed25519_key            sshd_config
@@ -347,7 +347,7 @@ scp(1) 命令的用法与 rcp(1) 类似；它把文件复制到远程机器或�
 
 如果尝试以 root 身份通过 SSH 登录，会得到以下错误。
 
-    % ssh root@172.16.50.62
+    $ ssh root@172.16.50.62
     root at 172.16.50.62's password:
     Permission denied, please try again.
 
@@ -372,7 +372,7 @@ scp(1) 命令的用法与 rcp(1) 类似；它把文件复制到远程机器或�
 
 现在可以以 root 登录：
 
-    % ssh root@172.16.50.62
+    $ ssh root@172.16.50.62
     root at 172.16.50.62's password:
     Last login: Fri Jan 12 02:01:22 2018
     DragonFly v5.0.2-RELEASE (X86_64_GENERIC) #4: Sun Dec  3 17:42:25 EST 2017
@@ -414,7 +414,7 @@ scp(1) 命令的用法与 rcp(1) 类似；它把文件复制到远程机器或�
 
 除了使用密码，还可以用 ssh-keygen(1) 生成 RSA 密钥来认证用户：
 
-    % ssh-keygen -t rsa1
+    $ ssh-keygen -t rsa1
     Initializing random number generator...
     Generating p:  .++ (distance 66)
     Generating q:  ..............................++ (distance 498)
@@ -448,7 +448,7 @@ ssh-agent(1) 与 ssh-add(1) 是用于管理多个带密码私钥的工具。
 
 以下命令告诉 ssh(1) 为 **telnet** 创建隧道：
 
-    % ssh -2 -N -f -L 5023:localhost:23 user@foo.example.com
+    $ ssh -2 -N -f -L 5023:localhost:23 user@foo.example.com
 
 `ssh` 命令使用以下选项：
 
@@ -470,9 +470,9 @@ SSH 隧道的工作原理是在 `localhost` 的指定端口上创建监听套接
 
 **示例 10-1. 使用 SSH 为 SMTP 创建安全隧道**
 
-    % ssh -2 -N -f -L 5025:localhost:25 user@mailserver.example.com
+    $ ssh -2 -N -f -L 5025:localhost:25 user@mailserver.example.com
     user@mailserver.example.com's password: *****
-    % telnet localhost 5025
+    $ telnet localhost 5025
     Trying 127.0.0.1...
     Connected to localhost.
     Escape character is '^]'.
@@ -486,7 +486,7 @@ SSH 隧道的工作原理是在 `localhost` 的指定端口上创建监听套接
 
 在工作中，有一台接受外部连接的 SSH 服务器。同一办公网络中有一台运行 POP3 服务器的邮件服务器。你的家庭与办公室之间的网络或网络路径可能并不完全可信。因此，你需要以安全方式检查电子邮件。解决方案是创建到办公室 SSH 服务器的 SSH 连接，并隧道到邮件服务器：
 
-    % ssh -2 -N -f -L 2110:mail.example.com:110 user@ssh-server.example.com
+    $ ssh -2 -N -f -L 2110:mail.example.com:110 user@ssh-server.example.com
     user@ssh-server.example.com's password: ******
 
 隧道建立并运行后，可以把邮件客户端指向 `localhost` 的 2110 端口发送 POP3 请求。这里的连接会通过隧道安全转发到 `mail.example.com`。
@@ -499,7 +499,7 @@ SSH 隧道的工作原理是在 `localhost` 的指定端口上创建监听套接
 
 解决方案是创建到防火墙外某台机器的 SSH 连接，并用它隧道到该 Ogg Vorbis 服务器。
 
-    % ssh -2 -N -f -L 8888:music.example.com:8000 user@unfirewalled-system.example.org
+    $ ssh -2 -N -f -L 8888:music.example.com:8000 user@unfirewalled-system.example.org
     user@unfirewalled-system.example.org's password: *******
 
 现在可以把流媒体客户端指向 `localhost` 的 8888 端口，它会转发到 `music.example.com` 的 8000 端口，成功绕过防火墙。

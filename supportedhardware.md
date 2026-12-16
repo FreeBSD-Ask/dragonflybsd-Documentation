@@ -56,7 +56,7 @@ PowerSpec N108
 ### 台式机主板
 
 - Gigabyte UD2H / UD3H 系列（例如）
-- Gigabyte 880GM-UD2H 工作极好，只是软件 RAID AHCI 控制器较弱，它不是真正的 RAID 控制器。
+- Gigabyte 880GM-UD2H 工作极好，除了其软件 RAID AHCI 控制器——那不是真正的 RAID 控制器。
 - Asrock H77 主板；一切都受支持。
 - Asrock 与 Gigabyte socket 1150（Haswell）主板
 

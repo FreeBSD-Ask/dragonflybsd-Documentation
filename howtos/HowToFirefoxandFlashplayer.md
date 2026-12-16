@@ -28,7 +28,7 @@
 
 - 你可能想创建桌面链接/快捷方式。
 
-  ## 安装 Flashplayer
+## 安装 Flashplayer
 
 - 从 http://www.adobe.com/shockwave/download/download.cgi?P1_Prod_Version#ShockwaveFlash&promoidBIOW 下载 Linux 版 Flash 播放器，并把文件放到 /usr/local/linuxapps。用新安装的 Firefox 访问下载站点，它会提供 Linux 版 Flashplayer。
 

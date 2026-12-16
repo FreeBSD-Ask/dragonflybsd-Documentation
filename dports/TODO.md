@@ -6,7 +6,7 @@
 
 | 描述 | 受影响的 Ports | 注释 | 状态 |
 | --- | --- | --- | --- |
-| \`make index\` 生成 JSON INDEX 文件 | 全部 | 当前 FreeBSD Ports 的 \`make describe\` 不会在 \_DEPENDS 列表中显示 flavor | 待处理 |
+| `make index` 生成 JSON INDEX 文件 | 全部 | 当前 FreeBSD Ports 的 `make describe` 不会在 _DEPENDS 列表中显示 flavor | 待处理 |
 
 ## 特定 DPorts
 

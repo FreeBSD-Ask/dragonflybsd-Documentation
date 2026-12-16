@@ -18,23 +18,23 @@
     # 网桥支持
     pseudo-device  bridge
     # ALTQ
-    options         ALTQ            #alternate queueing
-    options         ALTQ_CBQ        #class based queueing
-    options         ALTQ_RED        #random early detection
-    options         ALTQ_RIO        #triple red for diffserv (needs RED)
-    options         ALTQ_HFSC       #hierarchical fair service curve
-    options         ALTQ_PRIQ       #priority queue
-    options         ALTQ_NOPCC      #don't use processor cycle counter
-    options         ALTQ_DEBUG      #for debugging
+    options         ALTQ            # 交替排队
+    options         ALTQ_CBQ        # 基于类的排队
+    options         ALTQ_RED        # 随机早期检测
+    options         ALTQ_RIO        # 用于 diffserv 的三重 RED（需要 RED）
+    options         ALTQ_HFSC       # 分层公平服务曲线
+    options         ALTQ_PRIQ       # 优先级队列
+    options         ALTQ_NOPCC      # 不使用处理器周期计数器
+    options         ALTQ_DEBUG      # 用于调试
     # PF
     device          pf
     device          pfsync
     device          pflog
     # 对称多处理支持
-    options        SMP                     # Symmetric MultiProcessor Kernel
-    options        APIC_IO                 # Symmetric (APIC) I/O
+    options        SMP                     # 对称多处理器内核
+    options        APIC_IO                 # 对称（APIC）I/O
 
-编译、安装并重启后，我获得了网桥支持。如果不需要/不想编译内核，可以简单打开（或创建）*\* /boot/loader.conf*\* 并添加这些行：
+编译、安装并重启后，我获得了网桥支持。如果不需要/不想编译内核，可以简单打开（或创建）**/boot/loader.conf** 并添加这些行：
 
     if_bridge_load="YES"
     pf_load="YES"

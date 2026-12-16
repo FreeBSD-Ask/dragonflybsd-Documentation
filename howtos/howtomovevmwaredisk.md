@@ -1,5 +1,7 @@
 # 如何将 VMware 磁盘迁移到 VirtualBox
 
+> **译者注：** 原文的 fstab 片段缺少最后一列（Dump/Pass#），loader.conf 示例缺少结尾引号；译文按原文保留，未补值。
+
 ## 场景
 
 我此前在 Windows XP 宿主机的 VMware Workstation 6.5 中安装了 DragonFly BSD。后来升级到 Windows 7，并决定使用 VirtualBox 4.04。我安装了 VirtualBox 4.04，但需要一种把 DragonFly BSD 客户机迁移到 VirtualBox 的方法。幸运的是，把 VMware VMDK 镜像迁移到 VirtualBox 相当简单。只需打开 VirtualBox，在存储设置中搜索磁盘镜像，选择要导入的主 VMDK 镜像。但我的问题从这里开始，这也是把 VMware 磁盘迁移到 VirtualBox，或在服务器之间迁移磁盘的解决方案。我要感谢邮件列表中所有帮助我解决这个问题的人。你可以搜索 2011 年 2 月 20 日至 24 日的邮件存档找到这些邮件。
@@ -13,9 +15,9 @@
 用 DragonFlyBSD ISO 启动后，我可以以 root 登录。以下是我所做的。我执行 `ls -l /dev/serno/*`、`ls -l /dev/ad*`，并记下 /dev/serno/ 与 /dev/ad* 下可用的设备。然后用 `mount_hammer /dev/ad0s1d /mnt` 与 `mount -t ufs /dev/ad0s1a /mnt/boot` 挂载设备，并用 `cat` 检查 /etc/fstab 与 /boot/loader.conf。我的旧 /etc/fstab 如下：
 
     # Device Mountpoint FStype Options Dump Pass#
-    /dev/serno/00000000000000000001.s1a /boot ufs rw 1 1
-    /dev/serno/00000000000000000001.s1b none swap sw 0 0
-    /dev/serno/00000000000000000001.s1d / hammer rw 1 1
+    /dev/serno/00000000000000000001.s1a /boot ufs rw 1
+    /dev/serno/00000000000000000001.s1b none swap sw 0
+    /dev/serno/00000000000000000001.s1d / hammer rw 1
     /pfs/var /var null rw 0 0
     /pfs/tmp /tmp null rw 0 0
     /pfs/usr /usr null rw 0 0
@@ -32,7 +34,7 @@
 
 我也用 sed 命令更改设备，例如：
 
-    vfs.root.mountfrom="hammer:serno/VB36e5d6cd7-BBL0e84e.s1d"
+    vfs.root.mountfrom="hammer:serno/VB36e5d6cd7-BBL0e84e.s1d
 
 做出这些更改后，我卸载 /mnt 下的设备：
 

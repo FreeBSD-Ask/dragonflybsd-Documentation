@@ -26,17 +26,17 @@ UNIX® 系统上的每个用户都有关联账户的密码。显然，这些密�
 
 识别 DragonFly 使用哪种加密方法相当容易。查看 `/etc/master.passwd` 中的加密密码是一种方法。用 MD5 散列加密的密码比用 DES 散列加密的长，并且以 `$1$` 字符开头。以 `$2a$` 开头的密码用 Blowfish 散列函数加密。DES 密码字符串没有特别的识别特征，但它们比 MD5 密码短，并且使用不包含 `$` 字符的 64 字符字母表，因此一个相对较短且不以美元符号开头的字符串很可能是 DES 密码。
 
-新密码使用的密码格式由 `/etc/login.conf` 中的 `passwd_format` 登录能力控制，其值为 `des`、`md5` 或 `blf`。关于登录能力的更多信息，请参见 [login.conf(5)](https://leaf.dragonflybsd.org/cgi/web-man?command#login.conf&section5) 手册页。
+新密码使用的密码格式由 `/etc/login.conf` 中的 `passwd_format` 登录能力控制，其值为 `des`、`md5` 或 `blf`。关于登录能力的更多信息，请参见 [login.conf(5)](https://leaf.dragonflybsd.org/cgi/web-man?command=login.conf&section=5) 手册页。
 
 ## 一次性密码
 
 S/Key 是一种基于单向散列函数的一次性密码方案。DragonFly 为兼容性使用 MD4 散列，但其他系统使用 MD5 与 DES-MAC。S/Key 是 FreeBSD 基本系统的一部分，也被越来越多的其他操作系统使用。S/Key 是 Bell Communications Research, Inc. 的注册商标。
 
-下面讨论三种不同种类的密码。第一种是通常的 UNIX® 风格密码；我们称之为 ***UNIX 密码***。第二种是由 S/Key `key` 程序或 OPIE [opiekey(1)](https://leaf.dragonflybsd.org/cgi/web-man?command#opiekey&section1) 程序生成、由 `keyinit` 或 [opiepasswd(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=opiepasswd&section=1) 程序及登录提示接受的密码；我们称之为***一次性密码***。最后一种密码是你提供给 `key`/`opiekey` 程序（有时也提供给 `keyinit`/`opiepasswd` 程序）以生成一次性密码的秘密密码；我们称之为***秘密密码***，或简称***密码***。
+下面讨论三种不同种类的密码。第一种是通常的 UNIX® 风格密码；我们称之为 ***UNIX 密码***。第二种是由 S/Key `key` 程序或 OPIE [opiekey(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=opiekey&section=1) 程序生成、由 `keyinit` 或 [opiepasswd(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=opiepasswd&section=1) 程序及登录提示接受的密码；我们称之为***一次性密码***。最后一种密码是你提供给 `key`/`opiekey` 程序（有时也提供给 `keyinit`/`opiepasswd` 程序）以生成一次性密码的秘密密码；我们称之为***秘密密码***，或简称***密码***。
 
-秘密密码与你的 UNIX 密码没有任何关系；它们可以相同，但不建议这样做。S/Key 与 OPIE 的秘密密码不像旧 UNIX 密码那样限制为八个字符 (1)，可以任意长。六到七个单词的短语密码相当常见。大多数情况下，S/Key 或 OPIE 系统完全独立于 UNIX 密码系统运行。
+秘密密码与你的 UNIX 密码没有任何关系；它们可以相同，但不建议这样做。S/Key 与 OPIE 的秘密密码不像旧 UNIX 密码那样限制为八个字符，可以任意长。六到七个单词的短语密码相当常见。大多数情况下，S/Key 或 OPIE 系统完全独立于 UNIX 密码系统运行。
 
-除密码外，还有两项数据对 S/Key 与 OPIE 很重要。一项是所谓的***种子***或***密钥***，由两个字母与五个数字组成。另一项是***迭代计数***，一个 1 到 100 之间的数字。S/Key 通过把种子与秘密密码连接起来，然后按迭代计数指定的次数应用 MD4/MD5 散列，并把结果转换为六个简短英文单词来创建一次性密码。这六个英文单词就是你的——次性密码。认证系统（主要是 PAM）跟踪最后使用的一次性密码；如果用户提供的密码散列等于前一个密码，则用户通过认证。由于使用单向散列，如果成功使用过的密码被捕获，就不可能生成未来的一次性密码；每次成功登录后迭代计数递减，以保持用户与登录程序同步。当迭代计数降到 1 时，必须重新初始化 S/Key 与 OPIE。
+除密码外，还有两项数据对 S/Key 与 OPIE 很重要。一项是所谓的***种子***或***密钥***，由两个字母与五个数字组成。另一项是***迭代计数***，一个 1 到 100 之间的数字。S/Key 通过把种子与秘密密码连接起来，然后按迭代计数指定的次数应用 MD4/MD5 散列，并把结果转换为六个简短英文单词来创建一次性密码。这六个英文单词就是你的一次性密码。认证系统（主要是 PAM）跟踪最后使用的一次性密码；如果用户提供的密码散列等于前一个密码，则用户通过认证。由于使用单向散列，如果成功使用过的密码被捕获，就不可能生成未来的一次性密码；每次成功登录后迭代计数递减，以保持用户与登录程序同步。当迭代计数降到 1 时，必须重新初始化 S/Key 与 OPIE。
 
 每个系统涉及三个程序，下面讨论。`key` 与 `opiekey` 程序接受迭代计数、种子与秘密密码，并生成一个一次性密码或一串连续的一次性密码。`keyinit` 与 `opiepasswd` 程序分别用于初始化 S/Key 与 OPIE，以及更改密码、迭代计数或种子；它们接受秘密口令，或迭代计数、种子与一次性密码。`keyinfo` 与 `opieinfo` 程序检查相关凭据文件（`/etc/skeykeys` 或 `/etc/opiekeys`），并打印调用用户当前的迭代计数与种子。
 
@@ -46,7 +46,7 @@ S/Key 是一种基于单向散列函数的一次性密码方案。DragonFly 为�
 
 要首次初始化 S/Key、更改密码或更改种子，并在安全连接上登录（例如机器控制台上或通过 **ssh**），请在以自己身份登录时运行不带参数的 `keyinit` 命令：
 
-    % keyinit
+    $ keyinit
 
     Adding unfurl:
 
@@ -64,7 +64,7 @@ S/Key 是一种基于单向散列函数的一次性密码方案。DragonFly 为�
 
 对于 OPIE，改用 `opiepasswd`：
 
-    % opiepasswd -c
+    $ opiepasswd -c
 
     [grimreaper] ~ $ opiepasswd -f -c
 
@@ -92,7 +92,7 @@ S/Key 是一种基于单向散列函数的一次性密码方案。DragonFly 为�
 
 要在不安全连接上初始化或更改秘密密码，你需要已经有一条到某处的安全连接，可以在那里运行 `key` 或 `opiekey`；这可以是 Macintosh® 上的桌面附件，或你信任的机器上的 shell 提示符。你还需要拟定一个迭代计数（100 可能是个好值），并可以自拟种子或使用随机生成的种子。在不安全连接（到你正在初始化的机器）上，使用 `keyinit -s` 命令：
 
-    % keyinit -s
+    $ keyinit -s
 
     Updating unfurl:
 
@@ -112,7 +112,7 @@ S/Key 是一种基于单向散列函数的一次性密码方案。DragonFly 为�
 
 对于 OPIE，需要使用 `opiepasswd`：
 
-    % opiepasswd
+    $ opiepasswd
 
     Updating unfurl:
 
@@ -136,17 +136,17 @@ S/Key 是一种基于单向散列函数的一次性密码方案。DragonFly 为�
 
 要接受默认种子（`keyinit` 程序令人困惑地称之为 `key`），按 **Return**。然后在输入访问密码之前，切换到你的安全连接或 S/Key 桌面附件，给它相同的参数：
 
-    % key 100 to17759
+    $ key 100 to17759
 
     Reminder - Do not use this program while logged in via telnet or rlogin.
 
-    Enter secret password: &lt;secret password&gt;
+    Enter secret password: <secret password>
 
     CURE MIKE BANE HIM RACY GORE
 
 或者对于 OPIE：
 
-    % opiekey 498 to4268
+    $ opiekey 498 to4268
 
     Using the MD5 algorithm to compute response.
 
@@ -162,7 +162,7 @@ S/Key 是一种基于单向散列函数的一次性密码方案。DragonFly 为�
 
 初始化 S/Key 后，登录时会看到类似下面的提示：
 
-    % telnet example.com
+    $ telnet example.com
 
     Trying 10.0.0.1...
 
@@ -172,7 +172,7 @@ S/Key 是一种基于单向散列函数的一次性密码方案。DragonFly 为�
 
     DragonFly/i386 (example.com) (ttypa)
 
-    login: &lt;username&gt;
+    login: <username>
 
     s/key 97 fw13894
 
@@ -180,7 +180,7 @@ S/Key 是一种基于单向散列函数的一次性密码方案。DragonFly 为�
 
 或者对于 OPIE：
 
-    % telnet example.com
+    $ telnet example.com
 
     Trying 10.0.0.1...
 
@@ -190,7 +190,7 @@ S/Key 是一种基于单向散列函数的一次性密码方案。DragonFly 为�
 
     DragonFly/i386 (example.com) (ttypa)
 
-    login: &lt;username&gt;
+    login: <username>
 
     otp-md5 498 gr4269 ext
 
@@ -202,7 +202,7 @@ S/Key 是一种基于单向散列函数的一次性密码方案。DragonFly 为�
 
 在可信系统上：
 
-    % key 97 fw13894
+    $ key 97 fw13894
 
     Reminder - Do not use this program while logged in via telnet or rlogin.
 
@@ -212,7 +212,7 @@ S/Key 是一种基于单向散列函数的一次性密码方案。DragonFly 为�
 
 对于 OPIE：
 
-    % opiekey 498 to4268
+    $ opiekey 498 to4268
 
     Using the MD5 algorithm to compute response.
 
@@ -222,13 +222,13 @@ S/Key 是一种基于单向散列函数的一次性密码方案。DragonFly 为�
 
     GAME GAG WELT OUT DOWN CHAT
 
-现在有了——次性密码，可以继续登录：
+现在有了一次性密码，可以继续登录：
 
-    login: &lt;username&gt;
+    login: <username>
 
     s/key 97 fw13894
 
-    Password: &lt;return to enable echo&gt;
+    Password: <return to enable echo>
 
     s/key 97 fw13894
 
@@ -240,11 +240,11 @@ S/Key 是一种基于单向散列函数的一次性密码方案。DragonFly 为�
 
 有时你必须去没有可信机器或安全连接的地方。此时，可以用 `key` 与 `opiekey` 命令提前生成若干一次性密码，打印出来随身携带。例如：
 
-    % key -n 5 30 zz99999
+    $ key -n 5 30 zz99999
 
     Reminder - Do not use this program while logged in via telnet or rlogin.
 
-    Enter secret password: &lt;secret password&gt;
+    Enter secret password: <secret password>
 
     26: SODA RUDE LEA LIND BUDD SILT
 
@@ -258,13 +258,13 @@ S/Key 是一种基于单向散列函数的一次性密码方案。DragonFly 为�
 
 或者对于 OPIE：
 
-    % opiekey -n 5 30 zz99999
+    $ opiekey -n 5 30 zz99999
 
     Using the MD5 algorithm to compute response.
 
     Reminder: Don't use opiekey from telnet or dial-in sessions.
 
-    Enter secret pass phrase: &lt;secret password&gt;
+    Enter secret pass phrase: <secret password>
 
     26: JOAN BORE FOSS DES NAY QUIT
 
@@ -280,7 +280,7 @@ S/Key 是一种基于单向散列函数的一次性密码方案。DragonFly 为�
 
 ### 限制 UNIX® 密码的使用
 
-S/Key 可以根据登录会话的主机名、用户名、终端端口或 IP 地址，限制 UNIX 密码的使用。这些限制可在配置文件 `/etc/skey.access` 中找到。[skey.access(5)](https://leaf.dragonflybsd.org/cgi/web-man?command#skey.access&section5) 手册页有该文件完整格式的更多信息，也详细说明在依赖该文件提供安全之前应注意的一些安全警告。
+S/Key 可以根据登录会话的主机名、用户名、终端端口或 IP 地址，限制 UNIX 密码的使用。这些限制可在配置文件 `/etc/skey.access` 中找到。[skey.access(5)](https://leaf.dragonflybsd.org/cgi/web-man?command=skey.access&section=5) 手册页有该文件完整格式的更多信息，也详细说明在依赖该文件提供安全之前应注意的一些安全警告。
 
 如果没有 `/etc/skey.access` 文件（这是默认情况），则允许所有用户使用 UNIX 密码。不过，如果该文件存在，则除非 `skey.access` 文件中的配置语句明确允许，否则所有用户都必须使用 S/Key。在所有情况下，控制台都允许使用 UNIX 密码。
 
@@ -348,7 +348,7 @@ DragonFlyBSD 从 FreeBSD 分叉时继承了 IPFW 防火墙（版本 1 与 2）�
 
 #### IPFW 能让我做什么？
 
-IPFW 是 DragonFly 附带的软件，是一个驻留在内核中的包过滤与计费系统，并带有用户态控制工具 [ipfw(8)](https://leaf.dragonflybsd.org/cgi/web-man?command#ipfw&section8)。它们一起允许你定义并查询内核在路由决策中使用的规则。
+IPFW 是 DragonFly 附带的软件，是一个驻留在内核中的包过滤与计费系统，并带有用户态控制工具 [ipfw(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=ipfw&section=8)。它们一起允许你定义并查询内核在路由决策中使用的规则。
 
 IPFW 有两个相关部分。防火墙部分执行包过滤。还有一个 IP 计费部分，根据与防火墙部分类似的规则跟踪路由器使用情况。例如，这允许管理员监控路由器从某台机器获得多少流量，或转发多少 WWW 流量。
 
@@ -356,7 +356,7 @@ IPFW 有两个相关部分。防火墙部分执行包过滤。还有一个 IP �
 
 #### 在 DragonFly 上启用 IPFW
 
-由于 IPFW 系统的主要部分驻留在内核中，需要根据所需设施向内核配置文件添加一个或多个选项并重新编译内核。关于如何重新编译内核的更多细节，请参见“重新配置内核”（\[kernelconfig.html 第 9 章\]）。
+由于 IPFW 系统的主要部分驻留在内核中，需要根据所需设施向内核配置文件添加一个或多个选项并重新编译内核。关于如何重新编译内核的更多细节，请参见[配置自定义内核](ConfigureKernel.md)。
 
 **警告：** IPFW 默认策略是 `deny ip from any to any`。如果在启动时没有添加其他规则允许访问，重启进入启用防火墙的内核后***你会把自己锁在外面***。我们建议首次启用该功能时在 `/etc/rc.conf` 中设置 `firewall_type=open`，然后在测试新内核功能正常工作后，再细化 `/etc/rc.firewall` 中的防火墙规则。为安全起见，你可能希望从本地控制台而不是通过 **ssh** 进行初始防火墙配置。另一种选择是使用 `IPFIREWALL` 与 `IPFIREWALL_DEFAULT_TO_ACCEPT` 两个选项构建内核。这会把 IPFW 的默认规则改为 `allow ip from any to any`，避免被锁在外面的可能。
 
@@ -364,21 +364,21 @@ IPFW 有两个相关部分。防火墙部分执行包过滤。还有一个 IP �
 
 - `options IPFIREWALL`：把包过滤代码编译进内核。
 
-- `options IPFIREWALL_VERBOSE`：启用通过 [syslogd(8)](https://leaf.dragonflybsd.org/cgi/web-man?command#syslogd&section8) 记录包的代码。没有该选项，即使你在过滤规则中指定应记录包，也不会发生任何事。
+- `options IPFIREWALL_VERBOSE`：启用通过 [syslogd(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=syslogd&section=8) 记录包的代码。没有该选项，即使你在过滤规则中指定应记录包，也不会发生任何事。
 
 - `options IPFIREWALL_VERBOSE_LIMIT=10`：限制通过 [syslogd(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=syslogd&section=8) 按条目记录的数据包数量。在敌对环境中，你可能希望记录防火墙活动，但又不想因 syslog 泛滥而遭受拒绝服务攻击，此时可使用该选项。
 
-当链条目达到指定的包限制时，该特定条目的记录会被关闭。要恢复记录，需要用 [ipfw(8)](https://leaf.dragonflybsd.org/cgi/web-man?command#ipfw&section8) 工具重置关联计数器：
+当链条目达到指定的包限制时，该特定条目的记录会被关闭。要恢复记录，需要用 [ipfw(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=ipfw&section=8) 工具重置关联计数器：
 
     # ipfw zero 4500
 
 其中 4500 是你希望继续记录的链条目。
 
-- `options IPFIREWALL_DEFAULT_TO_ACCEPT`：把默认规则动作从***拒绝***改为***允许***。这避免了在启动带 `IPFIREWALL` 支持但尚未配置防火墙的内核时把自己锁在外面的可能。如果你经常使用 [ipfw(8)](https://leaf.dragonflybsd.org/cgi/web-man?command#ipfw&section8) 作为针对出现的问题的过滤器，这也非常有用。但请谨慎使用，因为这会打开防火墙并改变其工作方式。
+- `options IPFIREWALL_DEFAULT_TO_ACCEPT`：把默认规则动作从***拒绝***改为***允许***。这避免了在启动带 `IPFIREWALL` 支持但尚未配置防火墙的内核时把自己锁在外面的可能。如果你经常使用 [ipfw(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=ipfw&section=8) 作为针对出现的问题的过滤器，这也非常有用。但请谨慎使用，因为这会打开防火墙并改变其工作方式。
 
 #### 配置 IPFW
 
-IPFW 软件的配置通过 [ipfw(8)](https://leaf.dragonflybsd.org/cgi/web-man?command#ipfw&section8) 工具完成。该命令的语法看起来相当复杂，但一旦理解其结构，就相对简单。
+IPFW 软件的配置通过 [ipfw(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=ipfw&section=8) 工具完成。该命令的语法看起来相当复杂，但一旦理解其结构，就相对简单。
 
 该工具目前使用四种不同的命令类别：添加/删除、列出、清空与清除。添加/删除用于构建控制包如何被接受、拒绝与记录的规则。列出用于检查规则集（又称链）与包计数器（计费）的内容。清空用于从链中移除所有条目。清除用于把一个或多个计费条目清零。
 
@@ -386,7 +386,7 @@ IPFW 软件的配置通过 [ipfw(8)](https://leaf.dragonflybsd.org/cgi/web-man?c
 
 这种命令形式的语法是：
 
-`ipfw` \[-N\] command \[index\] action \[log\] protocol addresses \[options\]
+`ipfw [-N] command [index] action [log] protocol addresses [options]`
 
 使用这种命令形式时有一个有效标志：
 
@@ -428,33 +428,33 @@ IPFW 软件的配置通过 [ipfw(8)](https://leaf.dragonflybsd.org/cgi/web-man?c
 
 ***地址***规范是：
 
-from `***address/mask***` \[`***port***`\] to `***address/mask***` \[`***port***`\] \[via `***interface***`\]
+`from address/mask [port] to address/mask [port] [via interface]`
 
 只能与支持端口的***协议***（UDP 与 TCP）一起指定 `***port***`。
 
 `via` 是可选的，可以指定本地 IP 接口的 IP 地址或域名，或接口名（例如 `ed0`），以仅匹配通过该接口到达的包。接口单元号可用可选通配符指定。例如，`ppp*` 会匹配所有内核 PPP 接口。
 
-指定 `***address/mask***` 的语法是：
+指定 `address/mask` 的语法是：
 
-    `***address***`
-
-或者
-
-    `***address***`/`***mask-bits***`
+    address
 
 或者
 
-    `***address***`:`***mask-pattern***`
+    address/mask-bits
 
-可以用有效主机名代替 IP 地址。**mask-bits** 是一个十进制数，表示地址掩码中应设置多少位。例如，指定 `192.216.222.1/24` 会创建掩码，允许匹配 C 类子网（本例中为 `192.216.222`）中的任何地址。**mask-pattern** 是一个 IP 地址，会与给定地址进行逻辑 AND。关键字 `any` 可用于指定***任何 IP 地址***。
+或者
+
+    address:mask-pattern
+
+可以用有效主机名代替 IP 地址。`mask-bits` 是一个十进制数，表示地址掩码中应设置多少位。例如，指定 `192.216.222.1/24` 会创建掩码，允许匹配 C 类子网（本例中为 `192.216.222`）中的任何地址。`mask-pattern` 是一个 IP 地址，会与给定地址进行逻辑 AND。关键字 `any` 可用于指定***任何 IP 地址***。
 
 要阻止的端口号指定为：
 
-`***port***` \[,`***port***` \[,`***port***` \[...\]\]\]
+`port [,port [,port [...]]]`
 
 以指定单个端口或端口列表，或者
 
-`***port***`-`***port***`
+`port-port`
 
 以指定端口范围。也可以把单个范围与列表组合，但范围必须始终先指定。
 
@@ -474,13 +474,13 @@ from `***address/mask***` \[`***port***`\] to `***address/mask***` \[`***port***
 
 - `tcpflags` `***flags***`：若 TCP 头包含逗号分隔的 `***flags***` 列表，则匹配。支持的标志是 `fin`、`syn`、`rst`、`psh`、`ack` 与 `urg`。可以用前导 `!` 表示某个标志不存在。
 
-- `icmptypes` `***types***`：若 ICMP 类型存在于 `***types***` 列表中，则匹配。列表可指定为范围与/或单个类型的任意组合，以逗号分隔。常用 ICMP 类型是：`0` 回显应答（ping 应答）、`3` 目的不可达、`5` 重定向、`8` 回显请求（ping 请求）与 `11` 超时（用于表示 TTL 过期，如 [traceroute(8)](https://leaf.dragonflybsd.org/cgi/web-man?command#traceroute&section8) 所示）。
+- `icmptypes` `***types***`：若 ICMP 类型存在于 `***types***` 列表中，则匹配。列表可指定为范围与/或单个类型的任意组合，以逗号分隔。常用 ICMP 类型是：`0` 回显应答（ping 应答）、`3` 目的不可达、`5` 重定向、`8` 回显请求（ping 请求）与 `11` 超时（用于表示 TTL 过期，如 [traceroute(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=traceroute&section=8) 所示）。
 
 ##### 列出 IPFW 规则
 
 这种命令形式的语法是：
 
-`ipfw` \[-a\] \[-c\] \[-d\] \[-e\] \[-t\] \[-N\] \[-S\] list
+`ipfw [-a] [-c] [-d] [-e] [-t] [-N] [-S] list`
 
 使用这种命令形式时有七个有效标志：
 
@@ -492,7 +492,7 @@ from `***address/mask***` \[`***port***`\] to `***address/mask***` \[`***port***
 
 - `-e`：如果指定了 `-d`，还显示已过期的动态规则。
 
-- `-t`：显示每个链条目的最后匹配时间。时间列表与 [ipfw(8)](https://leaf.dragonflybsd.org/cgi/web-man?command#ipfw&section8) 工具使用的输入语法不兼容。
+- `-t`：显示每个链条目的最后匹配时间。时间列表与 [ipfw(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=ipfw&section=8) 工具使用的输入语法不兼容。
 
 - `-N`：尝试解析给定地址与服务名。
 
@@ -502,7 +502,7 @@ from `***address/mask***` \[`***port***`\] to `***address/mask***` \[`***port***
 
 清空链的语法是：
 
-`ipfw` flush
+`ipfw flush`
 
 这会移除防火墙链中的所有条目，但内核强制执行的固定默认策略（索引 65535）除外。清空规则时要小心；默认拒绝策略会使你的系统与网络隔绝，直到向链中添加允许条目。
 
@@ -510,9 +510,9 @@ from `***address/mask***` \[`***port***`\] to `***address/mask***` \[`***port***
 
 清除一个或多个包计数器的语法是：
 
-`ipfw` zero \[`***index***`\]
+`ipfw zero [index]`
 
-不带 `***index***` 参数使用时，所有包计数器都会被清除。如果提供 `***index***`，清除操作只影响特定链条目。
+不带 `index` 参数使用时，所有包计数器都会被清除。如果提供 `index`，清除操作只影响特定链条目。
 
 #### ipfw 示例命令
 
@@ -560,7 +560,7 @@ from `***address/mask***` \[`***port***`\] to `***address/mask***` \[`***port***
 
 - 检查任何内部服务器使用的端口（例如 SQL 服务器等）。最好也阻止这些端口，因为它们通常不在上面指定的 1-1024 范围内。
 
-CERT 还提供了另一份防火墙配置检查清单：http://www.cert.org/tech_tips/packet_filtering.html
+CERT 还提供了另一份[防火墙配置检查清单](http://www.cert.org/tech_tips/packet_filtering.html)。
 
 如上所述，这些只是***指导原则***。你必须自行决定防火墙要使用哪些过滤规则。如果别人闯入你的网络，即使你遵循了上述建议，我们也不承担任何责任。
 
@@ -598,7 +598,7 @@ CERT 还提供了另一份防火墙配置检查清单：http://www.cert.org/tech
 
 ### 理解 IPsec
 
-本节将指导你设置 IPsec，并在由 DragonFly 与 **Microsoft® Windows® 2000/XP** 机器组成的环境中用它实现安全通信。要设置 IPsec，必须熟悉构建自定义内核的概念（参见\[kernelconfig.html 第 9 章\]）。
+本节将指导你设置 IPsec，并在由 DragonFly 与 **Microsoft® Windows® 2000/XP** 机器组成的环境中用它实现安全通信。要设置 IPsec，必须熟悉构建自定义内核的概念（参见[配置自定义内核](ConfigureKernel.md)）。
 
 ***IPsec*** 是位于互联网协议（IP）层之上的协议。它允许两个或多个主机安全通信（名称由此而来）。DragonFly IPsec ***网络栈*** 基于 [KAME](http://www.kame.net/) 实现，支持 IPv4 与 IPv6 两个协议族。
 
@@ -610,17 +610,16 @@ IPsec 由两个子协议组成：
 
 ESP 与 AH 可以一起使用，也可以分开使用，取决于环境。
 
-IPsec 既可用于直接加密两个主机之间的流量（称为***传输模式***），也可用于在两个子网之间构建***虚拟隧道***，用于两个公司网络之间的安全通信（称为***隧道模式***）。后者更常被称为***虚拟专用网络（VPN）***。关于 DragonFly 中 IPsec 子系统的详细信息，请查阅 [ipsec(4)](https://leaf.dragonflybsd.org/cgi/web-man?command#ipsec&section4) 手册页。
+IPsec 既可用于直接加密两个主机之间的流量（称为***传输模式***），也可用于在两个子网之间构建***虚拟隧道***，用于两个公司网络之间的安全通信（称为***隧道模式***）。后者更常被称为***虚拟专用网络（VPN）***。关于 DragonFly 中 IPsec 子系统的详细信息，请查阅 [ipsec(4)](https://leaf.dragonflybsd.org/cgi/web-man?command=ipsec&section=4) 手册页。
 
 要在内核中添加 IPsec 支持，请把以下选项加入内核配置文件：
 
-    options   IPSEC        #IP security
-
-    options   IPSEC_ESP    #IP security (crypto; define w/ IPSEC)
+    options   IPSEC        #IP 安全
+    options   IPSEC_ESP    #IP 安全（加密；需与 IPSEC 一起定义）
 
 如果需要 IPsec 调试支持，还应添加以下内核选项：
 
-    options   IPSEC_DEBUG  #debug for IP security
+    options   IPSEC_DEBUG  #IP 安全调试
 
 ### 问题
 
@@ -662,9 +661,9 @@ IPsec 既可用于直接加密两个主机之间的流量（称为***传输模�
 
 在这两个网络之间创建 VPN 是一个多步骤过程。阶段如下：
 
-1.  跨互联网在两个网络之间创建***虚拟***网络链路。使用 [ping(8)](https://leaf.dragonflybsd.org/cgi/web-man?command#ping&section8) 等工具测试它是否工作。
+1.  跨互联网在两个网络之间创建***虚拟***网络链路。使用 [ping(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=ping&section=8) 等工具测试它是否工作。
 
-2.  应用安全策略，确保两个网络之间的流量按需透明加密与解密。使用 [tcpdump(1)](https://leaf.dragonflybsd.org/cgi/web-man?command#tcpdump&section1) 等工具测试流量是否已加密。
+2.  应用安全策略，确保两个网络之间的流量按需透明加密与解密。使用 [tcpdump(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=tcpdump&section=1) 等工具测试流量是否已加密。
 
 3.  在 DragonFly 网关上配置附加软件，使 Windows 机器能跨 VPN 互相看到。
 
@@ -688,7 +687,7 @@ IPsec 既可用于直接加密两个主机之间的流量（称为***传输模�
 
 然后照常编译、安装并重启。
 
-配置隧道分两步。首先，必须使用 [gifconfig(8)](https://leaf.dragonflybsd.org/cgi/web-man?command#gifconfig&section8) 告诉隧道外部（或公网）IP 地址是什么。然后必须使用 [ifconfig(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=ifconfig&section=8) 配置私有 IP 地址。
+配置隧道分两步。首先，必须使用 [gifconfig(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=gifconfig&section=8) 告诉隧道外部（或公网）IP 地址是什么。然后必须使用 [ifconfig(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=ifconfig&section=8) 配置私有 IP 地址。
 
 在网络 #1 的网关机器上，运行以下两条命令配置隧道：
 
@@ -710,11 +709,11 @@ IPsec 既可用于直接加密两个主机之间的流量（称为***传输模�
 
     # gifconfig gif0
 
-    gif0: flags=8011&lt;UP,POINTTOPOINT,MULTICAST&gt; mtu 1280
+    gif0: flags=8011<UP,POINTTOPOINT,MULTICAST> mtu 1280
 
-    inet 192.168.1.1 --&gt; 192.168.2.1 netmask 0xffffffff
+    inet 192.168.1.1 --> 192.168.2.1 netmask 0xffffffff
 
-    physical address inet A.B.C.D --&gt; W.X.Y.Z
+    physical address inet A.B.C.D --> W.X.Y.Z
 
 如你所见，已在物理地址 `A.B.C.D` 与 `W.X.Y.Z` 之间创建隧道，允许通过隧道的流量是 `192.168.1.1` 与 `192.168.2.1` 之间的流量。
 
@@ -738,7 +737,7 @@ IPsec 既可用于直接加密两个主机之间的流量（称为***传输模�
 
 你很可能在两台机器上都运行防火墙。需要为 VPN 流量绕过它。你可能希望允许两个网络之间的所有流量，也可能希望加入保护 VPN 两端彼此的防火墙规则。
 
-如果配置防火墙允许所有流量通过 VPN，测试会大大简化。之后随时可以收紧。如果在网关机器上使用 [ipfw(8)](https://leaf.dragonflybsd.org/cgi/web-man?command#ipfw&section8)，那么类似
+如果配置防火墙允许所有流量通过 VPN，测试会大大简化。之后随时可以收紧。如果在网关机器上使用 [ipfw(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=ipfw&section=8)，那么类似
 
     ipfw add 1 allow ip from any to any via gif0
 
@@ -760,7 +759,7 @@ IPsec 既可用于直接加密两个主机之间的流量（称为***传输模�
 
 来自一个网络主机的 IP 流量现在可以到达另一个网络的主机。
 
-现在已在两个网络之间创建了 VPN 的三分之二：它既是***虚拟***的，也是一个***网络***。但还不是私密的。可以使用 [ping(8)](https://leaf.dragonflybsd.org/cgi/web-man?command#ping&section8) 与 [tcpdump(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=tcpdump&section=1) 测试。登录网关主机并运行
+现在已在两个网络之间创建了 VPN 的三分之二：它既是***虚拟***的，也是一个***网络***。但还不是私密的。可以使用 [ping(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=ping&section=8) 与 [tcpdump(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=tcpdump&section=1) 测试。登录网关主机并运行
 
     tcpdump dst host 192.168.2.1
 
@@ -770,25 +769,25 @@ IPsec 既可用于直接加密两个主机之间的流量（称为***传输模�
 
 你会看到类似以下输出：
 
-    16:10:24.018080 192.168.1.1 &gt; 192.168.2.1: icmp: echo request
+    16:10:24.018080 192.168.1.1 > 192.168.2.1: icmp: echo request
 
-    16:10:24.018109 192.168.1.1 &gt; 192.168.2.1: icmp: echo reply
+    16:10:24.018109 192.168.1.1 > 192.168.2.1: icmp: echo reply
 
-    16:10:25.018814 192.168.1.1 &gt; 192.168.2.1: icmp: echo request
+    16:10:25.018814 192.168.1.1 > 192.168.2.1: icmp: echo request
 
-    16:10:25.018847 192.168.1.1 &gt; 192.168.2.1: icmp: echo reply
+    16:10:25.018847 192.168.1.1 > 192.168.2.1: icmp: echo reply
 
-    16:10:26.028896 192.168.1.1 &gt; 192.168.2.1: icmp: echo request
+    16:10:26.028896 192.168.1.1 > 192.168.2.1: icmp: echo request
 
-    16:10:26.029112 192.168.1.1 &gt; 192.168.2.1: icmp: echo reply
+    16:10:26.029112 192.168.1.1 > 192.168.2.1: icmp: echo reply
 
-如你所见，ICMP 消息未加密地来回传输。如果使用 [tcpdump(1)](https://leaf.dragonflybsd.org/cgi/web-man?command#tcpdump&section1) 的 `-s` 参数从包中抓取更多字节，会看到更多信息。
+如你所见，ICMP 消息未加密地来回传输。如果使用 [tcpdump(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=tcpdump&section=1) 的 `-s` 参数从包中抓取更多字节，会看到更多信息。
 
 显然这不可接受。下一节将讨论如何保护两个网络之间的链路，使所有流量自动加密。
 
 **摘要：**
 
-- 在两台内核中配置 ***pseudo-device gif***。
+- 在两个内核中配置 ***pseudo-device gif***。
 
 - 编辑网关主机 #1 的 `/etc/rc.conf`，添加以下行（按需替换 IP 地址）。
 
@@ -828,7 +827,7 @@ IPsec 既可用于直接加密两个主机之间的流量（称为***传输模�
 
 我推荐后者。别的不说，它更容易设置。
 
-编辑与显示安全策略通过 [setkey(8)](https://leaf.dragonflybsd.org/cgi/web-man?command#setkey&section8) 完成。以此类推，`setkey` 之于内核安全策略表，就像 [route(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=route&section=8) 之于内核路由表。`setkey` 也可以显示当前安全关联；继续这个类比，在这方面类似 `netstat -r`。
+编辑与显示安全策略通过 [setkey(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=setkey&section=8) 完成。以此类推，`setkey` 之于内核安全策略表，就像 [route(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=route&section=8) 之于内核路由表。`setkey` 也可以显示当前安全关联；继续这个类比，在这方面类似 `netstat -r`。
 
 在 DragonFly 上有多种守护进程可用于管理安全关联。本文介绍如何使用其中之一：racoon。racoon 位于 FreeBSD Ports 集合的 security/ 分类中，按常规方式安装。
 
@@ -846,7 +845,7 @@ racoon 的配置存储在 `${PREFIX}/etc/racoon`。你应该会找到那里的�
 
     W.X.Y.Z            secret
 
-即远程端的***公网*** IP 地址、空白字符，以及提供秘密的文本字符串。显然，不应把 ***secret*** 用作密钥——选择密码的常规规则同样适用。
+即远程端的***公网*** IP 地址、空白字符，以及双方约定的秘密文本字符串。显然，不应把 ***secret*** 用作密钥——选择密码的常规规则同样适用。
 
 在网关主机 #2 上，该行应类似：
 
@@ -862,7 +861,7 @@ racoon 的配置存储在 `${PREFIX}/etc/racoon`。你应该会找到那里的�
 
 racoon 运行后，可以尝试从一台网关主机 ping 另一台。连接仍未加密，但 racoon 随后会建立两个主机之间的安全关联——这可能需要一点时间，你可能会看到 ping 命令开始响应前有短暂延迟。
 
-安全关联建立后，可以使用 [setkey(8)](https://leaf.dragonflybsd.org/cgi/web-man?command#setkey&section8) 查看。运行：
+安全关联建立后，可以使用 [setkey(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=setkey&section=8) 查看。运行：
 
     setkey -D
 
@@ -908,9 +907,9 @@ racoon 运行后，可以尝试从一台网关主机 ping 另一台。连接仍�
 
     # setkey -f /etc/ipsec.conf
 
-`spdadd` 告诉 [setkey(8)](https://leaf.dragonflybsd.org/cgi/web-man?command#setkey&section8) 我们要向安全策略数据库添加规则。该行其余部分指定哪些包匹配此策略。`A.B.C.D/32` 与 `W.X.Y.Z/32` 是标识此策略适用网络或主机的 IP 地址与网络掩码。在本例中，我们希望它适用于这两个主机之间的流量。`ipencap` 告诉内核，此策略只适用于封装其他包的包。`-P out` 表示此策略适用于出站包，`ipsec` 表示包将被保护。
+`spdadd` 告诉 [setkey(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=setkey&section=8) 我们要向安全策略数据库添加规则。该行其余部分指定哪些包匹配此策略。`A.B.C.D/32` 与 `W.X.Y.Z/32` 是标识此策略适用网络或主机的 IP 地址与网络掩码。在本例中，我们希望它适用于这两个主机之间的流量。`ipencap` 告诉内核，此策略只适用于封装其他包的包。`-P out` 表示此策略适用于出站包，`ipsec` 表示包将被保护。
 
-第二行指定包将如何加密。`esp` 是使用的协议，`tunnel` 表示包将再封装在 IPsec 包中。重复使用 `A.B.C.D` 与 `W.X.Y.Z` 用于选择要使用的安全关联，最后的 `require` 强制匹配此规则的包必须加密。
+该行中 `ipsec` 及其后的部分指定包将如何加密。`esp` 是使用的协议，`tunnel` 表示包将再封装在 IPsec 包中。重复使用 `A.B.C.D` 与 `W.X.Y.Z` 用于选择要使用的安全关联，最后的 `require` 强制匹配此规则的包必须加密。
 
 该规则只匹配出站包。需要一条类似规则匹配入站包。
 
@@ -941,7 +940,7 @@ racoon 运行后，可以尝试从一台网关主机 ping 另一台。连接仍�
 
 当它们被 VPN 远端接收时，首先会被解密（使用 racoon 协商的安全关联）。然后进入 `gif` 接口，解开第二层，直到剩下最内层的包，随后可以进入内部网络。
 
-可以使用前面相同的 [ping(8)](https://leaf.dragonflybsd.org/cgi/web-man?command#ping&section8) 测试检查安全性。首先登录 `A.B.C.D` 网关机器，运行：
+可以使用前面相同的 [ping(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=ping&section=8) 测试检查安全性。首先登录 `A.B.C.D` 网关机器，运行：
 
     tcpdump dst host 192.168.2.1
 
@@ -953,7 +952,7 @@ racoon 运行后，可以尝试从一台网关主机 ping 另一台。连接仍�
 
     XXX tcpdump output
 
-现在，如你所见，[tcpdump(1)](https://leaf.dragonflybsd.org/cgi/web-man?command#tcpdump&section1) 显示的是 ESP 包。如果尝试用 `-s` 选项检查它们，会看到（表面上）乱码，因为已经加密。
+现在，如你所见，[tcpdump(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=tcpdump&section=1) 显示的是 ESP 包。如果尝试用 `-s` 选项检查它们，会看到（表面上）乱码，因为已经加密。
 
 恭喜。你刚刚在两个远程站点之间设置了 VPN。
 

@@ -10,15 +10,15 @@
 
 运行 fromcvs 需要以下软件包。
 
-\*mercurial（devel/mercurial）
+- mercurial（devel/mercurial）
 
-\*git（devel/scmgit），如果要转换为 git
+- git（devel/scmgit），如果要转换为 git
 
-\*rcsparse http://ww2.fs.ei.tum.de/~corecode/hg/rcsparse
+- rcsparse http://ww2.fs.ei.tum.de/~corecode/hg/rcsparse
 
-\*ruby（lang/ruby）
+- ruby（lang/ruby）
 
-\*ruby-rbtree http://www.geocities.co.jp/SiliconValley-PaloAlto/3388/rbtree/rbtree-0.1.3.tar.gz
+- ruby-rbtree http://www.geocities.co.jp/SiliconValley-PaloAlto/3388/rbtree/rbtree-0.1.3.tar.gz
 
 ### 安装
 

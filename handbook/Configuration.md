@@ -1,6 +1,8 @@
 # 配置与调优
 
-***最初由 Chern Lee 编写；基于 Mike Smith 的教程，以及 Matt Dillon 编写的 [tuning(7)](https://leaf.dragonflybsd.org/cgi/web-man?command=tuning&section7)。***
+***最初由 Chern Lee 编写；基于 Mike Smith 的教程，以及 Matt Dillon 编写的 [tuning(7)](https://leaf.dragonflybsd.org/cgi/web-man?command=tuning&section=7)。***
+
+> **译者注：** 原文在网卡示例中把 `em1` 误写为 `dc1`，并把 `kern.maxfiles` 误写为 `kern.maxfile`；此处已按上下文更正。
 
 ## 概要
 
@@ -30,9 +32,9 @@ DragonFly 较重要的方面之一是系统配置。正确的系统配置有助�
 
 通常，DragonFly 系统相关的所有分区都用 [disklabel(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=disklabel&section=8) 配置。过去，/var 与 /usr 等主要子系统目录会放在各自分区中；但现代几乎一切都放在根文件系统上。
 
-按惯例，分区配置如下：a：启动，b：交换，d：根；无论驱动器是用 \[fdisk(8)\] (http://leaf.dragonflybsd.org/cgi/web-man?command=fdisk&section=8) 还是 \[gpt(8)\] (http://leaf.dragonflybsd.org/cgi/web-man?command=gpt&section=8) 格式化，disklabel 都放在驱动器的切片 1 中。对于传统引导，驱动器用 \[fdisk(8)\] 格式化；对于 UEFI 引导，驱动器用 \[gpt(8)\] 格式化，切片 0 包含 msdos GPT 文件系统。驱动器的初始格式化大多可以自动化，直到安装 disklabel 为止，参见相应手册页。
+按惯例，分区配置如下：a：启动，b：交换，d：根；无论驱动器是用 [fdisk(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=fdisk&section=8) 还是 [gpt(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=gpt&section=8) 格式化，disklabel 都放在驱动器的切片 1 中。对于传统引导，驱动器用 [fdisk(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=fdisk&section=8) 格式化；对于 UEFI 引导，驱动器用 [gpt(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=gpt&section=8) 格式化，切片 0 包含 msdos GPT 文件系统。驱动器的初始格式化大多可以自动化，直到安装 disklabel 为止，参见相应手册页。
 
-有时把希望备份的数据与不希望备份的数据分开很有用。按 DragonFly 的惯例，不希望备份的数据放在 e：build，挂载在 /build，其子目录 `var.crash`、`usr.obj`、`var.tmp`、`tmp` 等通过 fstab null 挂载到常规位置 `/var/crash`、`/usr/obj`、`/var/tmp` 与 `/tmp`。记住，/var/tmp 与 /tmp 必须 chmod 设置粘滞位，即 1777。
+有时把希望备份的数据与不希望备份的数据分开很有用。按 DragonFly 的惯例，不希望备份的数据放在 e: build，挂载在 `/build`，其子目录 `var.crash`、`usr.obj`、`var.tmp`、`tmp` 等通过 `/etc/fstab` 以 nullfs 空挂载到常规位置 `/var/crash`、`/usr/obj`、`/var/tmp` 与 `/tmp`。记住，`/var/tmp` 与 `/tmp` 必须 chmod 设置粘滞位，即 1777。
 
 同样按惯例，拥有 `/tmp` 与 `/var/tmp` 的常规方式是在 `/etc/fstab` 中把它们指定为 TMPFS 文件系统，而不是驱动器上的目录。至少 `/tmp` 如此。`/var/tmp` 理应稍微持久，但并非必须。
 
@@ -42,7 +44,7 @@ DragonFly 较重要的方面之一是系统配置。正确的系统配置有助�
     b: <approx-2x-system-ram>  swap
     d: * HAMMER or HAMMER2     root (/)
 
-我们建议 1 GB 的启动分区、约 2 倍系统内存的交换分区（有一些注意事项，见下文），然后用剩余驱动器空间作为根分区。如果使用额外的 e：/build 惯例，我们建议不要在根分区或 /build 分区上吝啬，但更大的那个取决于你的意图。例如，如果你打算在系统上保留一个大项目，又不希望它位于 /root，可能会决定把 /build 用于该项目，而把 /tmp、/var/tmp 等留在根上。这完全取决于你。
+我们建议 1 GB 的启动分区、约 2 倍系统内存的交换分区（有一些注意事项，见下文），然后用剩余驱动器空间作为根分区。如果使用额外的 e: /build 惯例，我们建议不要在根分区或 `/build` 分区上吝啬，但更大的那个取决于你的意图。例如，如果你打算在系统上保留一个大项目，又不希望它位于 `/root`，可能会决定把 `/build` 用于该项目，而把 `/tmp`、`/var/tmp` 等留在根上。这完全取决于你。
 
 #### 交换分区
 
@@ -54,7 +56,7 @@ DragonFly 较重要的方面之一是系统配置。正确的系统配置有助�
 
 如果预计不会大量使用交换空间，只交换到一个设备完全没问题。
 
-DragonFly 可以支持大量交换空间，数百 GB 甚至更多（如果需要）。大量交换空间通常只在稍后介绍的 \[swapcache(8)\] (http://leaf.dragonflybsd.org/cgi/web-man?command=swapcache&section=8) 特性中使用。
+DragonFly 可以支持大量交换空间，数百 GB 甚至更多（如果需要）。大量交换空间通常只在稍后介绍的 [swapcache(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=swapcache&section=8) 特性中使用。
 
 #### 为什么要分区？
 
@@ -75,17 +77,13 @@ DragonFly 可以支持大量交换空间，数百 GB 甚至更多（如果需要
 - rc.conf：
 
       hostname="node15.example.com"
-
       network_interfaces="fxp0 lo0"
-
       ifconfig_fxp0="inet 10.1.1.1"
 
 - rc.conf.site：
 
       defaultrouter="10.1.1.254"
-
       saver="daemon"
-
       blanktime="100"
 
 然后可以用 `rsync` 或类似程序把 `rc.conf.site` 分发到每台系统，而 `rc.conf` 保持唯一。
@@ -121,33 +119,19 @@ DragonFly 可以支持大量交换空间，数百 GB 甚至更多（如果需要
 `/usr/local/etc/rc.d` 中的通用启动脚本类似：
 
     #!/bin/sh
-
     echo -n ' FooBar'
-
     case "$1" in
-
     start)
-
             /usr/local/bin/foobar
-
             ;;
-
     stop)
-
             kill -9 `cat /var/run/foobar.pid`
-
             ;;
-
-    \*)
-
+    *)
             echo "Usage: `basename $0` {start|stop}" >&2
-
             exit 64
-
             ;;
-
     esac
-
     exit 0
 
 如下所示，可以用 [chmod(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=chmod&section=1) 使 shell 脚本可执行：
@@ -166,7 +150,7 @@ DragonFly 可以支持大量交换空间，数百 GB 甚至更多（如果需要
 
 ## 配置 cron 工具
 
-**\*由 Tom Rhodes 贡献。\***
+**由 Tom Rhodes 贡献。**
 
 DragonFly 中最有用的工具之一是 [cron(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=cron&section=8)。`cron` 工具在后台运行，不断检查 `/etc/crontab` 文件。`cron` 工具还会检查 `/var/cron/tabs` 目录，寻找新的 `crontab` 文件。这些 `crontab` 文件存储 `cron` 应在特定时间执行的特定功能信息。
 
@@ -178,30 +162,18 @@ DragonFly 中最有用的工具之一是 [cron(8)](https://leaf.dragonflybsd.org
 
 让我们看看 `/etc/crontab` 文件（系统 crontab）：
 
-    # /etc/crontab - root's crontab for DragonFly
-
+    # /etc/crontab - DragonFly 的 root 用户 crontab
     #
-
     #                                                                  (1)
-
     #
-
     SHELL=/bin/sh
-
     PATH=/etc:/bin:/sbin:/usr/bin:/usr/sbin                            (2)
-
     HOME=/var/log
-
     #
-
     #
-
     #minute hour    mday    month   wday    who command            (3)
-
     #
-
     #
-
     */5 *   *   *   *   root    /usr/libexec/atrun (4)
 
 1.  与大多数 DragonFly 配置文件一样，`#` 字符表示注释。注释可以放在文件中，作为对执行某操作及其原因的提醒。注释不能与命令在同一行，否则会被解释为命令的一部分；它们必须另起一行。空行会被忽略。
@@ -210,7 +182,7 @@ DragonFly 中最有用的工具之一是 [cron(8)](https://leaf.dragonflybsd.org
 
 3.  该行定义了总共七个字段。这里列出的是 `minute`、`hour`、`mday`、`month`、`wday`、`who` 与 `command`。这些几乎都不言自明。`minute` 是命令运行的分钟时间。`hour` 与 `minute` 选项类似，只是以小时计。`mday` 代表月中的日期。`month` 与 `hour`、`minute` 类似，指定月份。`wday` 选项代表星期几。所有这些字段必须是数值，并遵循 24 小时制。`who` 字段是特殊的，只存在于 `/etc/crontab` 文件中。该字段指定命令应以哪个用户运行。用户安装自己的 `crontab` 文件时不会有该选项。最后列出 `command` 选项。这是最后一个字段，因此自然应指定要执行的命令。
 
-4.  最后一行定义上述讨论的值。注意这里有 `*/5`，后面跟着几个 `*` 字符。这些 `*` 字符表示***第一到最后***，可以解释为***每次***。因此，从该行看，`atrun` 命令显然由 `root` 每五分钟调用一次，无论当天是星期几或哪个月。关于 `atrun` 命令的更多信息，请参见 [atrun(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=atrun&section=8) 手册页。命令可以传入任意数量的标志；不过，跨多行的命令需要用反斜杠 **\*\*** 续行字符断开。
+4.  最后一行定义上述讨论的值。注意这里有 `*/5`，后面跟着几个 `*` 字符。这些 `*` 字符表示***第一到最后***，可以解释为***每次***。因此，从该行看，`atrun` 命令显然由 `root` 每五分钟调用一次，无论当天是星期几或哪个月。关于 `atrun` 命令的更多信息，请参见 [atrun(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=atrun&section=8) 手册页。命令可以传入任意数量的标志；不过，跨多行的命令需要用反斜杠 `\` 续行字符断开。
 
 这是每个 `crontab` 文件的基本设置，不过这个文件有一点不同。第六个字段（我们指定用户名的地方）只存在于系统 `/etc/crontab` 文件中。个人用户的 `crontab` 文件应省略该字段。
 
@@ -220,7 +192,7 @@ DragonFly 中最有用的工具之一是 [cron(8)](https://leaf.dragonflybsd.org
 
 要安装刚写好的用户 `crontab`，首先用你喜欢的编辑器以正确格式创建文件，然后使用 `crontab` 工具。最常见的用法是：
 
-    % crontab crontab-file
+    $ crontab crontab-file
 
 在本例中，`crontab-file` 是先前创建的 `crontab` 文件名。
 
@@ -232,7 +204,7 @@ DragonFly 中最有用的工具之一是 [cron(8)](https://leaf.dragonflybsd.org
 
 ## 在 DragonFly 下使用 rc
 
-**\*由 Tom Rhodes 贡献。\***
+**由 Tom Rhodes 贡献。**
 
 DragonFly 使用 NetBSD® `rc.d` 系统进行系统初始化。用户应注意到 `/etc/rc.d` 目录中列出的文件。其中许多文件用于基本服务，可以用 `start`、`stop` 与 `restart` 选项控制。例如，[sshd(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=sshd&section=8&manpath=OpenBSD+3.3) 可以用以下命令重启：
 
@@ -246,7 +218,7 @@ DragonFly 使用 NetBSD® `rc.d` 系统进行系统初始化。用户应注意�
 
 把服务加入自动启动/关闭的另一种方式是，例如对 `natd` 输入：
 
-     # rcenable natd
+    # rcenable natd
 
 由于 `rc.d` 系统主要用于在系统启动/关闭时启动/停止服务，标准的 `start`、`stop` 与 `restart` 选项只有在设置了相应 `/etc/rc.conf` 变量时才会执行动作。例如，上面的 `sshd restart` 命令只有在 `/etc/rc.conf` 中 `sshd_enable` 设为 `YES` 时才有效。要无论 `/etc/rc.conf` 设置如何都 `start`、`stop` 或 `restart` 服务，命令应加上 ***force*** 前缀。例如，要无视当前 `/etc/rc.conf` 设置重启 `sshd`，请执行：
 
@@ -294,13 +266,15 @@ DragonFly 使用 NetBSD® `rc.d` 系统进行系统初始化。用户应注意�
 
 其余命令是：
 
+| 命令 | 说明 |
+| --- | --- |
 | **disable** | 把 rc.conf(5) 中相应的 `_enable` 变量设为 ***NO***，并运行 stop 命令。 |
 | **enable** | 把 rc.conf(5) 中相应的 `_enable` 变量设为 ***YES***，并运行 start 命令。 |
 | **list** | 显示指定脚本的状态。如果未指定参数，则显示所有脚本的状态。 |
 
 要启用 [dntpd(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=dntpd&section=8) 服务，可以使用：
 
-     # rcenable dntpd
+    # rcenable dntpd
 
 要检查 [dntpd(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=dntpd&section=8) 是否正在运行，可以使用以下命令：
 
@@ -338,18 +312,17 @@ DragonFly 使用 NetBSD® `rc.d` 系统进行系统初始化。用户应注意�
 
 #### 备注
 
-| [(1)](https://www.dragonflybsd.org/docs/handbook/Configuration/configtuning-rcng.html#AEN4751) | 以前这用于定义*BSD 相关特性。 |
-| --- | --- |
+（1）以前这用于定义 *BSD 相关特性。
 
 ## 设置网卡
 
-**\*由 Marc Fonvieille 贡献。\***
+**由 Marc Fonvieille 贡献。**
 
 如今，想到计算机就离不开网络连接。添加并配置网卡是任何 DragonFly 管理员的常见任务。
 
 ### 找到正确的驱动
 
-大多数常见网络芯片组默认已编译进内核，运行 `ifconfig` 命令时就会显示。如果网卡未显示，而芯片组受 DragonFly 支持，你可能需要用 `kldload if_<blah>` 加载相应驱动，并查看它是否出现。可以在启动时把 `<modulename>_load="YES"` 行放入 `/boot/loader.conf` 加载模块，例如 `if_emx_load="YES"`。可用驱动可以用 ls 查找：`ls /boot/kernel/if*.ko`。
+大多数常见网络芯片组默认已编译进内核，运行 `ifconfig` 命令时就会显示。如果网卡未显示，而芯片组受 DragonFly 支持，你可能需要用 `kldload if_<blah>` 加载相应驱动，并查看它是否出现。可以在启动时把 `<modulename>_load="YES"` 行放入 `/boot/loader.conf` 加载模块，例如 `if_emx_load="YES"`。可以这样查找可用驱动：`ls /boot/kernel/if*.ko`。
 
 如果不确定哪个驱动正确，请阅读驱动手册页。手册页会提供关于支持硬件甚至可能问题的更多信息。
 
@@ -361,34 +334,21 @@ DragonFly 使用 NetBSD® `rc.d` 系统进行系统初始化。用户应注意�
 
 要显示系统上网络接口的配置，请输入：
 
-    % ifconfig
+    $ ifconfig
 
     em0: flags=8843<UP,BROADCAST,RUNNING,SIMPLEX,MULTICAST> mtu 1500
-
             inet 192.168.1.3 netmask 0xffffff00 broadcast 192.168.1.255
-
             ether 00:a0:cc:da:da:da
-
             media: Ethernet autoselect (100baseTX <full-duplex>)
-
             status: active
-
     em1: flags=8843<UP,BROADCAST,RUNNING,SIMPLEX,MULTICAST> mtu 1500
-
             inet 10.0.0.1 netmask 0xffffff00 broadcast 10.0.0.255
-
             ether 00:a0:cc:da:da:db
-
             media: Ethernet 10baseT/UTP
-
             status: no carrier
-
     lp0: flags=8810<POINTOPOINT,SIMPLEX,MULTICAST> mtu 1500
-
     lo0: flags=8049<UP,LOOPBACK,RUNNING,MULTICAST> mtu 16384
-
             inet 127.0.0.1 netmask 0xff000000
-
     tun0: flags=8010<POINTOPOINT,MULTICAST> mtu 1500
 
 **注意：** 本例中省略了与 IPv6（`inet6` 等）相关的条目。
@@ -419,9 +379,9 @@ DragonFly 使用驱动名加上内核启动时检测到网卡的顺序来命名�
 
 5.  网卡的 MAC 地址（`ether`）是 `00:a0:cc:da:da:da`。
 
-6.  物理介质选择处于自动选择模式（`media: Ethernet autoselect (100baseTX <full-duplex>)`）。我们看到 `dc1` 被配置为以 `10baseT/UTP` 介质运行。关于驱动可用介质类型的更多信息，请参阅其手册页。
+6.  物理介质选择处于自动选择模式（`media: Ethernet autoselect (100baseTX <full-duplex>)`）。我们看到 `em1` 被配置为以 `10baseT/UTP` 介质运行。关于驱动可用介质类型的更多信息，请参阅其手册页。
 
-7.  链路状态（`status`）为 `active`，即检测到载波。对于 `dc1`，我们看到 `status: no carrier`。当以太网线未插入网卡时，这是正常的。
+7.  链路状态（`status`）为 `active`，即检测到载波。对于 `em1`，我们看到 `status: no carrier`。当以太网线未插入网卡时，这是正常的。
 
 如果 [ifconfig(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=ifconfig&section=8) 输出显示类似：
 
@@ -443,7 +403,7 @@ DragonFly 使用驱动名加上内核启动时检测到网卡的顺序来命名�
 
     ifconfig_em1="inet 10.0.0.1 netmask 255.255.255.0 media 10baseT/UTP"
 
-必须把 `em0`、`em1` 等替换为你的网卡对应设备，地址也替换为正确值。应阅读网卡驱动与 [ifconfig(8)](https://leaf.dragonflybsd.org/cgi/web-man?command#ifconfig&section8) 手册页，了解允许选项的更多细节；也请阅读 [rc.conf(5)](https://leaf.dragonflybsd.org/cgi/web-man?command=rc.conf&section=5) 手册页，了解 `/etc/rc.conf` 语法。
+必须把 `em0`、`em1` 等替换为你的网卡对应设备，地址也替换为正确值。应阅读网卡驱动与 [ifconfig(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=ifconfig&section=8) 手册页，了解允许选项的更多细节；也请阅读 [rc.conf(5)](https://leaf.dragonflybsd.org/cgi/web-man?command=rc.conf&section=5) 手册页，了解 `/etc/rc.conf` 语法。
 
 如果在安装时配置了网络，可能已存在一些关于网卡的行。添加任何行之前，请再次检查 `/etc/rc.conf`。
 
@@ -461,46 +421,30 @@ DragonFly 使用驱动名加上内核启动时检测到网卡的顺序来命名�
 
 首先测试本地接口：
 
-    % ping -c5 192.168.1.3
+    $ ping -c5 192.168.1.3
 
     PING 192.168.1.3 (192.168.1.3): 56 data bytes
-
     64 bytes from 192.168.1.3: icmp_seq#0 ttl64 time=0.082 ms
-
     64 bytes from 192.168.1.3: icmp_seq#1 ttl64 time=0.074 ms
-
     64 bytes from 192.168.1.3: icmp_seq#2 ttl64 time=0.076 ms
-
     64 bytes from 192.168.1.3: icmp_seq#3 ttl64 time=0.108 ms
-
     64 bytes from 192.168.1.3: icmp_seq#4 ttl64 time=0.076 ms
-
     --- 192.168.1.3 ping statistics ---
-
     5 packets transmitted, 5 packets received, 0% packet loss
-
     round-trip min/avg/max/stddev = 0.074/0.083/0.108/0.013 ms
 
 现在 ping LAN 上的另一台机器：
 
-    % ping -c5 192.168.1.2
+    $ ping -c5 192.168.1.2
 
     PING 192.168.1.2 (192.168.1.2): 56 data bytes
-
     64 bytes from 192.168.1.2: icmp_seq#0 ttl64 time=0.726 ms
-
     64 bytes from 192.168.1.2: icmp_seq#1 ttl64 time=0.766 ms
-
     64 bytes from 192.168.1.2: icmp_seq#2 ttl64 time=0.700 ms
-
     64 bytes from 192.168.1.2: icmp_seq#3 ttl64 time=0.747 ms
-
     64 bytes from 192.168.1.2: icmp_seq#4 ttl64 time=0.704 ms
-
     --- 192.168.1.2 ping statistics ---
-
     5 packets transmitted, 5 packets received, 0% packet loss
-
     round-trip min/avg/max/stddev = 0.700/0.729/0.766/0.025 ms
 
 如果已设置 `/etc/hosts` 文件，也可以使用机器名代替 `192.168.1.2`。
@@ -515,9 +459,9 @@ DragonFly 使用驱动名加上内核启动时检测到网卡的顺序来命名�
 
 有时用户会看到一些***`watchdog timeout`***错误。这里首先要检查网线。许多网卡需要支持总线主控的 PCI 插槽。在一些旧主板上，只有一个 PCI 插槽支持（通常是插槽 0）。检查网卡与主板文档，确定这是否可能是问题所在。
 
-***`No route to host`***消息在系统无法把包路由到目的主机时出现。如果未指定默认路由，或网线被拔出，就可能发生。检查 `netstat -rn` 的输出，确保有到达目标主机的有效路由。如果没有，请继续阅读\[advanced-networking.html 第 19 章\]。
+***`No route to host`***消息在系统无法把包路由到目的主机时出现。如果未指定默认路由，或网线被拔出，就可能发生。检查 `netstat -rn` 的输出，确保有到达目标主机的有效路由。如果没有，请继续阅读网络路由相关文档。
 
-***`ping: sendto: Permission denied`***错误消息通常由配置错误的防火墙引起。如果内核启用了 `ipfw` 但未定义任何规则，默认策略是拒绝所有流量，甚至包括 ping 请求！更多信息请继续阅读\[firewalls.html 第 10.7 节\]。
+***`ping: sendto: Permission denied`***错误消息通常由配置错误的防火墙引起。如果内核启用了 `ipfw` 但未定义任何规则，默认策略是拒绝所有流量，甚至包括 ping 请求！更多信息请参阅防火墙相关文档。
 
 有时网卡性能很差或低于平均水平。在这些情况下，最好把介质选择模式从 `autoselect` 改为正确的介质选择。虽然这对大多数硬件有效，但可能无法为所有人解决该问题。再次检查所有网络设置，并阅读 [tuning(7)](https://leaf.dragonflybsd.org/cgi/web-man?command=tuning&section=7) 手册页。
 
@@ -540,21 +484,13 @@ DragonFly 一个非常常见的用途是虚拟站点托管，即一台服务器�
 以下条目为该安排正确配置适配器：
 
      ifconfig_fxp0="inet 10.1.1.1 netmask 255.255.255.0"
-
      ifconfig_fxp0_alias0="inet 10.1.1.2 netmask 255.255.255.255"
-
      ifconfig_fxp0_alias1="inet 10.1.1.3 netmask 255.255.255.255"
-
      ifconfig_fxp0_alias2="inet 10.1.1.4 netmask 255.255.255.255"
-
      ifconfig_fxp0_alias3="inet 10.1.1.5 netmask 255.255.255.255"
-
      ifconfig_fxp0_alias4="inet 202.0.75.17 netmask 255.255.255.240"
-
      ifconfig_fxp0_alias5="inet 202.0.75.18 netmask 255.255.255.255"
-
      ifconfig_fxp0_alias6="inet 202.0.75.19 netmask 255.255.255.255"
-
      ifconfig_fxp0_alias7="inet 202.0.75.20 netmask 255.255.255.255"
 
 ## 配置文件
@@ -563,6 +499,8 @@ DragonFly 一个非常常见的用途是虚拟站点托管，即一台服务器�
 
 有许多存放配置信息的目录，包括：
 
+| 目录 | 用途 |
+| --- | --- |
 | `/etc` | 通用系统配置信息；此处数据是系统特定的。 |
 | `/etc/defaults` | 系统配置文件的默认版本。 |
 | `/etc/mail` | 额外的 [sendmail(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=sendmail&section=8) 配置，以及其他 MTA 配置文件。 |
@@ -580,6 +518,8 @@ DragonFly 一个非常常见的用途是虚拟站点托管，即一台服务器�
 
 `resolv.conf` 中最常见的条目是：
 
+| 选项 | 说明 |
+| --- | --- |
 | `nameserver` | 解析器应查询的名称服务器 IP 地址。服务器按列出顺序查询，最多三个。 |
 | `search` | 主机名查找的搜索列表。通常由本地主机名的域决定。 |
 | `domain` | 本地域名。 |
@@ -587,9 +527,7 @@ DragonFly 一个非常常见的用途是虚拟站点托管，即一台服务器�
 典型的 `resolv.conf`：
 
     search example.com
-
     nameserver 147.11.1.11
-
     nameserver 147.11.100.30
 
 **注意：** `search` 与 `domain` 选项只能使用其中一个。
@@ -602,32 +540,28 @@ DragonFly 一个非常常见的用途是虚拟站点托管，即一台服务器�
 
     #
     #
-    # Host Database
-    # This file should contain the addresses and aliases
-    # for local hosts that share this file.
-    # In the presence of the domain name service or NIS, this file may
-    # not be consulted at all; see /etc/nsswitch.conf for the resolution order.
+    # 主机数据库
+    # 本文件应包含共享此文件的本地主机的地址与别名。
+    # 如果存在域名服务或 NIS，可能根本不会查询此文件；
+    # 解析顺序见 /etc/nsswitch.conf。
     #
     #
     ::1                     localhost localhost.my.domain myname.my.domain
     127.0.0.1               localhost localhost.my.domain myname.my.domain
     #
-    # Imaginary network.
+    # 虚构网络。
     #10.0.0.2               myname.my.domain myname
     #10.0.0.3               myfriend.my.domain myfriend
     #
-    # According to RFC 1918, you can use the following IP networks for
-    # private nets which will never be connected to the Internet:
+    # 根据 RFC 1918，以下 IP 网络可用于永不连接互联网的专用网络：
     #
     #       10.0.0.0        -   10.255.255.255
     #       172.16.0.0      -   172.31.255.255
     #       192.168.0.0     -   192.168.255.255
     #
-    # In case you want to be able to connect to the Internet, you need
-    # real official assigned numbers.  PLEASE PLEASE PLEASE do not try
-    # to invent your own network numbers but instead get one from your
-    # network provider (if any) or from the Internet Registry (ftp to
-    # rs.internic.net, directory `/templates').
+    # 如果要连接到互联网，需要真实正式分配的编号。请勿尝试
+    # 自行编造网络编号，而应从网络提供商（如果有）或互联网注册机构
+    #（ftp 到 rs.internic.net，目录 `/templates`）获取。
     #
 
 `/etc/hosts` 采用简单格式：
@@ -648,59 +582,35 @@ DragonFly 一个非常常见的用途是虚拟站点托管，即一台服务器�
 
     #
     #
-    #       Spaces ARE valid field separators in this file. However,
-    #       other *nix-like systems still insist on using tabs as field
-    #       separators. If you are sharing this file between systems, you
-    #       may want to use only tabs as field separators here.
-    #       Consult the syslog.conf(5) manual page.
-
-\*.err;kern.debug;auth.notice;mail.crit /dev/console
-
+    #       本文件中空格是有效的字段分隔符。但是，
+    #       其他类 *nix 系统仍坚持使用制表符作为字段分隔符。
+    #       如果你在系统之间共享此文件，
+    #       这里可能只想使用制表符。
+    #       参阅 syslog.conf(5) 手册页。
+    *.err;kern.debug;auth.notice;mail.crit          /dev/console
     *.notice;kern.debug;lpr.info;mail.crit;news.err /var/log/messages
-
     security.*                                      /var/log/security
-
     mail.info                                       /var/log/maillog
-
     lpr.info                                        /var/log/lpd-errs
-
     cron.*                                          /var/log/cron
-
-\*.err root
-
+    *.err                                           root
     *.notice;news.err                               root
-
     *.alert                                         root
-
     *.emerg                                         *
-
-    # uncomment this to log all writes to /dev/console to /var/log/console.log
-
+    # 取消注释以把对 /dev/console 的所有写入记录到 /var/log/console.log
     #console.info                                   /var/log/console.log
-
-    # uncomment this to enable logging of all log messages to /var/log/all.log
-
+    # 取消注释以把所有日志消息记录到 /var/log/all.log
     #*.*                                            /var/log/all.log
-
-    # uncomment this to enable logging to a remote log host named loghost
-
+    # 取消注释以启用记录到名为 loghost 的远程日志主机
     #*.*                                            @loghost
-
-    # uncomment these if you're running inn
-
+    # 如果运行 inn，取消注释以下内容
     # news.crit                                     /var/log/news/news.crit
-
     # news.err                                      /var/log/news/news.err
-
     # news.notice                                   /var/log/news/news.notice
-
     !startslip
-
-*.* /var/log/slip.log
-
+    *.*                                             /var/log/slip.log
     !ppp
-
-*.* /var/log/ppp.log
+    *.*                                             /var/log/ppp.log
 
 更多信息请查阅 [syslog.conf(5)](https://leaf.dragonflybsd.org/cgi/web-man?command=syslog.conf&section=5) 手册页。
 
@@ -710,41 +620,25 @@ DragonFly 一个非常常见的用途是虚拟站点托管，即一台服务器�
 
 `newsyslog.conf` 指定要管理哪些日志文件、保留多少以及何时处理它们。日志文件可以在达到一定大小或某个周期性时间/日期时重排和/或归档。
 
-    # configuration file for newsyslog
+    # newsyslog 配置文件
     #
     #
     # filename          [owner:group]    mode count size when [ZB] [/pid_file] [sig_num]
-
     /var/log/cron                           600  3     100  *     Z
-
     /var/log/amd.log                        644  7     100  *     Z
-
     /var/log/kerberos.log                   644  7     100  *     Z
-
     /var/log/lpd-errs                       644  7     100  *     Z
-
     /var/log/maillog                        644  7     *    @T00  Z
-
     /var/log/sendmail.st                    644  10    *    168   B
-
     /var/log/messages                       644  5     100  *     Z
-
     /var/log/all.log                        600  7     *    @T00  Z
-
     /var/log/slip.log                       600  3     100  *     Z
-
     /var/log/ppp.log                        600  3     100  *     Z
-
     /var/log/security                       600  10    100  *     Z
-
     /var/log/wtmp                           644  3     *    @01T05 B
-
     /var/log/daily.log                      640  7     *    @T00  Z
-
     /var/log/weekly.log                     640  5     1    $W6D0 Z
-
     /var/log/monthly.log                    640  12    *    $M1D0 Z
-
     /var/log/console.log                    640  5     100  *     Z
 
 更多信息请查阅 [newsyslog(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=newsyslog&section=8) 手册页。
@@ -755,10 +649,8 @@ DragonFly 一个非常常见的用途是虚拟站点托管，即一台服务器�
 
 一个示例 `sysctl.conf`，关闭致命信号退出的记录，并让 Linux 程序知道它们实际运行在 DragonFly 下：
 
-    kern.logsigexit=0       # Do not log fatal signal exits (e.g. sig 11)
-
+    kern.logsigexit=0       # 不记录致命信号退出（例如信号 11）
     compat.linux.osname=DragonFly
-
     compat.linux.osrelease=4.3-STABLE
 
 ## 使用 sysctl 调优
@@ -769,34 +661,31 @@ DragonFly 一个非常常见的用途是虚拟站点托管，即一台服务器�
 
 要查看所有可读变量：
 
-    % sysctl -a
+    $ sysctl -a
 
 要读取特定变量，例如 `kern.maxproc`：
 
-    % sysctl kern.maxproc
-
+    $ sysctl kern.maxproc
     kern.maxproc: 1044
 
-要设置特定变量，使用直观的 `***variable***`=`***value***` 语法：
+要设置特定变量，使用直观的 `variable=value` 语法：
 
     # sysctl kern.maxfiles=5000
-
     kern.maxfiles: 2088 -< 5000
 
 sysctl 变量的设置通常是字符串、数字或布尔值（布尔值为 `1` 表示是，`0` 表示否）。
 
-如果希望每次机器启动时自动设置某些变量，请把它们加入 `/etc/sysctl.conf` 文件。更多信息见 [sysctl.conf(5)](https://leaf.dragonflybsd.org/cgi/web-man?command=sysctl.conf&section=5) 手册页与\[configtuning-configfiles.html#CONFIGTUNING-SYSCTLCONF 第 6.10.4 节\]。
+如果希望每次机器启动时自动设置某些变量，请把它们加入 `/etc/sysctl.conf` 文件。更多信息见 [sysctl.conf(5)](https://leaf.dragonflybsd.org/cgi/web-man?command=sysctl.conf&section=5) 手册页与上文“sysctl.conf”。
 
 ### sysctl(8) 只读值
 
-**\*由 Tom Rhodes 贡献。\***
+**由 Tom Rhodes 贡献。**
 
 某些情况下可能需要修改只读 [sysctl(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=sysctl&section=8) 值。虽然不建议，但有时也无法避免。
 
 例如，在某些笔记本电脑型号上，[cardbus(4)](https://leaf.dragonflybsd.org/cgi/web-man?command=cardbus&section=4) 设备不会探测内存范围，并失败报错类似：
 
     cbb0: Could not map register memory
-
     device_probe_and_attach: cbb0 attach returned 12
 
 上述情况通常需要修改某些默认 [sysctl(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=sysctl&section=8) 设置，而它们是只读的。为克服这些情况，用户可以把 [sysctl(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=sysctl&section=8) ***OID*** 放入本地 `/boot/loader.conf`。默认设置位于 `/boot/defaults/loader.conf` 文件。
@@ -841,7 +730,7 @@ sysctl 变量的设置通常是字符串、数字或布尔值（布尔值为 `1`
 
 每个打开的文件、套接字或 fifo 使用一个文件描述符。大型生产服务器可能很容易需要数千个文件描述符，取决于同时运行服务的种类与数量。
 
-`kern.maxfile` 的默认值由可用系统内存决定，通常非常宽裕。
+`kern.maxfiles` 的默认值由可用系统内存决定，通常非常宽裕。
 
 #### `kern.ipc.somaxconn`
 
@@ -851,7 +740,7 @@ sysctl 变量的设置通常是字符串、数字或布尔值（布尔值为 `1`
 
 `kern.ipc.nmbclusters` 与 `kern.ipc.nmbjclusters` 可调参数（放在 `/boot/loader.conf`）可用于覆盖网络允许使用的普通簇与巨型簇默认数量。默认值通常基于系统内存，相当宽裕。
 
-流量很大的服务器若 Mbuf 数量少，会妨碍 DragonFly 的能力。每个簇约代表 2 K 内存，因此值 1024 表示保留 2 MB 内核内存用于网络缓冲区。可以进行简单计算来算出需要多少。如果 Web 服务器最多同时 1000 个连接，每个连接消耗 16 K 接收与 16 K 发送缓冲区，则需要约 32 MB 网络缓冲区来覆盖 Web 服务器。好的经验法则是乘以 2，即 2x32 MB / 2 KB \# 64 MB / 2 kB 32768。
+流量很大的服务器若 Mbuf 数量少，会妨碍 DragonFly 的能力。每个簇约代表 2 K 内存，因此值 1024 表示保留 2 MB 内核内存用于网络缓冲区。可以进行简单计算来算出需要多少。如果 Web 服务器最多同时 1000 个连接，每个连接消耗 16 K 接收与 16 K 发送缓冲区，则需要约 32 MB 网络缓冲区来覆盖 Web 服务器。好的经验法则是乘以 2，即 2 × 32 MB = 64 MB；64 MB / 2 kB = 32768（原文此处算式排版有误，此处按语义整理）。
 
 在任何情况下都不应为此参数指定任意高的值，因为它可能导致启动时崩溃或耗尽系统内存。[netstat(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=netstat&section=1) 的 `-m` 选项可用于观察网络簇使用。`kern.ipc.nmbclusters` loader 可调参数应在启动时用于调整。
 
@@ -871,19 +760,19 @@ TCP 带宽延迟积限制类似于 NetBSD 中的 TCP/Vegas。它默认启用，�
 
 ## 添加交换空间
 
-无论计划得多么好，有时系统运行不如预期。如果发现需要更多交换空间，添加起来很简单。另一种情况是系统有小 SSD 与大 HDD，此时使用 \[swapcache(8)\] (http://leaf.dragonflybsd.org/cgi/web-man?command=swapcache&section=8) 可能有用。
+无论计划得多么好，有时系统运行不如预期。如果发现需要更多交换空间，添加起来很简单。另一种情况是系统有小 SSD 与大 HDD，此时使用 [swapcache(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=swapcache&section=8) 可能有用。
 
 有三种增加交换空间的方法：分页到快速存储设备、通过 NFS 启用交换，以及在现有分区上创建交换文件。
 
 ### 在新存储设备上交换
 
-当然，添加交换空间的最佳方式是借此机会给系统添加 SSD 或 HDD。毕竟你总可以再用一个存储设备。如果能够这样做，请重新阅读\[configtuning-initial.html 第 6.2 节\]中关于交换空间的讨论，了解如何最好地安排交换空间。按惯例，DragonFly 建议交换空间始终使用 disklabel 中的 `b` 分区，以避免事故。
+当然，添加交换空间的最佳方式是借此机会给系统添加 SSD 或 HDD。毕竟你总可以再用一个存储设备。如果能够这样做，请重新阅读上文“交换分区”中关于交换空间的讨论，了解如何最好地安排交换空间。按惯例，DragonFly 建议交换空间始终使用 disklabel 中的 `b` 分区，以避免事故。
 
 ### 通过 NFS 交换
 
 只有在没有本地存储可用于交换时才建议通过 NFS 交换。尽管 DragonFly 有出色的 NFS 实现，NFS 交换仍会受到可用网络带宽限制，并给 NFS 服务器增加额外负担。
 
-通过 NFS 对文件交换可以简单地用 `swapon <filepath>` 完成。建议把该命令放入 /etc/rc.local。
+通过 NFS 对文件交换可以简单地用 `swapon <filepath>` 完成。建议把该命令放入 `/etc/rc.local`。
 
 DragonFly 只建议在实际存储设备上交换。DragonFly 不建议基于 NFS 的交换。如果确实使用基于 NFS 的交换，NFS 服务器上的交换文件可能需要特殊配置，以防止底层文件系统重新分配块（这可能破坏性能或填满驱动器）。在 UFS 上，预先清零交换文件。在 HAMMER2 上，使用 `hammer2` 命令禁用校验码并禁用文件压缩，以禁用正常的写时复制块重分配操作。
 
@@ -895,15 +784,15 @@ DragonFly ***不***建议交换到文件。充其量可以用这种技术在 NFS
 
 **示例 6-1. 创建交换文件**
 
-1.  确保内核配置包含 vnode 驱动。它在近期的 `GENERIC` 中***不***包含。
+1.  确保内核配置包含 vnode 驱动。近期的 `GENERIC` 中***不***包含它。
 
-         pseudo-device   vn 1   #Vnode driver (turns a file into a device)
+         pseudo-device   vn 1   #Vnode 驱动（把文件变成设备）
 
 2.  创建交换文件（`/usr/swap0`）：确保文件系统上有足够空间。预先清零文件。在 HAMMER2 上，还要禁用校验模式与压缩，以防写入时块重分配。以下序列适用于 HAMMER2。
 
          # echo -n > /usr/swap0
          # hammer2 setcheck none /usr/swap0
-         # hammer2 setcomp none /usr/swap0 
+         # hammer2 setcomp none /usr/swap0
          # dd if=/dev/zero of=/usr/swap0 bs=1024k count=64
 
 3.  为 `/usr/swap0` 设置适当权限：
@@ -912,7 +801,7 @@ DragonFly ***不***建议交换到文件。充其量可以用这种技术在 NFS
 
 4.  在 `/etc/rc.conf` 中启用交换文件：
 
-         swapfile="/usr/swap0"   # Set to name of swapfile if aux swapfile desired.
+         swapfile="/usr/swap0"   # 如果需要辅助交换文件，设为其名称。
 
 5.  重启机器，或立即启用交换文件，输入：
 
@@ -920,7 +809,7 @@ DragonFly ***不***建议交换到文件。充其量可以用这种技术在 NFS
 
 ## 电源与资源管理
 
-**\*由 Hiten Pandya 与 Tom Rhodes 编写。\***
+**由 Hiten Pandya 与 Tom Rhodes 编写。**
 
 高效利用硬件资源非常重要。在 ACPI 引入之前，操作系统管理系统功耗与热特性非常困难且不灵活。硬件由某种 BIOS 嵌入接口控制，例如***即插即用 BIOS（PNPBIOS）***或***高级电源管理（APM）***等。电源与资源管理是现代操作系统的关键组件之一。例如，你可能希望操作系统监控系统限制（并在系统温度意外升高时提醒你）。
 
@@ -928,7 +817,7 @@ DragonFly ***不***建议交换到文件。充其量可以用这种技术在 NFS
 
 ### 什么是 ACPI？
 
-高级配置与电源接口（ACPI）是由厂商联盟编写的标准，为硬件资源与电源管理提供标准接口（名称由此而来）。它是***操作系统主导的配置与电源管理***的关键要素，即为操作系统提供更多控制与灵活性。在 ACPI 引入之前，现代系统***拉伸***了当前即插即用接口（如 APM）的极限。ACPI 是 APM（高级电源管理）的直接后继。在 DragonFly 中，ACPI 现在是必需的，APM 不再使用。
+高级配置与电源接口（ACPI）是由厂商联盟编写的标准，为硬件资源与电源管理提供标准接口（名称由此而来）。它是***操作系统主导的配置与电源管理***的关键要素，即为操作系统提供更多控制与灵活性。在 ACPI 引入之前，现代系统把当前即插即用接口（如 APM）的能力发挥到了极限。ACPI 是 APM（高级电源管理）的直接后继。在 DragonFly 中，ACPI 现在是必需的，APM 不再使用。
 
 ### 配置 ACPI
 
@@ -944,9 +833,9 @@ DragonFly ***不***建议交换到文件。充其量可以用这种技术在 NFS
 
 ## 使用与调试 DragonFly ACPI
 
-**\*由 Nate Lawson 编写，Peter Schultz 与 Tom Rhodes 贡献。\***
+**由 Nate Lawson 编写，Peter Schultz 与 Tom Rhodes 贡献。**
 
-ACPI 是一种全新的发现设备、管理功耗以及为先前由 BIOS 管理的各种硬件提供标准化访问的方式。ACPI 在所有系统上工作方面正取得进展，但某些主板 ***ACPI 机器语言***（AML）字节码中的缺陷、DragonFly 内核子系统的不完整，以及 Intel ACPI-CA 解释器中的缺陷仍不断出现。
+ACPI 是一种全新的发现设备、管理功耗以及为先前由 BIOS 管理的各种硬件提供标准化访问的方式。ACPI 正在越来越多系统上正常工作，但某些主板 ***ACPI 机器语言***（AML）字节码中的缺陷、DragonFly 内核子系统的不完整，以及 Intel ACPI-CA 解释器中的缺陷仍不断出现。
 
 本文档旨在帮助你协助 DragonFly ACPI 维护者识别所观察问题的根本原因，并调试与开发解决方案。感谢阅读，我们希望解决你系统的问题。
 
@@ -976,7 +865,7 @@ ACPI 是一种全新的发现设备、管理功耗以及为先前由 BIOS 管理
 
 ACPI 存在于所有符合 ia32（x86）、ia64（Itanium）与 amd64（AMD）架构的现代计算机中。完整标准有许多特性，包括 CPU 性能管理、电源平面控制、热区、各种电池系统、嵌入式控制器与总线枚举。大多数系统实现少于完整标准。例如，台式机通常只实现总线枚举部分，而笔记本电脑可能还有散热与电池管理支持。笔记本电脑还有挂起与恢复，以及相关的复杂性。
 
-符合 ACPI 的系统有各种组件。BIOS 与芯片组厂商在内存中提供各种固定表（例如 FADT），指定 APIC 映射（用于 SMP）、配置寄存器与简单配置值。此外还提供字节码表（***差异化系统描述表*** DSDT），指定设备与方法的树状命名空间。
+符合 ACPI 的系统有各种组件。BIOS 与芯片组厂商在内存中提供各种固定表（例如 FADT），指定 APIC 映射（用于 SMP）、配置寄存器与简单配置值。此外还提供字节码表（***差异化系统描述表***，DSDT），指定设备与方法的树状命名空间。
 
 ACPI 驱动必须解析固定表、实现字节码解释器，并修改设备驱动与内核以接受 ACPI 子系统的信息。对于 DragonFly，Intel 提供了一个与 Linux 和 NetBSD® 共享的解释器（ACPI-CA）。ACPI-CA 源代码路径为 `src/sys/dev/acpica5`。最后，实现各种 ACPI 设备的驱动位于 `src/sys/dev/acpica5`。
 
@@ -986,43 +875,40 @@ ACPI 要正常工作，所有部分都必须正常工作。以下是一些常见
 
 #### 挂起/恢复
 
-ACPI 有三个挂起到内存（STR）状态 `S1`-`S3`，以及一个挂起到磁盘状态（`STD`）`S4`。`S5` 是***软关机***，是系统插电但未开机时的正常状态。`S4` 实际上可以两种方式实现。`S4`BIOS 是 BIOS 辅助的挂起到磁盘。`S4`OS 完全由操作系统实现。
+ACPI 有三个挂起到内存（STR）状态 `S1`-`S3`，以及一个挂起到磁盘状态（`STD`）`S4`。`S5` 是***软关机***，是系统插电但未开机时的正常状态。`S4` 实际上可以两种方式实现。`S4BIOS` 是 BIOS 辅助的挂起到磁盘。`S4OS` 完全由操作系统实现。
 
 首先检查 `sysctl` `hw.acpi` 中与挂起相关的项。以下是我的 Thinkpad 的结果：
 
     hw.acpi.supported_sleep_state: S3 S4 S5
-
     hw.acpi.s4bios: 0
 
-这意味着我可以用 `acpiconf -s` 测试 `S3`、`S4`OS 与 `S5`。如果 `s4bios` 为 `1`，我将拥有 `S4`BIOS 支持而不是 `S4` OS。
+这意味着我可以用 `acpiconf -s` 测试 `S3`、`S4OS` 与 `S5`。如果 `s4bios` 为 `1`，我将拥有 `S4BIOS` 支持而不是 `S4OS`。
 
 测试挂起/恢复时，如果支持，从 `S1` 开始。这个状态最可能工作，因为它不需要太多驱动支持。没有人实现 `S2`，但如果你有，它与 `S1` 类似。接下来尝试 `S3`。这是最深的 STR 状态，需要大量驱动支持才能正确重新初始化硬件。如果恢复有问题，可以给 [bugs](https://leaf.dragonflybsd.org/mailarchive/) 列表发邮件，但不要期望问题很快解决，因为有许多驱动/硬件需要更多测试与工作。
 
 为帮助隔离问题，从内核中移除尽可能多的驱动。如果有效，可以通过逐个加载驱动直到再次失败来缩小问题驱动范围。通常 `nvidia.ko` 等二进制驱动、**X11** 显示驱动与 USB 问题最多，而以太网接口通常正常。如果驱动加载/卸载正常，可以把相应命令放入 `/etc/rc.suspend` 与 `/etc/rc.resume` 来自动化。那里有卸载与加载驱动的注释示例。如果恢复后显示异常，尝试把 `hw.acpi.reset_video` 设为 0。尝试为 `hw.acpi.sleep_delay` 设置更长或更短的值，看是否有帮助。
 
-另一件可以尝试的事是加载带 ACPI 支持的近期 Linux 发行版，并在相同硬件上测试其挂起/恢复支持。如果在 Linux 上有效，很可能是 DragonFly 驱动问题，缩小问题驱动将有助于我们修复。注意 ACPI 维护者通常不维护其他驱动（例如声音、ATA 等），因此追踪驱动问题的工作最终可能应发布到 [bugs](https://leaf.dragonflybsd.org/mailarchive/) 列表，并邮件通知驱动维护者。如果你喜欢冒险，可以在问题驱动中放入一些调试 [printf(3)](https://leaf.dragonflybsd.org/cgi/web-man?command#printf&section3)，以追踪其恢复函数卡在哪里。
+另一件可以尝试的事是加载带 ACPI 支持的近期 Linux 发行版，并在相同硬件上测试其挂起/恢复支持。如果在 Linux 上有效，很可能是 DragonFly 驱动问题，缩小问题驱动将有助于我们修复。注意 ACPI 维护者通常不维护其他驱动（例如声音、ATA 等），因此追踪驱动问题的工作最终可能应发布到 [bugs](https://leaf.dragonflybsd.org/mailarchive/) 列表，并邮件通知驱动维护者。如果你喜欢冒险，可以在问题驱动中放入一些调试 [printf(3)](https://leaf.dragonflybsd.org/cgi/web-man?command=printf&section=3)，以追踪其恢复函数卡在哪里。
 
 最后，尝试禁用 ACPI 并启用 APM。如果 APM 下挂起/恢复有效，尤其是在旧硬件（2000 年以前）上，可能最好继续使用 APM。厂商花了一段时间才把 ACPI 支持做对，旧硬件更可能有 ACPI BIOS 问题。
-
-\<-- XXX: mention sensors somewhere; but not in this section --\>
 
 #### 系统挂起（临时或永久）
 
 大多数系统挂起由中断丢失或中断风暴引起。芯片组根据 BIOS 在启动前配置中断的方式、APIC（MADT）表的正确性，以及***系统控制中断***（SCI）的路由，存在许多问题。
 
-可以通过检查 `vmstat -i` 输出并查看 `acpi0` 所在行来区分中断风暴与中断丢失。如果计数器每秒增加超过几个，就有中断风暴。如果系统看起来挂起，尝试进入 DDB（控制台上 **CTRL** + **ALT** + **ESC**），输入 `show interrupts`。
+可以通过检查 `vmstat -i` 输出并查看 `acpi0` 所在行来区分中断风暴与中断丢失。如果计数器每秒增加超过几个，就有中断风暴。如果系统似乎挂起，尝试进入 DDB（控制台上 **Ctrl** + **Alt** + **Esc**），输入 `show interrupts`。
 
-处理中断问题时最大的希望是通过缺陷报告系统或 irc.efnet.org 上的 \#dragonflybsd 获取开发者帮助。
+处理中断问题时最大的希望是通过缺陷报告系统或 irc.efnet.org 上的 #dragonflybsd 获取开发者帮助。
 
 #### Panic
 
-ACPI 相关的 panic 相对罕见，是最高优先级修复对象。第一步是隔离重现 panic 的步骤（如果可能）并获取回溯。遵循启用 `options DDB` 与设置串行控制台（参见[本节](https://www.dragonflybsd.org/docs/handbook/Configuration/serialconsole-setup.html#SERIALCONSOLE-DDB)）或设置 [dump(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=dump&section=8) 分区的建议。可以在 DDB 中用 `tr` 获取回溯。如果必须手写回溯，至少确保获取回溯中最底五（5）行与最顶五（5）行。
+ACPI 相关的 panic 相对罕见，是最高优先级修复对象。第一步是隔离重现 panic 的步骤（如果可能）并获取回溯。遵循启用 `options DDB` 与设置串行控制台（参见[串行通信](../newhandbook/serial_communications.md)）或设置 [dump(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=dump&section=8) 分区的建议。可以在 DDB 中用 `tr` 获取回溯。如果必须手写回溯，至少确保获取回溯中最底五（5）行与最顶五（5）行。
 
 然后，尝试禁用 ACPI 启动以隔离问题。如果有效，可以使用 `debug.acpi.disable` 的各种值隔离 ACPI 子系统。参见 [acpi(4)](https://leaf.dragonflybsd.org/cgi/web-man?command=acpi&section=4) 手册页中的示例。
 
 #### 挂起或关机后系统自行开机
 
-首先，尝试在 [loader.conf(5)](https://leaf.dragonflybsd.org/cgi/web-man?command=loader.conf&section=5) 中设置 `hw.acpi.disable_on_poweroff#0`。这阻止 ACPI 在关机过程中禁用各种事件。某些系统出于同样原因需要把该值设为 ***1***（默认值）。这通常能修复挂起或关机后系统自行开机的问题。
+首先，尝试在 [loader.conf(5)](https://leaf.dragonflybsd.org/cgi/web-man?command=loader.conf&section=5) 中设置 `hw.acpi.disable_on_poweroff=0`。这阻止 ACPI 在关机过程中禁用各种事件。某些系统出于同样原因需要把该值设为 ***1***（默认值）。这通常能修复挂起或关机后系统自行开机的问题。
 
 #### 其他问题
 
@@ -1037,7 +923,6 @@ ACPI 驱动有非常灵活的调试设施。它允许你指定一组子系统以
 把所需调试级别与层加入 `loader.conf`。此示例为所有 ACPI-CA 组件与所有 ACPI 硬件驱动（CPU、LID 等）启用调试消息。它只输出错误消息，即最低详细级别。
 
     debug.acpi.layer="ACPI_ALL_COMPONENTS ACPI_ALL_DRIVERS"
-
     debug.acpi.level="ACPI_LV_ERROR"
 
 如果所需信息由特定事件触发（例如挂起然后恢复），可以省略对 `loader.conf` 的更改，而在启动并准备好系统进行特定事件后，用 `sysctl` 指定层与级别。`sysctl` 的名称与 `loader.conf` 中的可调参数相同。
@@ -1048,12 +933,12 @@ ACPI 驱动有非常灵活的调试设施。它允许你指定一组子系统以
 
 - [FreeBSD ACPI 邮件列表](http://lists.FreeBSD.org/mailman/listinfo/freebsd-acpi)（这是 FreeBSD 专用的；在此发布 DragonFly 问题可能得不到多少回答。）
 
-- ACPI 邮件列表存档（FreeBSD）：http://lists.freebsd.org/pipermail/freebsd-acpi/
+- [ACPI 邮件列表存档（FreeBSD）](http://lists.freebsd.org/pipermail/freebsd-acpi/)
 
-- 旧 ACPI 邮件列表存档（FreeBSD）：http://home.jp.FreeBSD.org/mail-list/acpi-jp/
+- [旧 ACPI 邮件列表存档（FreeBSD）](http://home.jp.FreeBSD.org/mail-list/acpi-jp/)
 
-- ACPI 2.0 规范：http://acpi.info/spec.htm
+- [ACPI 2.0 规范](http://acpi.info/spec.htm)
 
-- DragonFly 手册页：[acpidump(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=acpidump&section8)、[acpiconf(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=acpiconf&section=8)、[acpidb(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=acpidb&section=8)
+- DragonFly 手册页：[acpidump(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=acpidump&section=8)、[acpiconf(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=acpiconf&section=8)、[acpidb(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=acpidb&section=8)
 
 - [DSDT 调试资源](http://www.cpqlinux.com/acpi-howto.html#fix_broken_dsdt)。（以 Compaq 为例，但普遍有用。）
