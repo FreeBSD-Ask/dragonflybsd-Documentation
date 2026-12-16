@@ -1,0 +1,46 @@
+# 编辑日志
+
+记录翻译进度、上游同步、校对与格式修复。日期使用 `YYYY-MM-DD`。
+
+## 2026-12-16
+
+### 项目启动
+
+- 建立仓库骨架：`README.md`、`AGENTS.md`、`CONTRIBUTING.md`、`CODE_OF_CONDUCT.md`、`COPYRIGHT`、`yi-zhe-shuo-ming.md`。
+- 确定翻译范围：FAQ、General documentation、Handbook、DPorts usage、DPorts contributions、Code Bounties、Programming Projects、Research Projects。
+- 上游源：`ikiwiki.git`，版本钉 `748c2b83e090bda601409f55e1e0e834c62e17c0`。
+- 建立 `tools/sync-dfly-docs`（Rust，`#![forbid(unsafe_code)]`），实现基线转换、图片清单与校验。
+- 同步 107 个页面至 `en/`；19 张图片下载至 `assets/`。
+- 记录上游路径缺陷：11 个 General documentation 页面与 2 个 Handbook 补充页位于 `docs/docs/...` 嵌套路径，中文输出归并到逻辑路径；`handbook/mta` 为死链。
+- 记录图片缺失：`VirtualKernelPeek` 的 `dbsd-vm.png`、`vaddr.png`、`vpte.png` 在上游为 404，中文页以译者注说明，不引用远程图片。
+
+### 翻译完成
+
+- 全部 107 页翻译完成：FAQ 1 页、General documentation 83 页、Handbook 18 页、DPorts usage 1 页、DPorts contributions 1 页、Code Bounties 1 页、Programming Projects 1 页、Research Projects 1 页。
+- 生成 `SUMMARY.md` 与 `mu-lu.md`，覆盖全部页面。
+- `sync-dfly-docs check` 通过：0 断链、0 远程图片、0 直角引号、0 裸 HTML、SUMMARY 全覆盖。
+- 修正 `howto_reinstall_hammer` 与 `HowToFromcvs` 的 H1；修正 `howtonewkerneldeveloper` 的站内绝对链接。
+- 已知源文缺陷保留并标注：`handbook/mta` 死链、`VirtualKernelPeek` 三张缺失图、`Code_Bounties` 的 Paypal 页面缺失、上游 `docs/docs` 嵌套路径。
+
+### 待办
+
+- 逐句双语深度校对与术语统一（持续进行）。
+
+### CI
+
+- 新增 `.github/workflows/mulu.yml`（SUMMARY → mu-lu）、`file-name-check.yml`（目录引用存在性）、`markdown-lint2.yml`（markdownlint）。
+- 新增 `.github/.markdownlint.json`，按中文文档与上游格式关闭 MD001/014/025/026/030/034/036/046 等规则；`markdown-lint2.yml` 显式指定该配置，本地检查 115 个文件、0 问题。
+
+### 复核与补遗
+
+- `user/Comparison_with_Linux.md` 补译此前遗漏的“众多包过滤软件包”、SIGINFO、内核调试器、无二进制 blob、gcc 集成与 CCVER 切换、相对于 Linux 的劣势、设备表与命令表；gcc 输出按原文恢复为逐行代码块。
+- `handbook/Booting.md` 恢复内核交接段落中第二处 `init(8)` 链接。
+- 恢复 33 处被误降级的原文 H1：`Code_Bounties`、`GlossaryOfTerms`、`HowToUseUHIDD`、`HowToSetUpIpw2200`、`howtoslide`、`howtomovevmwaredisk`、`howtorecoverdataonhammerfs`、`HowToDebugVKernels`；页首 H1 仍为页面标题。
+- `howtos/HowToSetupATFTPServer.md` 中游离的 `# pkill -HUP inetd` 纳入代码块，避免渲染为一级标题；`newhandbook/serial_communications.md` 补回原文“第 18 章”标题。
+- `developer/alexh_todo.md` 自行添加的 IRC 小节标题改为译者注，保持原文结构。
+- 核对全部页面：H1 数与原文一致或仅多出页标题，二至四级标题数与原文一致；`StandardsConformanceProject` 的表格分组标题属已说明的 GFM 适配例外。
+- 修复渲染失真的代码块：`HowToSetupATFTPServer`、`HowToFilteringBridge`、`howto_reinstall_hammer`、`Configuration`、`serial_communications`、`HowToKde`、`luxh`、`HowToFirefoxandFlashplayer`、`how_to_get_to_the_desktop`、`HowToBuildKernelFromLiveCD` 等页中的命令与配置恢复为代码块，`#` 提示符不再被解析为标题。
+- 清理正文中用作引号的 ASCII 单引号：技术标记改为行内代码，普通称谓改用 “”；代码内字面量保持原样。
+- 移除失效的页内脚注锚点与 `#index` 锚点，站内链接改指本地页面；处理规则记入 `yi-zhe-shuo-ming.md`。
+- 移除 `.gitignore` 中误加的 `/en` 忽略规则，确保 `en/` 英文源归档与 `en/SOURCE.md` 随仓库发布。
+- 复核标题、链接、图片、列表、数字与版本号、长英文残留及 CJK 空格；`sync-dfly-docs check` 与 markdownlint 均为零问题。

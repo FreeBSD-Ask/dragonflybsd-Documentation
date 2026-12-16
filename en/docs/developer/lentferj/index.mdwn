@@ -1,0 +1,3 @@
+* Set up a pf test environment with ipv6
+* find a ifgroups panic in my local branch
+* finish conversion of pf to using kmalloc/kfree instead of zalloc

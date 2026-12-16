@@ -1,0 +1,3 @@
+This is a community-driven book about programming with the C language, using DragonFly BSD.
+
+[[!map  pages="docs/Developer/C_Development_Under_DragonFly_BSD-* and !blog/* and !*/Discussion" and !index]]

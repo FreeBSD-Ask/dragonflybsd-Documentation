@@ -1,0 +1,125 @@
+## Information for Users
+
+ * [[The handbook|docs/handbook]]
+ * [[How to work with dports|docs/howtos/DPortsUsage]]
+
+### Hardware
+
+ * [[Supported hardware|docs/supportedhardware]]
+ * [[DragonFly on laptops|docs/user/DragonFlyOnLaptops]]
+ * [[Power saving|docs/user/Powersave]]
+ * [[DragonFly as a KVM guest|docs/howtos/kvmguest]]
+
+### Misc
+
+ * [[Virtualization: NVMM Hypervisor|docs/howtos/nvmm]]
+ * [[Web browsers|docs/howtos/WebBrowsers]]
+ * [[Setting up swapcache|docs/howtos/swapcache]]
+ * [[docs/user/Comparison with Linux]]
+ * [[Contributed Software|docs/user/ContribSoftware]]
+ * [[Glossary of Terms|docs/user/GlossaryOfTerms]]
+
+## Information for Developers
+
+### Programming 
+
+* [[/docs/developer/Development/]]
+* [[/docs/developer/DevFS/]]
+* [[/docs/developer/DragonFly_BSD_License/]]
+* [[/docs/developer/DragonFly_Technologies/]]
+* [[Kernel Module Debugging|/docs/developer/KmodDebugging/]]
+* [[/docs/developer/Locking_and_Synchronization/]]
+* [[Typical Git Usage|/docs/developer/TypicalGitUsage/]]
+* [[How to use git to submit patches|docs/developer/TypicalGitUsage/]]
+* [[DragonFly BSD Source Code Full History|/docs/developer/dfly_source_full_history]]
+* [[How to create crash dumps for debugging|docs/user/DebugKernelCrashDumps/]]
+* [[C Development Under DragonFly BSD|/docs/developer/C_Development_Under_DragonFly_BSD]]
+* [[Virtual Kernel Peek|/docs/developer/VirtualKernelPeek/]]
+* [[Code Bounties|/docs/developer/Code_Bounties/]]
+
+### Projects
+
+* [[Projects Page|/docs/developer/ProjectsPage/]]
+* [[Research Projects Page|/docs/developer/researchprojectspage/]]
+* [[Checkpoint Features|/docs/developer/CheckpointFeatures/]]
+* [[NetMP|/docs/developer/NetMP/]]
+* [[New Kernel Boot|/docs/developer/NewkernelBoot/]]
+* [[Regression Test|/docs/developer/RegressionTest/]]
+* [[Standards Conformance Project|/docs/developer/StandardsConformanceProject/]]
+* [[Network Stack (status)|/docs/developer/Status-NetworkStack/]]
+* [[KTR Enhancements|/docs/developer/KTREnhancements/]]
+* [[HAMMER Wishlist|/docs/developer/HammerWishlist/]]
+* [[GEM DRM KMS|/docs/developer/GEMdrmKMS]]
+* [[Manually Build X and Beyond|/docs/developer/Manually_Build_X_and_Beyond]]
+
+## Summer of Code notes and pages
+
+* [[AMD64 GSoC|/docs/developer/AMD64GSoC]]
+* [[Enhance DMA GSoC|/docs/developer/EnhanceDmaGSoC/]]
+* [[DM Mirror GSoC|/docs/developer/DMMirror]]
+* [[GSoC Student|/docs/developer/GoogleSoCStudent/]]
+* [[Summer of Code 2008 projects|/docs/developer/GoogleSoC2008/]]
+* [[Summer of Code 2009 projects|/docs/developer/gsoc2009]]
+* [[Summer of Code 2009 student guidelines|/docs/developer/gsoc2009student]]
+* [[Summer of Code 2010 projects|/docs/developer/gsoc2010]]
+* [[Summer of Code 2010 student guidelines|/docs/developer/gsoc2010student]]
+* [[Summer of Code 2011 projects|/docs/developer/gsoc2011]]
+* [[Summer of Code 2011 student guidelines|/docs/developer/gsoc2011student]]
+* [[Summer of Code 2012 projects|/docs/developer/gsoc2012]]
+* [[Summer of Code 2012 student guidelines|/docs/developer/gsoc2012student]]
+* [[Summer of Code 2014 Ideas Page|/docs/developer/gsoc2014ideas]]
+
+### Developer Notes
+
+* [[Alex Hornung To-do|/docs/developer/alexh_todo/]]
+* [[Antonio Huete To-do|/docs/developer/tuxillo_TODO/]]
+* [[Jan Lentfer (lentferj@)|docs/developer/lentferj/]]
+* [[Joe Talbott (josepht@)|docs/developer/josepht/]]
+* [[Max Herrgard (luxh)|docs/developer/luxh/]]
+* [[Simon Schubert To-do|/docs/developer/SimonsTODOs/]]
+* [[Dports To-do|/docs/dports/TODO]]
+
+## How-To information for everyone
+
+### System-specific
+
+ * [[General device howto|docs/howtos/HowToDevice]]
+ * [[How to build a kernel with the LiveCD|docs/howtos/HowToBuildKernelFromLiveCD]]
+ * [[How to create a core dump|docs/howtos/HowToCreateACoreDump]]
+ * [[How to debug vKernels|docs/howtos/HowToDebugVKernels]]
+ * [[How to install DragonFly as a KVM guest|docs/howtos/HowToKvmGuest]]
+ * [[How to use UHIDD|docs/howtos/HowToUseUHIDD]]
+ * [[How to set up stress tests|docs/howtos/HowToStressTest]]
+ * [[How to develop kernel modules|docs/howtos/HowTo Develop Kernel Modules]]
+ * [[How to do kernel development|docs/howtos/howtonewkerneldeveloper]]
+ * [[How to reinstall HAMMER|docs/howtos/howto_reinstall_hammer]]
+ * [[How to implement HAMMER PFS Slave mirroring|docs/howtos/hammer-pfs-slave-mirroring]]
+ * [[How to recover data on HAMMER file system|docs/howtos/howtorecoverdataonhammerfs]]
+ * [[How to use the HAMMER file system time slider utility (Slider) |docs/howtos/howtoslide]]
+ * [[How to move from VMWare disk to VirtualBox|docs/howtos/howtomovevmwaredisk]]
+ * [[How to port to DragonFly|docs/howtos/HowToPortToDragonFly]]
+ * [[How to setup easy Software RAID with DragonflyBSD and natacontrol|docs/howtos/HowToSoftwareRAID]]
+
+### Application-specific
+
+ * [[How to create a filtering bridge|docs/howtos/HowToFilteringBridge]]
+ * [[How to use pf on tunneled IPv6 and IPv4 together|docs/howtos/HowToPF6and4]]
+ * [[How to install Flash on FireFox|docs/howtos/HowToFirefoxandFlashplayer]]
+ * [[How to use fromcvs|docs/howtos/HowToFromcvs]]
+ * [[How to install MPD|docs/howtos/HowToInstallingMPD]]
+ * [[How to set up KDE|docs/howtos/HowToKde]]
+ * [[How to mount Windows shares|docs/howtos/HowToMountWindowsShares]]
+ * [[How to set up TFTP|docs/howtos/HowToSetupATFTPServer]]
+ * [[How to set up VMWare Player|docs/howtos/HowToVMwarePlayer]]
+ * [[How to use DMA with GMail|docs/howtos/HowTo dma gmail]]
+ * [[How to set up the ipw2000 driver|docs/howtos/HowToSetUpIpw2200]]
+ * [[How to get to the desktop]]
+
+### Mirroring
+
+  * [[docs/howtos/How_to_mirror_DragonFly_with_Git]]
+
+## Real World DragonFly and HAMMER Implementations
+
+  * [[Real Time Backup Server for Microsoft Windows, Linux, BSD and Mac OS X clients]]
+ 

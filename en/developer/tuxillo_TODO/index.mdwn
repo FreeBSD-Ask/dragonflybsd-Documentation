@@ -1,0 +1,32 @@
+This is my personal TODO, I will try to keep it as updated as possible. The format will be a short descriptionm, some notes attached to it and a status. If there's need for a longer analysis, explanation, a separate page will be created and linked from here.
+
+<br />
+## OpenGrok
+<br />
+<table>
+
+<tr>
+<th>Description</th>
+<th>Notes</th>
+<th>Status</th>
+<tr>
+
+<tr>
+<td>Create opengrok-tools in FreeBSD Ports</td>
+<td>OpenGrok scripts were re-written in Python so, in a ports-like manner, I've created devel/py-opengrok-tools and its dependencies will be resolved within ports.<br />Link: <a href="https://svnweb.freebsd.org/ports?view=revision&revision=491363">Rev 491363</a></td>
+<td class="whiteongreen">Done</td>
+</tr>
+
+<tr>
+<td>Update devel/opengrok to latest in FreeBSD Ports</td>
+<td>The port should work on both DragonFly BSD and FreeBSD</td>
+<td class="whiteonorange">Ongoing</td>
+</tr>
+
+<tr>
+<td>Rewrite the ports extraction script</td>
+<td>The initial idea is to write a multi-processing Python script which would extract several ports in parallel in a cleaner way. The current extraction script is too messy.</td>
+<td class="whiteonred">Pending</td>
+</tr>
+
+</table>

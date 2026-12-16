@@ -1,0 +1,1 @@
+* Add remove-history command to hammer(8) using similar logic as undo command to find all possible inode numbers a file may have had due to copy/rename modifications.

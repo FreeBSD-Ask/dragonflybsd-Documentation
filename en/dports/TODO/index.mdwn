@@ -1,0 +1,87 @@
+[[!meta title="DPorts TO-DO List"]]
+
+This is to keep track of the tasks, requirements, ... related to DPorts in general or port-specific. Please contact me (_tuxillo_) if you intend to work on any of these items.
+
+<br />
+## DPorts in General
+
+<table>
+<tr>
+<th>Description</th>
+<th>Ports affected</th>
+<th>Notes</th>
+<th>Status</th>
+<tr>
+
+<tr>
+<td>`make index` to generate a JSON INDEX file</td>
+<td>All</td>
+<td>Current FreeBSD-ports `make describe` does not show flavors in the _DEPENDS list</td>
+<td class="whiteonred">Pending</td>
+</tr>
+
+</table>
+
+
+<br />
+
+## Specific DPorts
+<table>
+<tr>
+<th>Description</th>
+<th>Ports affected</th>
+<th>Notes</th>
+<th>Workaround?</th>
+<th>Status</th>
+<tr>
+
+<tr>
+<td>No <b>posix_fallocate()</b> or <b>fallocate()</b> available</td>
+<td>www/chromium</td>
+<td>@tkusumi: <a href="https://gitweb.dragonflybsd.org/dragonfly.git/commitdiff/09d96b9c7c1b6575f2ca53ae7c03876bdfa2413b">09d96b9c</a></td>
+<td>N/A</td>
+<td class="whiteonorange">WIP</td>
+</tr>
+
+<tr>
+<td>No <b>sendmmsg()</b> available</td>
+<td>www/chromium</td>
+<td>Need to gather information on what's needed.</td>
+<td>Available</td>
+<td class="whiteonred">Pending</td>
+</tr>
+
+<tr>
+<td>Add support for <b>struct ip_mreqn</b> in setsockopt(2)</td>
+<td>www/chromium</td>
+<td>@sephe: <a href="https://gitweb.dragonflybsd.org/dragonfly.git/commitdiff/1926f5871d8d40d0c202c5029b76a54a8e99de5b">1926f58</a>. Strictly follow what Linux does for IP_MULTICAST_IF: IP_{ADD,DROP}_MEMBERSHIP. Need to adapt Chromium's code to use it. Will be done for RELEASE_6_0.</td>
+<td>Available</td>
+<td class="whiteonorange">WIP</td>
+</tr>
+
+<tr>
+<td>No AF_ARP support in kernel</td>
+<td>security/gvm-libs</td>
+<td><a href="http://lists.dragonflybsd.org/pipermail/kernel/2021-February/287898.html">Patch on lists</a>. Anyone with the time and/or knowledge please look at this. @sephe: <a href="https://gitweb.dragonflybsd.org/dragonfly.git/commitdiff/91d9f4486e4467d6d72687e743b4788aceb29789">91d9f448</a></td>
+<td>Available</td>
+<td class="whiteonorange">WIP</td>
+</tr>
+
+<tr>
+<td>Requires libusb(3) sync</td>
+<td>sysutils/plasma5-kinfocenter, x11/kde5, devel/openocd</td>
+<td>freebsd commit:04391da364e252ca , specifically LIBUSB_CLASS_PHYSICAL at the very least. Also missing, libusb_set_auto_detach_kernel_driver and libusb_set_auto_detach_kernel_driver </td>
+<td>NOT available</td>
+<td class="whiteonred">Pending</td>
+</tr>
+
+<tr>
+<td>Cannot use "large address space"</td>
+<td>lang/ghc</td>
+<td>Requires mmap(2) MAP_GUARD or something similar.</td>
+<td>NOT available</td>
+<td class="whiteonred">Pending</td>
+</tr>
+
+
+</table>

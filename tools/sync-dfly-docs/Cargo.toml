@@ -1,0 +1,8 @@
+[package]
+name = "sync-dfly-docs"
+version = "0.1.0"
+edition = "2024"
+description = "DragonFlyBSD 维基文档中文翻译项目的同步、转换与校验工具"
+license = "BSD-2-Clause"
+
+[dependencies]

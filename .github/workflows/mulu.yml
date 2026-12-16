@@ -1,0 +1,29 @@
+name: 从 SUMMARY.md 更新目录
+
+on:
+  push:
+    paths:
+      - 'SUMMARY.md'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-mu-lu:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: 生成 mu-lu.md
+        run: |
+          set -e
+          cp SUMMARY.md mu-lu.md
+          sed -i '1s/^# Table of contents$/# 目录/' mu-lu.md
+
+      - name: 提交变更
+        uses: stefanzweifel/git-auto-commit-action@b863ae1933cb653a53c021fe36dbb774e1fb9403 # v5
+        with:
+          commit_message: "从 SUMMARY.md 更新 mu-lu.md [skip ci]"
+          file_pattern: mu-lu.md

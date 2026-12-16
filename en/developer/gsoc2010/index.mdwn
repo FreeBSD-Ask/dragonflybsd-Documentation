@@ -1,0 +1,29 @@
+[[!meta title="Google Summer of Code 2010"]]
+
+[[!toc levels=3]]
+
+DragonFly BSD participated in the Google Summer of Code program for 2010.
+
+Have a look at our SoC pages from [[2008|docs/developer/GoogleSoC2008/]] and [[2009|docs/developer/gsoc2009]] to see an overview of prior year's projects.
+
+For more details on Google's Summer of Code: [Google's SoC page](http://socghop.appspot.com/)
+
+# Projects
+
+## Device Mapper based Logical Volume Management
+* **Student**: Alex Hornung
+* **Mentor**: Chuck Tuffli
+* **Link**: [http://leaf.dragonflybsd.org/~alexh/](http://leaf.dragonflybsd.org/~alexh/)
+* **Status**: Success!
+
+## Porting kernel mode-setting, GEM and KMS, to DragonFlyBSD
+* **Student**: David Shao
+* **Mentor**: Matthew Dillon
+* **Link**: [http://www.dragonflybsd.org/docs/developer/GEMdrmKMS/](http://www.dragonflybsd.org/docs/developer/GEMdrmKMS/)
+* **Status**: Success!
+
+## Coalesce + MPSAFE kevent, select, poll and wakeup
+* **Student**: Samuel Greear
+* **Mentor**: Joe Talbott
+* **Link**: [http://wiki.github.com/thesjg/SJG-DragonFly-BSD-SoC/](http://wiki.github.com/thesjg/SJG-DragonFly-BSD-SoC/)
+* **Status**: Success!

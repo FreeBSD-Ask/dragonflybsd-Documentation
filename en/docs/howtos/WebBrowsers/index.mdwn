@@ -1,0 +1,25 @@
+## For Users
+
+* [[Chromium|docs/howtos/UsingChromium]] <br/>
+  General information about Chromium usage.
+
+* [[Firefox|docs/howtos/UsingFirefox]] <br/>
+  General information about Firefox usage.
+
+* [[Firefox ESR|docs/howtos/UsingFirefoxESR]] <br/>
+  General information about Firefox ESR usage.
+
+* *Opera* <br/>
+  Opera Browser is not opensource. Unfortunately there is no binary release for DragonFly BSD.
+
+* [[Midori|docs/howtos/UsingMidori]] <br/>
+  General information about Midori usage.
+
+* [[Falkon|docs/howtos/UsingFalkon]] <br/>
+  General information about Falkon usage.
+
+
+## For developers
+
+* [[How to release update www/chromium|docs/howtos/HowToUpdateChromium]] <br/>
+  Information on how to update www/chromium in Dports.

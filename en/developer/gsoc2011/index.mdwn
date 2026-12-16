@@ -1,0 +1,18 @@
+[[!meta title="Google Summer of Code 2011"]]
+
+[[!toc levels=3]]
+
+DragonFly BSD is planning to participate in the Google Summer of Code program for 2011.
+
+Have a look at our SoC pages from [[2008|docs/developer/GoogleSoC2008/]],  [[2009|docs/developer/gsoc2009]], and [[2010|docs/developer/gsoc2010]] to see an overview of prior year's projects.
+
+Each student has posted an introductory note to their project:
+
+* Brills Peng  - [Improve disk scheduling policy](http://leaf.dragonflybsd.org/mailarchive/kernel/2011-04/msg00060.html)
+* Stéphanie Ouillon - [virtio drivers](http://leaf.dragonflybsd.org/mailarchive/kernel/2011-04/msg00065.html)
+* Adam Hoka - [LVM mirroring](http://leaf.dragonflybsd.org/mailarchive/kernel/2011-04/msg00066.html)
+* Irina Presa - [vkernel checkpointing](http://leaf.dragonflybsd.org/mailarchive/kernel/2011-04/msg00069.html)
+* Nick Prokharau - [PUFFS port](http://leaf.dragonflybsd.org/mailarchive/kernel/2011-04/msg00068.html)
+* Samuel Greear - [kevent continuation](http://leaf.dragonflybsd.org/mailarchive/kernel/2011-05/msg00004.html)
+
+For more details on Google's Summer of Code: [Google's SoC page](http://www.google-melange.com/) for 2011.
