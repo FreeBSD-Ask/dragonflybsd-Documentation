@@ -2,7 +2,7 @@
 
 ***最初由 Chern Lee 编写；基于 Mike Smith 的教程，以及 Matt Dillon 编写的 [tuning(7)](https://leaf.dragonflybsd.org/cgi/web-man?command=tuning&section=7)。***
 
-> **译者注：** 原文在网卡示例中把 `em1` 误写为 `dc1`，并把 `kern.maxfiles` 误写为 `kern.maxfile`；此处已按上下文更正。
+> **译者注：** 原文在网卡示例中把 `em1` 误写为 `dc1`，并把 `kern.maxfiles` 误写为 `kern.maxfile`；译文保留原文写法，正确值分别见上下文。
 
 ## 概要
 
@@ -379,9 +379,9 @@ DragonFly 使用驱动名加上内核启动时检测到网卡的顺序来命名�
 
 5.  网卡的 MAC 地址（`ether`）是 `00:a0:cc:da:da:da`。
 
-6.  物理介质选择处于自动选择模式（`media: Ethernet autoselect (100baseTX <full-duplex>)`）。我们看到 `em1` 被配置为以 `10baseT/UTP` 介质运行。关于驱动可用介质类型的更多信息，请参阅其手册页。
+6.  物理介质选择处于自动选择模式（`media: Ethernet autoselect (100baseTX <full-duplex>)`）。我们看到 `dc1` 被配置为以 `10baseT/UTP` 介质运行。关于驱动可用介质类型的更多信息，请参阅其手册页。
 
-7.  链路状态（`status`）为 `active`，即检测到载波。对于 `em1`，我们看到 `status: no carrier`。当以太网线未插入网卡时，这是正常的。
+7.  链路状态（`status`）为 `active`，即检测到载波。对于 `dc1`，我们看到 `status: no carrier`。当以太网线未插入网卡时，这是正常的。
 
 如果 [ifconfig(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=ifconfig&section=8) 输出显示类似：
 
@@ -730,7 +730,7 @@ sysctl 变量的设置通常是字符串、数字或布尔值（布尔值为 `1`
 
 每个打开的文件、套接字或 fifo 使用一个文件描述符。大型生产服务器可能很容易需要数千个文件描述符，取决于同时运行服务的种类与数量。
 
-`kern.maxfiles` 的默认值由可用系统内存决定，通常非常宽裕。
+`kern.maxfile` 的默认值由可用系统内存决定，通常非常宽裕。
 
 #### `kern.ipc.somaxconn`
 
@@ -740,7 +740,7 @@ sysctl 变量的设置通常是字符串、数字或布尔值（布尔值为 `1`
 
 `kern.ipc.nmbclusters` 与 `kern.ipc.nmbjclusters` 可调参数（放在 `/boot/loader.conf`）可用于覆盖网络允许使用的普通簇与巨型簇默认数量。默认值通常基于系统内存，相当宽裕。
 
-流量很大的服务器若 Mbuf 数量少，会妨碍 DragonFly 的能力。每个簇约代表 2 K 内存，因此值 1024 表示保留 2 MB 内核内存用于网络缓冲区。可以进行简单计算来算出需要多少。如果 Web 服务器最多同时 1000 个连接，每个连接消耗 16 K 接收与 16 K 发送缓冲区，则需要约 32 MB 网络缓冲区来覆盖 Web 服务器。好的经验法则是乘以 2，即 2 × 32 MB = 64 MB；64 MB / 2 kB = 32768（原文此处算式排版有误，此处按语义整理）。
+流量很大的服务器若 Mbuf 数量少，会妨碍 DragonFly 的能力。每个簇约代表 2 K 内存，因此值 1024 表示保留 2 MB 内核内存用于网络缓冲区。可以进行简单计算来算出需要多少。如果 Web 服务器最多同时 1000 个连接，每个连接消耗 16 K 接收与 16 K 发送缓冲区，则需要约 32 MB 网络缓冲区来覆盖 Web 服务器。好的经验法则是乘以 2，即原文所写 2x32 MB / 2 KB # 64 MB / 2 kB 32768（按语义应为 2 × 32 MB = 64 MB，64 MB / 2 kB = 32768）。
 
 在任何情况下都不应为此参数指定任意高的值，因为它可能导致启动时崩溃或耗尽系统内存。[netstat(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=netstat&section=1) 的 `-m` 选项可用于观察网络簇使用。`kern.ipc.nmbclusters` loader 可调参数应在启动时用于调整。
 

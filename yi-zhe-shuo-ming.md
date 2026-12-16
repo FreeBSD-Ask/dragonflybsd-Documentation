@@ -9,7 +9,7 @@
 - 上游正文：ikiwiki 存储库 `ikiwiki.git` 的 `docs/` 目录（`.mdwn` 文件）
 - 上游仓库：<https://gitweb.dragonflybsd.org/?p=ikiwiki.git>
 - 线上页面：<https://www.dragonflybsd.org/docs/>
-- 本版版本钉：`748c2b83e090bda601409f55e1e0e834c62e17c0`
+- 本版版本钉：`d0b0e77dc8eb05208fb1f3149c065cd79ee860c9`
 - 英文源归档：`en/`（只读，保留原始链接与版权声明）
 - 同步与校验：`tools/sync-dfly-docs`（Rust，`#![forbid(unsafe_code)]`）
 

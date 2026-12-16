@@ -883,7 +883,7 @@ fn export(root: &Path) -> Result<(), String> {
         "# 英文源同步记录\n\n\
 - 上游仓库：<https://gitweb.dragonflybsd.org/?p=ikiwiki.git>\n\
 - 上游页面：<https://www.dragonflybsd.org/docs/>\n\
-- 版本钉：`748c2b83e090bda601409f55e1e0e834c62e17c0`\n\
+- 版本钉：`d0b0e77dc8eb05208fb1f3149c065cd79ee860c9`\n\
 - 抓取日期：2026-12-16\n\
 - 页面数：{}\n\
 - 嵌套路径归并：{} 页（上游 `docs/docs/...` 缺陷，中文路径归并到逻辑路径）\n\

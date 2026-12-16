@@ -2,8 +2,9 @@
 
 - 上游仓库：<https://gitweb.dragonflybsd.org/?p=ikiwiki.git>
 - 上游页面：<https://www.dragonflybsd.org/docs/>
-- 版本钉：`748c2b83e090bda601409f55e1e0e834c62e17c0`
+- 版本钉：`d0b0e77dc8eb05208fb1f3149c065cd79ee860c9`
 - 抓取日期：2026-12-16
+- 复核日期：2026-12-16；`748c2b8..d0b0e77` 仅涉及 `HowToManageThisSite`、`sandbox`、`local.css`、`favicon.ico` 与 `robots.txt`，均不在 107 页翻译范围，页面正文无变化，沿用既有抓取。
 - 页面数：107
 - 嵌套路径归并：13 页（上游 `docs/docs/...` 缺陷，中文路径归并到逻辑路径）
 - 死链：见下表

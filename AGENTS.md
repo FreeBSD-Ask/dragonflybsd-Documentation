@@ -9,7 +9,7 @@
 - 上游正文：ikiwiki 存储库 `ikiwiki.git` 的 `docs/` 目录，文件为 `.mdwn`
 - 上游仓库：<https://gitweb.dragonflybsd.org/?p=ikiwiki.git>
 - 线上页面：<https://www.dragonflybsd.org/docs/>
-- 本次版本钉：`748c2b83e090bda601409f55e1e0e834c62e17c0`
+- 本次版本钉：`d0b0e77dc8eb05208fb1f3149c065cd79ee860c9`
 - 翻译范围：FAQ、General documentation、Handbook、DPorts usage、DPorts contributions、Code Bounties、Programming Projects、Research Projects
 - 当前规模：107 个中文页；`en/` 归档 107 个 `.mdwn`；`assets/` 19 张本地图片
 

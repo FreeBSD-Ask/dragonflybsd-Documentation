@@ -8,7 +8,7 @@
 
 - 建立仓库骨架：`README.md`、`AGENTS.md`、`CONTRIBUTING.md`、`CODE_OF_CONDUCT.md`、`COPYRIGHT`、`yi-zhe-shuo-ming.md`。
 - 确定翻译范围：FAQ、General documentation、Handbook、DPorts usage、DPorts contributions、Code Bounties、Programming Projects、Research Projects。
-- 上游源：`ikiwiki.git`，版本钉 `748c2b83e090bda601409f55e1e0e834c62e17c0`。
+- 上游源：`ikiwiki.git`，初始版本钉 `748c2b83e090bda601409f55e1e0e834c62e17c0`。
 - 建立 `tools/sync-dfly-docs`（Rust，`#![forbid(unsafe_code)]`），实现基线转换、图片清单与校验。
 - 同步 107 个页面至 `en/`；19 张图片下载至 `assets/`。
 - 记录上游路径缺陷：11 个 General documentation 页面与 2 个 Handbook 补充页位于 `docs/docs/...` 嵌套路径，中文输出归并到逻辑路径；`handbook/mta` 为死链。
@@ -61,3 +61,9 @@
 - 统一命令行提示符：全仓库普通用户提示符由 `%` 改为 `$`，root 提示符保持 `#`；移除 `hammer cleanup` 前的 `sudo`，改由 root 提示符表达权限。
 - `README.md` 目录树代码块由禁止的 `text` 围栏改为 `sh`。
 - 复跑 `sync-dfly-docs check`（0 问题）与 CI 同版本 markdownlint（0 错误）。
+
+### 上游复核
+
+- 复核上游 `ikiwiki.git`：HEAD 为 `d0b0e77dc8eb05208fb1f3149c065cd79ee860c9`，较 `748c2b8` 仅涉及 `HowToManageThisSite`、`sandbox`、`local.css`、`favicon.ico` 与 `robots.txt`，均不在 107 页翻译范围，页面正文无变化。
+- 版本钉更新至 `d0b0e77dc8eb05208fb1f3149c065cd79ee860c9`，同步记录写入 `en/SOURCE.md`。
+- 按“保留原文并加注”规则回退 `Configuration` 的 `dc1`、`kern.maxfile` 与 mbuf 算式三处更正，原文写法保留，译者注给出正确值。

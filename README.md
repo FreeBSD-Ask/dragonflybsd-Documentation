@@ -16,7 +16,7 @@ DragonFlyBSD 社区维基（Community Wiki）8 个文档分区的简体中文翻
 
 - 上游仓库：<https://gitweb.dragonflybsd.org/?p=ikiwiki.git>
 - 上游页面：<https://www.dragonflybsd.org/docs/>
-- 版本钉：`748c2b83e090bda601409f55e1e0e834c62e17c0`
+- 版本钉：`d0b0e77dc8eb05208fb1f3149c065cd79ee860c9`
 - 英文源归档：`en/`（只读；同步信息见 `en/SOURCE.md`）
 
 ## 目录结构
