@@ -73,8 +73,8 @@
 | sysctl | sysctl | 不译 |
 | shell | shell | 不译作“壳/外壳” |
 | root | root | 不译 |
-| GSoC | GSoC | Google Summer of Code 的缩写 |
-| Google Summer of Code | Google Summer of Code（GSoC） | 首次出现给全称 |
+| GSoC | 谷歌编程之夏 | Google Summer of Code 的缩写 |
+| Google Summer of Code | 谷歌编程之夏 | 一律译出，含 GSoC 与裸 SoC |
 | code bounty | 代码赏金 |  |
 | regression test | 回归测试 |  |
 | checkpoint | 检查点 |  |

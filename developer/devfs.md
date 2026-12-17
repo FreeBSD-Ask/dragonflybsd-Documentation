@@ -1,6 +1,6 @@
 # devfs
 
-DragonFly 的 devfs 由 Alex Hornung 作为 2009 年 Google Summer of Code 项目开发。提案见：[http://leaf.dragonflybsd.org/~alexh/devfs.html](https://leaf.dragonflybsd.org/~alexh/devfs.html)。它包含在 DragonFly 2.4 发行版中（2009 年 9 月），并在 2.4 发行说明 <http://www.dragonflybsd.org/release24/> 中介绍。
+DragonFly 的 devfs 由 Alex Hornung 作为 2009 年谷歌编程之夏项目开发。提案见：[http://leaf.dragonflybsd.org/~alexh/devfs.html](https://leaf.dragonflybsd.org/~alexh/devfs.html)。它包含在 DragonFly 2.4 发行版中（2009 年 9 月），并在 2.4 发行说明 <http://www.dragonflybsd.org/release24/> 中介绍。
 
 本 Wiki 页面讨论 DragonFly 实现与 FreeBSD 的一些差异，以及一点移植相关内容。
 

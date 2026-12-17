@@ -84,3 +84,12 @@
 - 共修改 66 个文件；`sync-dfly-docs check` 与 CI 同版本 markdownlint（115 文件）均为 0 问题。
 - 复核中修复 3 处越界改动：`developer/GoogleSoCStudent.md` 多余空行（回退）、`howtos/swapcache.md` 警告改回规范提示块、`user/DragonFlyOnLaptops.md` 与 `developer/GEMdrmKMS.md` 回正偏离原意的措辞。
 - `handbook/Users.md` 按英文源恢复 `adduser`、`rmuser`、`chpass`、`passwd`、`pw` 示例块中的逐行空行，保持代码块输出原样。
+
+### 术语调整：谷歌编程之夏
+
+- 全仓库统一把 Google Summer of Code、GSoC 及裸 SoC/Summer of Code 译为“谷歌编程之夏”，页面正文、`SUMMARY.md`、`mu-lu.md` 与 `documentation/index.md` 一并更新。
+- 年份采用中文前置写法，如“2008 年谷歌编程之夏”；各页 H1 与 `SUMMARY.md` 条目保持一致。
+- 页面 slug、文件名与链接路径保持不变；`developer/AMD64GSoC.md` 等链接文本改为对应页面标题。
+- 更新 `yi-zhe-shuo-ming.md` 术语表：GSoC 与全称均译“谷歌编程之夏”。
+- `README.md` 删除“致谢”一节。
+- `sync-dfly-docs check`：0 问题。

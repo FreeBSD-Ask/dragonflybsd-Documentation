@@ -1,4 +1,4 @@
-# Google Summer of Code 2010 学生指南
+# 2010 年谷歌编程之夏学生指南
 
 ## 学生申请
 
@@ -11,7 +11,7 @@
 
 ## 学生要求
 
-- 学生必须在 Summer of Code 工作期中点前拥有可用代码。
+- 学生必须在谷歌编程之夏工作期中点前拥有可用代码。
 - 学生必须有覆盖整个工作期的项目日程。
 - 学生必须在项目期间至少每周与导师和/或项目协调人（Justin Sherrill）保持联系。
 - 不要计划在此期间另做一份工作。
@@ -24,8 +24,8 @@
 - 我们的[邮件列表](https://www.dragonflybsd.org/mailinglists/)
 - IRC：EFNet 上的 \#dragonflybsd。
 - 本 Wiki：进度与想法文档。
-- [Google SoC 2010 FAQ](http://socghop.appspot.com/document/show/gsoc_program/google/gsoc2010/faqs)
-- [Google SoC 2010 网站用户指南](http://socghop.appspot.com/document/show/gsoc_program/google/gsoc2010/userguide)
-- [Google SoC 2010 时间表](http://socghop.appspot.com/document/show/gsoc_program/google/gsoc2010/timeline)
+- [2010 年谷歌编程之夏 FAQ](http://socghop.appspot.com/document/show/gsoc_program/google/gsoc2010/faqs)
+- [2010 年谷歌编程之夏网站用户指南](http://socghop.appspot.com/document/show/gsoc_program/google/gsoc2010/userguide)
+- [2010 年谷歌编程之夏时间表](http://socghop.appspot.com/document/show/gsoc_program/google/gsoc2010/timeline)
 
-[DragonFly/SoC2010 主页面](gsoc2010.md)
+[2010 年谷歌编程之夏主页面](gsoc2010.md)

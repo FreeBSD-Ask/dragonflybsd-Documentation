@@ -8,7 +8,7 @@
 
 ## 轻量级测试用例框架
 
-在 2009 年 Google Summer of Code 期间，我编写了一个轻量级测试用例框架以及约 300 个测试用例。存储库在这里：
+在 2009 年谷歌编程之夏期间，我编写了一个轻量级测试用例框架以及约 300 个测试用例。存储库在这里：
 
 http://gitweb.dragonflybsd.org/~beket/pcca-tests.git
 

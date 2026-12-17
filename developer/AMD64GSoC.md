@@ -1,6 +1,6 @@
 # 将 DragonFly 移植到 AMD64 架构
 
-一个 [Google Summer of Code](http://code.google.com/soc/2008) 项目。
+一个[谷歌编程之夏](http://code.google.com/soc/2008)项目。
 
 学生：Jordan Gordeev
 

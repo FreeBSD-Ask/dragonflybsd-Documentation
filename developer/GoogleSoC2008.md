@@ -1,8 +1,8 @@
-# Google Summer of Code 2008
+# 2008 年谷歌编程之夏
 
-本页介绍 DragonFly 参与 Google Summer of Code 2008 的情况。
+本页介绍 DragonFly 参与 2008 年谷歌编程之夏的情况。
 
-我们获得了七个名额：[Google GSoC - DragonFly BSD](http://code.google.com/soc/2008/dragonfly/about.html)
+我们获得了七个名额：[谷歌编程之夏 - DragonFly BSD](http://code.google.com/soc/2008/dragonfly/about.html)
 
 ## DragonFly 项目
 
@@ -10,13 +10,13 @@
 
 - **Max Lindner**，导师 Matthias Schmidt
 
-- 更多信息见 [EnhanceDmaGSoC](EnhanceDmaGSoC.md)
+- 更多信息见[在 2008 年谷歌编程之夏期间增强 dma(8)](EnhanceDmaGSoC.md)
 
 ### 将 DragonFly 移植到 AMD64 架构
 
 - **Jordan Gordeev**，导师 Matthew Dillon
 
-- 更多信息见 [AMD64GSoC](AMD64GSoC.md)。
+- 更多信息见[将 DragonFly 移植到 AMD64 架构](AMD64GSoC.md)。
 
 ### RFC3542 支持
 
@@ -40,7 +40,7 @@
 
 - **Louisa Luciani**，导师 Sascha Wildner
 
-- 更多信息见 LiveDVDGSoC（原文页面缺失）。
+- 更多信息见 LiveDVD 谷歌编程之夏（原文页面缺失）。
 
 ## 链接
 

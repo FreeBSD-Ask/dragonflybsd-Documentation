@@ -54,22 +54,22 @@
 - [GEM DRM KMS](../developer/GEMdrmKMS.md)
 - [手动构建 X 及更多组件](../developer/manually_build_x_and_beyond.md)
 
-## Summer of Code 笔记与页面
+## 谷歌编程之夏笔记与页面
 
-- [AMD64 GSoC](../developer/AMD64GSoC.md)
-- [Enhance DMA GSoC](../developer/EnhanceDmaGSoC.md)
-- [DM Mirror GSoC](../developer/dmmirror.md)
-- [GSoC 学生](../developer/GoogleSoCStudent.md)
-- [2008 年 Summer of Code 项目](../developer/GoogleSoC2008.md)
-- [2009 年 Summer of Code 项目](../developer/gsoc2009.md)
-- [2009 年 Summer of Code 学生指南](../developer/gsoc2009student.md)
-- [2010 年 Summer of Code 项目](../developer/gsoc2010.md)
-- [2010 年 Summer of Code 学生指南](../developer/gsoc2010student.md)
-- [2011 年 Summer of Code 项目](../developer/gsoc2011.md)
-- [2011 年 Summer of Code 学生指南](../developer/gsoc2011student.md)
-- [2012 年 Summer of Code 项目](../developer/gsoc2012.md)
-- [2012 年 Summer of Code 学生指南](../developer/gsoc2012student.md)
-- [2014 年 Summer of Code 创意页面](../developer/gsoc2014ideas.md)
+- [将 DragonFly 移植到 AMD64 架构](../developer/AMD64GSoC.md)
+- [在 2008 年谷歌编程之夏期间增强 dma(8)](../developer/EnhanceDmaGSoC.md)
+- [Device Mapper 镜像目标](../developer/dmmirror.md)
+- [谷歌编程之夏学生](../developer/GoogleSoCStudent.md)
+- [2008 年谷歌编程之夏项目](../developer/GoogleSoC2008.md)
+- [2009 年谷歌编程之夏项目](../developer/gsoc2009.md)
+- [2009 年谷歌编程之夏学生指南](../developer/gsoc2009student.md)
+- [2010 年谷歌编程之夏项目](../developer/gsoc2010.md)
+- [2010 年谷歌编程之夏学生指南](../developer/gsoc2010student.md)
+- [2011 年谷歌编程之夏项目](../developer/gsoc2011.md)
+- [2011 年谷歌编程之夏学生指南](../developer/gsoc2011student.md)
+- [2012 年谷歌编程之夏项目](../developer/gsoc2012.md)
+- [2012 年谷歌编程之夏学生指南](../developer/gsoc2012student.md)
+- [2014 年谷歌编程之夏创意页面](../developer/gsoc2014ideas.md)
 
 ### 开发者笔记
 

@@ -54,22 +54,22 @@
 * [GEM 与 KMS 的移植](developer/GEMdrmKMS.md)
 * [手动构建 X 及更多组件](developer/manually_build_x_and_beyond.md)
 
-#### GSoC 笔记与页面
+#### 谷歌编程之夏笔记与页面
 
-* [Google Summer of Code 2008](developer/GoogleSoC2008.md)
+* [2008 年谷歌编程之夏](developer/GoogleSoC2008.md)
 * [将 DragonFly 移植到 AMD64 架构](developer/AMD64GSoC.md)
-* [在 2008 年 SoC 期间增强 dma(8)](developer/EnhanceDmaGSoC.md)
+* [在 2008 年谷歌编程之夏期间增强 dma(8)](developer/EnhanceDmaGSoC.md)
 * [Device Mapper 镜像目标](developer/dmmirror.md)
-* [GSoC 学生](developer/GoogleSoCStudent.md)
-* [Google Summer of Code 2009](developer/gsoc2009.md)
-* [Google Summer of Code 2009 学生指南](developer/gsoc2009student.md)
-* [Google Summer of Code 2010](developer/gsoc2010.md)
-* [Google Summer of Code 2010 学生指南](developer/gsoc2010student.md)
-* [Google Summer of Code 2011](developer/gsoc2011.md)
-* [Google Summer of Code 2011 学生指南](developer/gsoc2011student.md)
-* [Google Summer of Code 2012](developer/gsoc2012.md)
-* [Google Summer of Code 2012 学生指南](developer/gsoc2012student.md)
-* [Google Summer of Code 2014 创意](developer/gsoc2014ideas.md)
+* [谷歌编程之夏学生](developer/GoogleSoCStudent.md)
+* [2009 年谷歌编程之夏](developer/gsoc2009.md)
+* [2009 年谷歌编程之夏学生指南](developer/gsoc2009student.md)
+* [2010 年谷歌编程之夏](developer/gsoc2010.md)
+* [2010 年谷歌编程之夏学生指南](developer/gsoc2010student.md)
+* [2011 年谷歌编程之夏](developer/gsoc2011.md)
+* [2011 年谷歌编程之夏学生指南](developer/gsoc2011student.md)
+* [2012 年谷歌编程之夏](developer/gsoc2012.md)
+* [2012 年谷歌编程之夏学生指南](developer/gsoc2012student.md)
+* [2014 年谷歌编程之夏创意](developer/gsoc2014ideas.md)
 
 #### 开发者笔记
 

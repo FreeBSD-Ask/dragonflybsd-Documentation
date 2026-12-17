@@ -64,7 +64,3 @@ dragonflybsd-Documentation/
 
 - 上游文档版权归 The DragonFly Project，按 DragonFly BSD License 使用；详见 [COPYRIGHT](COPYRIGHT)。
 - 中文翻译部分按 BSD-2-Clause 许可发布；详见 [LICENSE](LICENSE)。
-
-## 致谢
-
-感谢 DragonFlyBSD 社区与所有文档作者；感谢 FreeBSD 中文社区（FreeBSD-Ask）提供的 GitBook 项目结构与工具经验。

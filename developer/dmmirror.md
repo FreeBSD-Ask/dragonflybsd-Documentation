@@ -1,6 +1,6 @@
 # Device Mapper 镜像目标
 
-GSoC 2011 Adam Hoka
+2011 年谷歌编程之夏 Adam Hoka
 
 ## 规范
 

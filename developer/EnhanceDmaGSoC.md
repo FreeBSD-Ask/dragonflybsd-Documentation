@@ -1,6 +1,6 @@
-# 在 2008 年 SoC 期间增强 dma(8)
+# 在 2008 年谷歌编程之夏期间增强 dma(8)
 
-一个 [Google Summer of Code 2008](http://code.google.com/soc/2008) 项目。\
+一个[2008 年谷歌编程之夏](http://code.google.com/soc/2008)项目。\
 学生：Max Lindner\
 导师：Matthias Schmidt
 

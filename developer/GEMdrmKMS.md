@@ -1,6 +1,6 @@
 # GEM 与 KMS 的移植
 
-一个 [Google Summer of Code 2010](http://socghop.appspot.com/gsoc/program/list_projects/google/gsoc2010) 项目。
+一个[2010 年谷歌编程之夏](http://socghop.appspot.com/gsoc/program/list_projects/google/gsoc2010)项目。
 
 学生：David Shao
 
@@ -124,7 +124,7 @@ i386 r200 机器上的 pkgsrc 确实有支持驱动；因此从日志得到：
 
 FreeBSD 9.x current 的最新 DRM 代码已成功移植到 DragonFly BSD（[补丁](https://leaf.dragonflybsd.org/~davshao/r600fbsd.diff)与 git 分支 **r600fbsd** git://leaf.dragonflybsd.org/~davshao/dragonfly.git），并在 x86_64 机器（Shuttle SG45H7）的 Radeon HD 4550 上测试。不过必须记住，只在这一块显卡上测试过，完全不知道 Intel 机器等是否会硬锁死。也没有移植 FreeBSD 已移植过来的大量 Via 驱动。
 
-## Google Summer of Code 2010 当前进展
+## 2010 年谷歌编程之夏当前进展
 
 当前把 Linux DRM 移植到 DragonFly BSD 的工作可在 git 分支 **gsocdrmalpha** 中找到：git://leaf.dragonflybsd.org/~davshao/dragonfly.git
 
