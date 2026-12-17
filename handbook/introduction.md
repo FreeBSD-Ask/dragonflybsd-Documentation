@@ -98,4 +98,4 @@ DragonFly 是一个免费可用的、基于 4.4BSD-Lite 的完整源码发行版
 
 ### DragonFly 的起源
 
-Matthew Dillon 在试图为 BSD 的这个新分支取名时，碰巧在花园里拍到了一只蜻蜓。以此作为灵感，“DragonFly” 成为了新名称。
+Matthew Dillon 在试图为 BSD 的这个新分支取名时，碰巧在花园里拍到了一只蜻蜓。以此作为灵感，“DragonFly”成为了新名称。

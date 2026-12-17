@@ -14,7 +14,7 @@
 
 这些公司有开发者（主要在 Linux（Debian）开发服务器上处理项目，并通过 Samba 共享），他们需要项目文件及相应数据库的实时备份。开发者应能通过 Microsoft Windows、Linux、BSD 或 Mac OS X 桌面/客户端访问备份。
 
-直到不久前，备份使用 backuppc（ http://backuppc.sourceforge.net/index.html ）实现。使用 backuppc 的缺点是：
+直到不久前，备份使用 backuppc（http://backuppc.sourceforge.net/index.html）实现。使用 backuppc 的缺点是：
 
 1.  如果开发服务器上的文件发生更改，backuppc 会备份整个文件。因此，短时间内对文件的许多小更改会迫使 backuppc 存储同一文件的多个副本。随着这类文件数量增加（尤其是文件很大时），就必须在可存储的备份数量或备份间隔上做出妥协。backuppc 的备份间隔是 2 小时。
 

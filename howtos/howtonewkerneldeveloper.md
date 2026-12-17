@@ -86,7 +86,7 @@ conf/files 基本格式如下：
 
     path/from/src/sys/to/your/code.c <optional / standard> [config_variable_which_enables_this_code]
 
-“standard” 表示它始终编译进内核，“optional” 表示它是可选的，必须在配置文件中显式指定才会编译进去。两个例子：
+“standard”表示它始终编译进内核，“optional”表示它是可选的，必须在配置文件中显式指定才会编译进去。两个例子：
 
     dev/drm/drm_irq.c                       optional drm
 

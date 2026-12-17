@@ -80,7 +80,7 @@
 ### 全项目现代汉语复核
 
 - 按“现代汉语标准 + 去欧化”对全部 107 页逐段通读复核，分 10 组并行推进，进度记录在 `.work/eurostyle/progress.tsv`（已全部 done）。
-- 修订范围：无施事“被”字句与被动堆叠、“对于……”式状语、“进行+名词”、“通过……来/以……”、“使得……能够”、长定语套叠、名词化滥用、“性/化/度”堆砌、语序生硬与超长句拆分；术语、事实、警告与限制条件保持不变。
+- 修订范围：无施事“被”字句与被动堆叠、“对于……”式状语、“进行 + 名词”、“通过……来/以……”、“使得……能够”、长定语套叠、名词化滥用、“性/化/度”堆砌、语序生硬与超长句拆分；术语、事实、警告与限制条件保持不变。
 - 共修改 66 个文件；`sync-dfly-docs check` 与 CI 同版本 markdownlint（115 文件）均为 0 问题。
 - 复核中修复 3 处越界改动：`developer/GoogleSoCStudent.md` 多余空行（回退）、`howtos/swapcache.md` 警告改回规范提示块、`user/DragonFlyOnLaptops.md` 与 `developer/GEMdrmKMS.md` 回正偏离原意的措辞。
 - `handbook/Users.md` 按英文源恢复 `adduser`、`rmuser`、`chpass`、`passwd`、`pw` 示例块中的逐行空行，保持代码块输出原样。

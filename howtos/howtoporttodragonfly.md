@@ -281,7 +281,7 @@ pkgsrc 的*软件包目录*（默认 `/usr/pkgsrc/<category>/<package>`）中存
 
 [GNU libtool](http://www.gnu.org/software/libtool/)
 
-[GNU “autobook”，即“GNU AUTOCONF, AUTOMAKE, AND LIBTOOLS”，Gary V. Vaughan 著](http://sources.redhat.com/autobook/)
+[GNU“autobook”，即“GNU AUTOCONF, AUTOMAKE, AND LIBTOOLS”，Gary V. Vaughan 著](http://sources.redhat.com/autobook/)
 
 [imake](http://www.x.org/archive/X11R6.7.0/doc/imake.1.html)
 
