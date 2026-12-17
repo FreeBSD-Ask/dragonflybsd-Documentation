@@ -10,7 +10,7 @@
 - 上游仓库：<https://gitweb.dragonflybsd.org/?p=ikiwiki.git>
 - 线上页面：<https://www.dragonflybsd.org/docs/>
 - 本版版本钉：`d0b0e77dc8eb05208fb1f3149c065cd79ee860c9`
-- 英文源归档：`en/`（只读，保留原始链接与版权声明）
+- 英文源：不随仓库分发；本地基线位于 `.work/baseline/`，保留原始链接与版权声明
 - 同步与校验：`tools/sync-dfly-docs`（Rust，`#![forbid(unsafe_code)]`）
 
 ## 翻译原则

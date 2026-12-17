@@ -4,28 +4,28 @@
 
 ## 仓库概览
 
-这是 DragonFlyBSD 社区维基（Community Wiki）8 个文档分区的简体中文翻译项目，基于 GitBook 格式。中文正文位于仓库根目录，英文源归档位于 `en/`，图片位于 `assets/`。
+这是 DragonFlyBSD 社区维基（Community Wiki）8 个文档分区的简体中文翻译项目，基于 GitBook 格式。中文正文位于仓库根目录，英文源不随仓库分发，图片位于 `assets/`。
 
 - 上游正文：ikiwiki 存储库 `ikiwiki.git` 的 `docs/` 目录，文件为 `.mdwn`
 - 上游仓库：<https://gitweb.dragonflybsd.org/?p=ikiwiki.git>
 - 线上页面：<https://www.dragonflybsd.org/docs/>
 - 本次版本钉：`d0b0e77dc8eb05208fb1f3149c065cd79ee860c9`
 - 翻译范围：FAQ、General documentation、Handbook、DPorts usage、DPorts contributions、Code Bounties、Programming Projects、Research Projects
-- 当前规模：107 个中文页；`en/` 归档 107 个 `.mdwn`；`assets/` 19 张本地图片
+- 当前规模：107 个中文页；`assets/` 19 张本地图片
 
 ## 同步流程
 
 1. 页面清单由线上 8 个分区入口解析生成，记录在 `.work/inventory/`（不入库）。
 2. 逐页用 gitweb 的 `a=blob_plain` 端点、固定 commit 抓取 `.mdwn`；gitweb 有 Anubis 反爬，必须使用 `curl/8.0` 或 `Wget/1.21` 之类的 UA，并校验返回内容不是“Making sure you're not a bot”干扰页。
-3. 英文源原样存入 `en/`，路径为 `docs/` 下的相对路径；不得编辑 `en/`。
+3. 英文源不随仓库分发；抓取结果原样存入本地缓存（`.work/` 内，不入库），路径为 `docs/` 下的相对路径；不得编辑源文。
 4. 中文页由 `.work/baseline/` 的英文基线翻译生成；基线由 `tools/sync-dfly-docs prepare` 从渲染 HTML 转换，链接与图片已改写为本地路径。
-5. 同步信息、哈希、最后编辑时间、死链与偏离记录写入 `en/SOURCE.md`。
+5. 同步信息、哈希、最后编辑时间、死链与偏离记录写入本地同步记录（`.work/` 内，不入库）。
 
 ### 路径与 slug
 
-- 中文文件与 `en/` 的页面 slug 一一对应，仅扩展名 `.mdwn` → `.md`。
+- 中文文件与上游页面的 slug 一一对应，仅扩展名 `.mdwn` → `.md`。
 - 目录页 `X/index.mdwn` 输出为 `X.md`；分区入口 `documentation/index.mdwn`、`handbook/index.mdwn` 保留为 `index.md`。
-- 上游存在 `docs/docs/...` 嵌套缺陷，中文路径归并到逻辑路径（`docs/docs/howtos/nvmm` → `howtos/nvmm.md`），链接同步改写；此偏离必须记入 `en/SOURCE.md`。
+- 上游存在 `docs/docs/...` 嵌套缺陷，中文路径归并到逻辑路径（`docs/docs/howtos/nvmm` → `howtos/nvmm.md`），链接同步改写；此偏离必须记入本地同步记录。
 - 文件名不得包含空格、中文、英文冒号 `:`、问号 `?` 或 Windows 保留字符。
 
 ## 内容架构
@@ -37,7 +37,7 @@
 | `yi-zhe-shuo-ming.md` | 术语、译名与译者说明；所有术语以此为准 |
 | `CHANGELOG.md` | 编辑日志：同步 commit、翻译批次、校对与修复记录 |
 | `README.md` | 项目说明、发布地址、结构、贡献与许可 |
-| `en/` | 英文源归档与 `SOURCE.md`；只读 |
+| `.work/` | 本地工作区：英文基线、同步记录、进度；不入库 |
 | `assets/` | 中文页使用的本地图片；不存英文页的远程图 |
 | `tools/sync-dfly-docs/` | Rust 同步/转换/校验工具，`#![forbid(unsafe_code)]` |
 
@@ -83,7 +83,7 @@
 
 ## 翻译工作流
 
-1. 从 `.work/baseline/<路径>.md` 读取英文基线，对照 `en/` 原文件核查。
+1. 从 `.work/baseline/<路径>.md` 读取英文基线，必要时按版本钉回取上游原文件核查。
 2. 逐句翻译，禁止以旧中文译文或机器译文为底稿。
 3. 初译后自校：漏译、事实、术语、链接、代码、标点、空格。
 4. 双语复核至少三轮，再完整复查一轮；每轮只看新增内容，不重复旧轮。
@@ -125,5 +125,5 @@
 
 ## 维护
 
-- 上游更新时：重跑同步，更新 `en/SOURCE.md` 的 commit 与哈希，按页面 diff 补译，更新 `CHANGELOG.md`。
+- 上游更新时：重跑同步，更新本地同步记录中的 commit 与哈希，按页面 diff 补译，更新 `CHANGELOG.md`。
 - 每年复核术语表与外部链接；不以下游“没发现问题”代替复核。

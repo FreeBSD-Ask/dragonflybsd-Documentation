@@ -1,8 +1,0 @@
-[[!meta title="Detail of planned enhancements to KTR and KTR-related utilities"]]
-
-## KTR's to add
-
-* Crit sections
-* SPL's
-* MPLOCK
-* Interrupt delivery (deferred)

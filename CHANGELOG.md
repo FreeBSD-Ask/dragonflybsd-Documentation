@@ -87,9 +87,16 @@
 
 ### CI 修复
 
-- 按 AutoCorrect `--lint` 报告修正 12 处 CJK 空格与标点：拉丁文密集行改用半角标点、中文引号紧贴引文、连字符两侧加空格。
+- 新增 `.autocorrectrc` 固定项目规则：引号与全角标点两侧不留空格、中文行文保留全角标点、连接号两侧不加空格、不改写代码块。
+- 按 AutoCorrect 报告清理 38 个文件中的引号空格，并补修 5 处残留（括号内 URL 空格、闭引号后空格等）。
 - 移除 `md-padding` 检查步骤：该工具会改写 URL 查询串（`?view=revision` → `?view = revision`）、缩进代码块内容（`bt=bugtracker` → `bt = bugtracker`），并给强调与链接强加空格，不适合作为硬门禁。
 - `md-padding.yml` 更名为 `cjk-check.yml`，保留 AutoCorrect 检查；同步更新 `AGENTS.md` 的 CI 表。
+
+### 英文源不再入库
+
+- 按项目决定，`en/` 英文源归档不再随仓库分发：从版本库删除 107 个 `.mdwn` 与 `SOURCE.md`，并在 `.gitignore` 增加 `/en/`。
+- 同步信息与哈希在删除前复制到本地 `.work/source-record/SOURCE.md`（不入库）；校对改用 `.work/baseline/` 的 107 页英文基线。
+- `README.md`、`AGENTS.md`、`CONTRIBUTING.md`、`yi-zhe-shuo-ming.md` 中的 `en/` 引用同步改为本地基线说明。
 
 ### 术语调整：谷歌编程之夏
 

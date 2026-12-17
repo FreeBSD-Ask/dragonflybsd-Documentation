@@ -7,7 +7,7 @@ DragonFlyBSD 社区维基（Community Wiki）8 个文档分区的简体中文翻
 ## 项目状态
 
 - [x] 同步上游 8 个分区（FAQ、General documentation、Handbook、DPorts usage、DPorts contributions、Code Bounties、Programming Projects、Research Projects）
-- [x] 英文源归档 `en/`
+- [x] 英文源同步与本地基线（源文不入库）
 - [x] 中文翻译（107 页全部完成）
 - [x] 自动检查（`sync-dfly-docs check`：0 断链、0 远程图片、0 直角引号、0 裸 HTML；markdownlint：0 问题）
 - [ ] 逐句双语深度校对（持续进行）
@@ -17,7 +17,7 @@ DragonFlyBSD 社区维基（Community Wiki）8 个文档分区的简体中文翻
 - 上游仓库：<https://gitweb.dragonflybsd.org/?p=ikiwiki.git>
 - 上游页面：<https://www.dragonflybsd.org/docs/>
 - 版本钉：`d0b0e77dc8eb05208fb1f3149c065cd79ee860c9`
-- 英文源归档：`en/`（只读；同步信息见 `en/SOURCE.md`）
+- 英文源：不随仓库分发；校对使用本地 `.work/baseline/`，必要时按版本钉回取上游
 
 ## 目录结构
 
@@ -28,7 +28,6 @@ dragonflybsd-Documentation/
 ├── yi-zhe-shuo-ming.md     # 术语与译者说明
 ├── CHANGELOG.md            # 编辑日志
 ├── AGENTS.md               # 代理与协作者工作指南
-├── en/                     # 英文源归档（.mdwn）
 ├── assets/                 # 中文页使用的本地图片
 ├── tools/sync-dfly-docs/   # Rust 同步/转换/校验工具
 ├── faq/                    # FAQ
@@ -56,7 +55,7 @@ dragonflybsd-Documentation/
 
 欢迎提交 issue 或 PR 修正翻译、术语与链接。提交前请：
 
-1. 对照 `en/` 中的英文源核对；
+1. 对照 `.work/baseline/` 中的英文基线核对；
 2. 更新 `CHANGELOG.md`；
 3. 运行 `tools/sync-dfly-docs check`，确保零断链、零远程图片、零直角引号。
 
