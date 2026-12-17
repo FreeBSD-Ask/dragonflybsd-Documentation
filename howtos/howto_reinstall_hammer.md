@@ -8,7 +8,7 @@
 
 实际上我想重新分区硬盘，以便在 DragonFly 之外安装其他操作系统，因此需要缩小当前安装的大小。最重要的是，我希望系统保持现状。
 
-虽然可以使用多种方法，但我会使用 HAMMER 的 mirror-{read,write} 能力来重装。这假定你无法把 PFS 存储到另一块 HAMMER 磁盘，因此必须把物理数据压缩存储到一个文件中，放到你拥有的任何共享上。这里我将使用 NFS 共享。
+虽然可以使用多种方法，但由于这是 HAMMER 安装，我会使用 HAMMER 的 mirror-{read,write} 能力来重装。这假定你无法把 PFS 存储到另一块 HAMMER 磁盘，因此必须把物理数据压缩后存入文件，放到你拥有的任何共享上。这里我将使用 NFS 共享。
 
 ## 前置步骤
 
@@ -119,7 +119,7 @@
     Are we happy with this entry? [n] y
     Do you want to change the active partition? [n] y
     Supply a decimal value for "active partition" [1] 1
-    Are we happy with this choice [n] y
+    Are you happy with this choice [n] y
 
     [....]
 

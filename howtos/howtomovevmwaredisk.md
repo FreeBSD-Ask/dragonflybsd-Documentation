@@ -4,7 +4,7 @@
 
 ## 场景
 
-我此前在 Windows XP 宿主机的 VMware Workstation 6.5 中安装了 DragonFly BSD。后来升级到 Windows 7，并决定改用 VirtualBox。我安装了 VirtualBox 4.04，但需要一种把 DragonFly BSD 客户机迁移到 VirtualBox 的方法。幸运的是，把 VMware VMDK 镜像迁移到 VirtualBox 相当简单。只需打开 VirtualBox，在存储设置中搜索磁盘镜像，选择要导入的主 VMDK 镜像。我的问题正是从这里开始的，而这里给出的也正是把 VMware 磁盘迁移到 VirtualBox、以及在服务器之间迁移磁盘的解决办法。我要感谢邮件列表中所有帮助我解决这个问题的人。你可以搜索 2011 年 2 月 20 日至 24 日的邮件存档找到这些邮件。
+我此前在 Windows XP 宿主机的 VMware Workstation 6.5 中安装了 DragonFly BSD。后来升级到 Windows 7，并决定改用 VirtualBox 4.04。我安装了 VirtualBox 4.04，但需要一种把 DragonFly BSD 客户机迁移到 VirtualBox 的方法。幸运的是，把 VMware VMDK 镜像迁移到 VirtualBox 相当简单。只需打开 VirtualBox，在存储设置中搜索磁盘镜像，选择要导入的主 VMDK 镜像。我的问题正是从这里开始的，而这里给出的也正是把 VMware 磁盘迁移到 VirtualBox、以及在服务器之间迁移磁盘的解决办法。我要感谢邮件列表中所有帮助我解决这个问题的人。你可以搜索 2011 年 2 月 20 日至 24 日的邮件存档找到这些邮件。
 
 ## 用新导入的磁盘镜像启动 VirtualBox
 

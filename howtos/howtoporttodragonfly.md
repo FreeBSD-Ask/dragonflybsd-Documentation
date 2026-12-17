@@ -124,7 +124,7 @@ config.sub 文件包含 configure 脚本使用的一组子例程。如果该文�
 
 #### Bootstrap
 
-重新生成所有 GNU 构建文件的过程称为 *bootstrap*。某些 Port 附带同名脚本，它按正确顺序运行所有必需工具。典型情况会定义以下序列：
+重新生成所有 GNU 构建文件的过程称为 *bootstrap*。某些 Ports 附带同名脚本，它按正确顺序运行所有必需工具。典型情况会定义以下序列：
 
     aclocal \
     && automake --gnu --add-missing \
@@ -132,7 +132,7 @@ config.sub 文件包含 configure 脚本使用的一组子例程。如果该文�
 
 ### 以 FreeBSD 为构建目标编译
 
-由于 DragonFly 是 FreeBSD 的分支，许多人使用 FreeBSD 构建目标来构建自己的 Port。虽然有时效果不错（例如 PostgreSQL），但这有风险，因为与 FreeBSD 的编译兼容性并不是 DragonFly 的目标之一。因此你得有心理准备：这条捷径会越来越不好用，甚至可能生成优化不佳的二进制文件。
+由于 DragonFly 是 FreeBSD 的分支，许多人使用 FreeBSD 构建目标来构建 DragonFly 的 Ports。虽然有时效果不错（例如 PostgreSQL），但这有风险，因为与 FreeBSD 的编译兼容性并不是 DragonFly 的目标之一。因此你得有心理准备：这条捷径会越来越不好用，甚至可能生成优化不佳的二进制文件。
 
 在该方法仍有效的情况下，GNU 脚本仍可能需要更改。如前所述，脚本有时会用“\*BSD”字符串捕获所有 BSD 变体。此时如果不做最小的更改，最终结果可能不完全符合 FreeBSD 的预期。
 

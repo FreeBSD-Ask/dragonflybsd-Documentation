@@ -1,5 +1,7 @@
 # 虚拟化：NVMM 虚拟机监控器
 
+> **译者注：** 原文末尾的 demo 示例链接把路径写作 `test/nvmm/deomo`，正确路径为 `test/nvmm/demo`；译文保留原文链接。
+
 **目录：**
 
 ## 简介
@@ -21,7 +23,7 @@ NVMM 为内核驱动与用户态模拟器提供所需基础设施。
 
 内核 NVMM 驱动以内核模块形式提供。它由通用、与机器无关的前端，以及若干与机器相关的后端（目前只有 x86 AMD SVM 与 x86 Intel VMX 后端）组成。初始化期间，NVMM 为系统选择合适的后端。前端处理所有非 CPU 特定内容：虚拟机、虚拟 CPU、来宾物理地址空间等。前端还为用户态模拟器提供 IOCTL 接口。
 
-在用户态模拟器方面，NVMM 不提供一个。换句话说，它不重新实现 QEMU、VirtualBox、Bhyve（FreeBSD）或 VMD（OpenBSD）。相反，它通过 libnvmm(3) 库提供虚拟化 API，可以毫不费力地为现有模拟器添加 NVMM 支持。该 API 设计得简单直接，并有完整文档。它与 Windows 上的 WHPX 和 macOS 上的 HVF 有些相似。其想法是让应用能以简单方式借助 NVMM 获得服务，适用范围从小型沙箱系统到高级系统模拟器。
+在用户态模拟器方面，NVMM 不提供一个。换句话说，它不重新实现 QEMU、VirtualBox、Bhyve（FreeBSD）或 VMD（OpenBSD）。相反，它通过 libnvmm(3) 库提供虚拟化 API，可以毫不费力地为现有模拟器添加 NVMM 支持。该 API 设计得简单直接，并有完整文档。它与 Windows 上的 WHPX 和 macOS 上的 HVF 有些相似。其想法是让应用能以简单方式借助 NVMM 实现服务，适用范围从小型沙箱系统到高级系统模拟器。
 
 NVMM 独特设计概览：\
 [![NVMM 设计](../assets/howtos/nvmm/400x-NvmmDesign.png)](https://www.dragonflybsd.org/docs/docs/howtos/nvmm/NvmmDesign.png)\
@@ -283,7 +285,7 @@ NVMM 独特设计概览：\
 - [libnvmm API 代码](https://gitweb.dragonflybsd.org/dragonfly.git/tree/HEAD:/lib/libnvmm)
 - [libnvmm 测试用例](https://gitweb.dragonflybsd.org/dragonfly.git/tree/HEAD:/test/testcases/libnvmm)
 - [nvmmctl 工具代码](https://gitweb.dragonflybsd.org/dragonfly.git/tree/HEAD:/usr.sbin/nvmmctl)
-- 示例：[calc-vm](https://gitweb.dragonflybsd.org/dragonfly.git/blob/HEAD:/test/nvmm/calc-vm.c)、[demo](https://gitweb.dragonflybsd.org/dragonfly.git/blob/HEAD:/test/nvmm/demo)
+- 示例：[calc-vm](https://gitweb.dragonflybsd.org/dragonfly.git/blob/HEAD:/test/nvmm/calc-vm.c)、[demo](https://gitweb.dragonflybsd.org/dragonfly.git/blob/HEAD:/test/nvmm/deomo)
 - [nvmm(4) 手册页](https://man.dragonflybsd.org/?command=nvmm&section=4)
 - [libnvmm(3) 手册页](https://man.dragonflybsd.org/?command=libnvmm&section=3)
 - [nvmmctl(8) 手册页](https://man.dragonflybsd.org/?command=nvmmctl&section=8)

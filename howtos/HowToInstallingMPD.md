@@ -10,7 +10,7 @@
 
     # env PKG_OPTIONS.musicpd=-aac bmake install clean clean-depends
 
-如果你可以接受 X 相关组件，那么惯用的 bmake install clean clean-depends 就能完成。把 /usr/pkg/share/examples/mpd/mpd.conf 复制到 /usr/pkg/etc/，并用你喜欢的编辑器编辑。现在可按需更改 host/port 与目录，还要更改 ao_driver_options：
+如果你可以接受 X 相关组件，那么惯用的 bmake install clean clean-depends 就能完成。把 /usr/pkg/share/examples/mpd/mpd.conf 复制到 /usr/pkg/etc/，并用你喜欢的编辑器编辑。现在必须按你的喜好更改 host/port 与目录，还要更改 ao_driver_options：
 
     ao_driver_options       "dsp=/dev/dsp"
 

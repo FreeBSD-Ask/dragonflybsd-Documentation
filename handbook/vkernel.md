@@ -2,7 +2,7 @@
 
 ***摘自 Sascha Wildner 编写、Matthias Schmidt 补充的 [vkernel(7)](https://leaf.dragonflybsd.org/cgi/web-man?command=vkernel&section=7)***
 
-开发 vkernel 架构的初衷，是寻找一种调试内核及其组件的优雅方案。虚拟内核可以加载到用户态，因此可以在不影响真实内核的情况下调试它，也可以在运行中的系统上直接加载，从而不必在内核编译之间重启。
+开发 vkernel 架构的初衷，是寻找一种调试内核及其组件的优雅方案。这便于调试：虚拟内核可以加载到用户态，因此可以在不影响真实内核的情况下调试它，也可以在运行中的系统上直接加载，从而不必在内核编译之间重启。
 
 vkernel 架构允许在用户态运行 DragonFly 内核。
 

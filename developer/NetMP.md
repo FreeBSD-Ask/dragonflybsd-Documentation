@@ -8,7 +8,7 @@
 
 新的 sockbuf 代码位于 http://repo.or.cz/w/dragonfly/netmp.git 的 `sockbuf` 分支。
 
-**更新**：已把 sockbuf 分支切换为 Matthew Dillon 的新半无锁 sockbuf 实现。仍在考虑另一种链表实现（M_CORAL，只有跟踪过 IRC 讨论的人可能才觉得有意义），它没有通过 cupholder 增加的间接层。
+**更新**：已把 sockbuf 分支切换为 Matthew Dillon 的新半无锁 sockbuf 实现。仍在考虑另一种链表实现（M_CORAL，只有跟踪过 IRC 讨论的人可能才觉得有意义），这种实现不经过 cupholder 所增加的间接层。
 
 Cupholder 优点：
 
@@ -58,7 +58,7 @@ M_CORAL 缺点：
 
 - smbfs 可能已损坏，完全未测试
 
-- ncp、ipx、Xerox NS 已损坏；不会修复，因为：不再相关、没有用户、无法测试（更新：Jonathan Stuart [关心](https://leaf.dragonflybsd.org/mailarchive/kernel/2008-06/msg00113.html) IPX）。
+- ncp、ipx、Xerox NS 已损坏；不会修复，因为：不再相关、没有用户、无法测试（更新：Jonathan Stuart 除外，他[关心](https://leaf.dragonflybsd.org/mailarchive/kernel/2008-06/msg00113.html) IPX）。
 
 - sctp 很“特殊”。Thomas Nikolajsen [自愿](https://leaf.dragonflybsd.org/mailarchive/kernel/2008-06/msg00121.html)在 2.0 发行后处理 SCTP，这正好，因为在我们为 2.0 分支之前，我不打算放入新的 sockbuf 代码
 

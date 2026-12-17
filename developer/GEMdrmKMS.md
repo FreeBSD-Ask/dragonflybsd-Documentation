@@ -1,5 +1,7 @@
 # GEM 与 KMS 的移植
 
+> **译者注：** 原文称 Mesa 7.4.x 系列没有 `r600_drv.so` 驱动，但同页 Xorg 日志中的实际文件名为 `r600_dri.so`；译文照原文保留。
+
 一个[2010 年谷歌编程之夏](http://socghop.appspot.com/gsoc/program/list_projects/google/gsoc2010)项目。
 
 学生：David Shao
@@ -8,7 +10,7 @@
 
 ## 简介
 
-我们把已经或正在为 Linux 编写的现代显卡驱动移植到 BSD。对 BSD 来说幸运的是，这些驱动的基础源代码托管在可从 [freedesktop.org](http://cgit.freedesktop.org/) 访问的 git 存储库中，甚至现在驻留在 Linux 内核中的部分，大多采用与 [MIT X 许可证](http://www.opensource.org/licenses/mit-license.php)兼容的条款，因此可以直接移植到 BSD，不存在许可问题。
+我们把已经或正在为 Linux 编写的现代显卡驱动移植到 BSD。对 BSD 来说幸运的是，这些驱动所依据的源代码——用户态部分托管在可从 [freedesktop.org](http://cgit.freedesktop.org/) 访问的 git 存储库中，甚至现在驻留在 Linux 内核中的部分——大多采用与 [MIT X 许可证](http://www.opensource.org/licenses/mit-license.php)兼容的条款，因此可以直接移植到 BSD，不存在许可问题。
 
 当我们提到 DRM 时，指的是[直接渲染管理器](http://dri.freedesktop.org/wiki/DRM)，它是一个仲裁各种图形相关服务请求的内核模块。由于这个缩写，DragonFly 的 DRM 模块源代码位于 **sys/dev/drm** 目录，而 Linux 的 DRM 模块源代码已拆分为 **include/drm**（存放公共头文件）与 **drivers/gpu/drm**。此外，Linux 文件已把厂商特定代码拆到各自独立目录，BSD 应考虑这一变化，因为把所有文件放在一个目录已变得相当笨重。
 

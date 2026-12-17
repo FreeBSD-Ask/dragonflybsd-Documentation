@@ -1,5 +1,7 @@
 # 无线网络快速入门
 
+> **译者注：** 原文该段第一句误将 EAP-TLS 写作 EAP-TTLS：EAP-TLS 需要服务器与客户端证书，而 EAP-TTLS 的客户端证书可选。
+
 本节说明把 DragonFly 系统连接到现有无线网络的基本步骤。如果需要，下一节会详细介绍。
 
 ## 使用 DPorts 中的 WPA Supplicant

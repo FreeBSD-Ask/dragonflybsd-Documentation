@@ -87,7 +87,7 @@
 
 ## 在磁盘 1 上创建主 PFS
 
-磁盘 1 与磁盘 2 上的 HAMMER 文件系统按以下内容挂载在 **/etc/fstab**。
+磁盘 1 与磁盘 2 上的 HAMMER 文件系统在 **/etc/fstab** 中按以下内容挂载。
 
     /dev/ad4s1h             /Backup1        hammer  rw              2       2
     /dev/ad6s1h             /Backup2        hammer  rw              2       2

@@ -1,5 +1,7 @@
 # 如何调试 vkernel
 
+> **译者注：** 下文“Gdb + vkernel 问题”一节中，原文把“stop”与“wait”两个状态都归于 vkernel，第一个 vkernel 应为 gdb；译文按语义写作 gdb。
+
 ## 简介
 
 本文介绍如何调试 vkernel。vkernel 架构允许我们在用户态运行 DragonFly 内核。这些虚拟内核可以被 panic 或以其他方式滥用，而不会影响宿主操作系统。
@@ -158,7 +160,7 @@ gdb 停止 vkernel 执行，gdb 缓冲区弹出消息：
     83          __asm ("movl %%fs:globaldata,%0" : "=r" (gd) : "m"(__mycpu__dummy));
     (gdb) 
 
-此时内核尚未 panic，因为我们在 sys_ktrace() 内部。用 gdb 的 `step` 与 `next` 命令浏览源代码。它们相同，只是 `step` 会跟进函数调用。当我们遇到这个调用：
+此时内核尚未 panic，因为我们在 sys_ktrace() 内部。用 gdb 的 `step` 与 `next` 命令浏览源代码。它们相同，只是 `step` 会步入函数调用。当我们遇到这个调用：
 
     276                     allproc_scan(ktrace_clear_callback, &info);
 

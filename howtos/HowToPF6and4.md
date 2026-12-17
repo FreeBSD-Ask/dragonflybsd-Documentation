@@ -55,7 +55,7 @@
 
     scrub in
 
-    #电话通话每向 10 kB/s
+    #电话通话每个方向占用 10 kB/s
     #出站带宽为 123 kB/s
     altq on $int_if cbq bandwidth 984Kb queue { voip,dnsq,rest }
     queue voip bandwidth 84Kb priority 3
@@ -76,8 +76,8 @@
 
     block in on $ext_if6
     pass out on $ext_if6 keep state
-    # 在 $ext_if 上阻止入站
-    # 允许 $ext_if 出站并保持状态
+    #block in on $ext_if
+    #pass out on $ext_if keep state
 
     pass quick on { lo $int_if  $int_if6 } keep state
     antispoof for { lo $int_if $int_if6 $ext_if $ext_if6 }

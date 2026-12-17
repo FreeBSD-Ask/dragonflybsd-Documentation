@@ -77,7 +77,7 @@
 - inv ctxsw rusage
 
   - 见 IRC 日志
-  - 有些计费不正确，不记得细节了 ![:)](../assets/smileys/smile.png)
+  - 有些统计不正确，不记得细节了 ![:)](../assets/smileys/smile.png)
 
 - 更新 unionfs
 

@@ -1,5 +1,7 @@
 # Jails
 
+> **译者注：** 原文把 `chroot(8)`（命令）称为 DragonFly 的“系统调用”；`chroot(8)` 实际是管理命令，`chroot(2)` 才是系统调用。译文照原文保留。
+
 ***由 Matteo Riondato 撰写；Dario Banno 为 DragonFly 更新。***
 
 ## 概要

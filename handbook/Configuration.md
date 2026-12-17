@@ -2,7 +2,7 @@
 
 ***最初由 Chern Lee 编写；基于 Mike Smith 的教程，以及 Matt Dillon 编写的 [tuning(7)](https://leaf.dragonflybsd.org/cgi/web-man?command=tuning&section=7)。***
 
-> **译者注：** 原文在网卡示例中把 `em1` 误写为 `dc1`，并把 `kern.maxfiles` 误写为 `kern.maxfile`；译文保留原文写法，正确值分别见上下文。
+> **译者注：** 原文在网卡示例中把 `em1` 误写为 `dc1`，在虚拟主机示例中把 `10.1.1.1` 误写为 `10.0.1.1`，并把 `kern.maxfiles` 误写为 `kern.maxfile`；译文保留原文写法，正确值分别见上下文。
 
 ## 概要
 

@@ -1,5 +1,7 @@
 # 如何使用 LiveCD 构建内核
 
+> **译者注：** 原文两处 `KERNCONFDIR#/root` 按 make 语法应为 `KERNCONFDIR=/root`，译文保留原文命令。
+
 本文介绍在安装后、首次重启前构建内核的方法。这是按项目负责人 Matthew Dillon 的要求进行的。
 
 我使用了一台双 PIII-450MHz 机器，构建了编译进 pf、vlan 与 ALTQ 功能的 SMP 内核。我使用了当时最新的 PREVIEW ISO（20061228）。不需要额外工具。我进行了全新安装。前提条件：你必须知道如何创建自定义内核配置并构建内核。

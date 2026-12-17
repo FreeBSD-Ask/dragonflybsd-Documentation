@@ -56,7 +56,7 @@
 
      device  sio0  at  isa?  port  IO_COM1  flags  0x90  irq  4
 
-在 VirtualBox 中，把串行端口 1（COM1）启用为主机管道，例如 /tmp/dfly。然后用 socat 或类似工具充当代理，连接 Unix 套接字 /tmp/dfly 与 gdb 可以访问的 pty 设备。
+在 VirtualBox 中，把串行端口 1（COM1）启用为主机管道，例如 /tmp/dfly。然后用 socat 或类似工具充当代理，连接 Unix 套接字 /tmp/dfly 与 gdb 可以访问的 pty 设备或类似设备。
 
 完成所有这些后，要在启动时立即启用调试，请跳到引导加载器命令行并输入
 

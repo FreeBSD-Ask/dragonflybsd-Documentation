@@ -95,8 +95,8 @@
     - **cp xorg.conf.new /etc/X11/xorg.conf**
 
     - **vi /etc/X11/xorg.conf**：
-      - 在 *Section "Device"* 中，请选择 *modesetting* 驱动而不是 *intel*。旧 intel 驱动只有在禁用硬件加速后才工作，而且非常慢。注意禁用 *intel* 驱动会阻止启动时加载 i915 模块，因此必须如上所述在 */etc/rc.conf* 中加载它。
-      - 在 *"Input Device"* 段中，为键盘选择 *libinput* 驱动而不是 *kbd*。笔记本键盘工作需要此项。
+      - 在 *Section “Device”* 中，请选择 *modesetting* 驱动而不是 *intel*。旧 intel 驱动只有在禁用硬件加速后才工作，而且非常慢。注意禁用 *intel* 驱动会阻止启动时加载 i915 模块，因此必须如上所述在 */etc/rc.conf* 中加载它。
+      - 在 *“Input Device”* 段中，为键盘选择 *libinput* 驱动而不是 *kbd*。笔记本键盘工作需要此项。
 
     - **vi /etc/sysctl.conf**
 
@@ -191,7 +191,7 @@
 
 - [Satellite M50-101](https://www.dragonflybsd.org/docs/user/satellite_m50-101)
 
-- Satellite L500D-11Q（欧洲）——网卡与 re0 工作，无线不工作，iPhone 网络共享与 ipheth 工作良好。Lumina 桌面运行良好且可定制。Xcfe 运行良好，屏幕亮度可通过 Xterm 中的 xbrightness 调节。有趣的是，acpi_toshiba 不工作。其他一切完美。
+- Satellite L500D-11Q（欧洲）——网卡（re0）工作，无线不工作，iPhone 网络共享与 ipheth 工作良好。Lumina 桌面运行良好且可定制。Xcfe 运行良好，屏幕亮度可通过 Xterm 中的 xbrightness 调节。有趣的是，acpi_toshiba 不工作。其他一切完美。
 
 ## Clevo
 

@@ -1,5 +1,7 @@
 # 安装 DragonFly BSD
 
+> **译者注：** 原文“给 Linux 切片打标签”的命令漏写了设备参数 `nvme0`，执行时应为 `gpt label -i 3 -l "Linux" nvme0`。
+
 本文档介绍 DragonFly BSD 的安装。此过程使用可启动的 DragonFly CD 或 USB 磁盘镜像，通常称为“Live CD”或“USB 磁盘镜像”。这些镜像可从任一当前镜像站点获取；各镜像站点通过多种协议分发镜像。
 
 建议使用 USB 安装 DragonFly，因为 USB 更快、更灵活。

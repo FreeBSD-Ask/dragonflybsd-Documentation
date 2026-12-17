@@ -106,3 +106,22 @@
 - 更新 `yi-zhe-shuo-ming.md` 术语表：GSoC 与全称均译“谷歌编程之夏”。
 - `README.md` 删除“致谢”一节。
 - `sync-dfly-docs check`：0 问题。
+
+## 2026-12-18
+
+### 逐句双语深度校对
+
+- 按 `.work/baseline/` 的 107 页英文基线，分 10 组逐段逐句核对全部中文页；只修正错误，不做风格润色。
+- 共修正约 90 处，涉及 49 个文件；`sync-dfly-docs check` 与 CI 同版本 markdownlint 均为 0 问题。
+- 主要修正类型：漏译与截断、修饰关系与指代错误、增译、数量与版本号失真、术语不一致、逻辑关系反转、代码块内容被误译。
+- 典型修正：
+  - `developer/DragonFly_BSD_License.md`：`ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE` 由“与源自本软件的使用或其他交易有关”改正为“因使用本软件而以任何方式产生”，删除原文没有的“其他交易”，两段 BSD 许可同步修正。
+  - `handbook/index.md`：实测 `https://www.dragonflybsd.org/handbook/mta/` 返回 200，`docs/handbook/mta` 返回 404，恢复第 11 项链接并更正译者注。
+  - `developer/AMD64GSoC.md`：补回 `with human intelligence` 与 `escape to prompt`（按 Esc 转到提示符）。
+  - `developer/NetMP.md`：补回 `except Jonathan Stuart` 的例外关系。
+  - `developer/Code_Bounties.md`：修正付款时限“不少于 72 小时内”的自相矛盾表述。
+  - `handbook/UnixBasics.md`、`handbook/ConfigureKernel.md`、`handbook/introduction.md`、`handbook/vkernel.md` 等：修正主语、数量级、注释状态与漏译。
+  - `howtos/HowToPF6and4.md`、`howtos/howto_reinstall_hammer.md`：恢复被译成中文说明的注释掉的 pf 规则与 fdisk 原始提示语。
+  - `howtos/nvmm.md`：恢复上游笔误链接 `test/nvmm/deomo`，并加译者注说明正确路径。
+- 对源文自身错误按既定规则保留原文并加注：IPsec 入站“加密它”、`chroot(8)` 被称作系统调用、`gpt label` 漏设备参数、`EDITOR` 路径与 8 EB 换算、Mesa 驱动名、`cu115200` 速率、EAP-TTLS 首句等。
+- `README.md` 将“逐句双语深度校对”标记为完成。

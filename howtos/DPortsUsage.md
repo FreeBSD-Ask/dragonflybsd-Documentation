@@ -2,7 +2,7 @@
 
 DPorts 是 DragonFly 自有的第三方软件构建系统。它基于 FreeBSD 的 Ports 集合。Ports 与 DPorts 之间的差异被有意保持在最低限度：这既让两个操作系统的共同用户保持熟悉感，也便于利用 FreeBSD 贡献者在 Ports 上投入的大量工作。DPorts 可以并且确实包含 DragonFly 独有的 Port，因此它是一个真正原生的系统。
 
-名为“pkg”的 **pkg(8)** 工具是一个现代的二进制软件包管理器。它最初为 FreeBSD 开发，但 PC-BSD 率先将其用于生产环境，DragonFly 随后跟进。FreeBSD 此后移除了旧工具，因此 **pkg(8)** 也成为 FreeBSD 唯一使用的包管理器。
+名为“pkg”的 **pkg(8)** 工具是一个现代且快速的二进制软件包管理器。它最初为 FreeBSD 开发，但 PC-BSD 率先将其用于生产环境，DragonFly 随后跟进。FreeBSD 此后移除了旧工具，因此 **pkg(8)** 也成为 FreeBSD 唯一使用的包管理器。
 
 **pkg(8)** 不能替代 `ports-mgmt/portmaster` 与 `ports-mgmt/portupgrade` 这类 Port 管理工具。`ports-mgmt/portmaster` 与 `ports-mgmt/portupgrade` 既能从二进制软件包安装第三方软件，也能从 DPorts 安装；而 **pkg(8)** 只能安装二进制软件包。另一方面，很多人只用 **pkg(8)**，从不安装可选的 portupgrade 或 portmaster 工具。
 
@@ -24,7 +24,7 @@ DragonFly 的每日快照与发行版（从 3.4 开始）已预装 **pkg(8)**。
 
 对于全新安装，`/usr/local/etc/pkg/repos/df-latest.conf.sample` 会被复制为 `/usr/local/etc/pkg/repos/df-latest.conf`，使 **pkg(8)** 开箱即用。以 `.sample` 扩展名结尾的文件会被忽略；**pkg(8)** 只读取以 `.conf` 结尾的文件，也就是它找到的所有这类文件。
 
-默认使用位于加利福尼亚的 **Avalon**，它同时也是主仓库。Avalon 会最先获得新软件包，并且这些软件包会作为一个集合一起更新。其他仓库是镜像，视用户所在位置可能快得多，但在两次集合更新之间，镜像会混合新旧软件包。
+默认使用位于加利福尼亚的 **Avalon**，它同时也是主存储库。Avalon 会最先获得新软件包，并且这些软件包会作为一个集合一起更新。其他存储库是镜像，视用户所在位置可能快得多，但在两次集合更新之间，镜像会混合新旧软件包。
 
 最简单的情况是直接使用 **AUTO** 存储库（另见[镜像](https://www.dragonflybsd.org/mirrors/)页面）：
 
@@ -39,7 +39,7 @@ DragonFly 的每日快照与发行版（从 3.4 开始）已预装 **pkg(8)**。
         enabled         : no
     }
 
-（默认的 **Avalon** 仓库可以选择禁用。）
+（默认的 **Avalon** 存储库可以选择禁用。）
 
 提供的 `df-latest.conf` 可能并非最新。其中可能列出已失效的存储库，也可能存在未列为选项的活跃镜像。你可以按需编辑或新增存储库配置文件。
 
@@ -170,7 +170,7 @@ DragonFly 的每日快照与发行版（从 3.4 开始）已预装 **pkg(8)**。
 
 **pkg(8)** 还带一个 periodic(8) 脚本；如果在 periodic.conf(5) 中将 `daily_backup_pkgng_enable` 设为 `YES`，它每天会自动备份软件包数据库。若要阻止 `pkg_install` periodic 脚本同时备份软件包数据库，请在 periodic.conf(5) 中将 `daily_backup_pkgdb_enable` 设为 `NO`。
 
-要恢复此前的备份，可运行：
+要恢复此前软件包数据库备份的内容，可运行：
 
     # pkg backup -r </path/to/pkg.db>
 

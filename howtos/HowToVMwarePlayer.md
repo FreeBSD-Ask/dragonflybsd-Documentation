@@ -38,6 +38,6 @@ vmx 配置：
      guestOS = "other" 
      ide1:0.autodetect = "TRUE" 
 
-可以调整 `memsize` 来改变内存。默认情况下，VMware Player 会创建一个 VLAN 并进行 DHCP，因此运行 `dhclient` 即可。我没有尝试安装 X11，也不了解 VMware Player 的 Linux 版本。我试过 SCSI 磁盘镜像，但它们不能立即工作，于是放弃，改用 IDE 镜像。
+可以调整 `memsize` 来改变内存。默认情况下，VMware Player 会创建一个 VLAN 并进行 DHCP，因此运行 `dhclient` 即可。我没有尝试安装 X11，也还没试过 VMware Player 的 Linux 版本。我试过 SCSI 磁盘镜像，但它们不能立即工作，于是放弃，改用 IDE 镜像。
 
 如果你想做更花哨的事情，可能需要 VMware Workstation。

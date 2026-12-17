@@ -30,7 +30,7 @@
 
 10. [安装 DPorts 应用](../howtos/DPortsUsage.md)
 
-11. 切换邮件传输代理（原文缺失）
+11. [切换邮件传输代理](https://www.dragonflybsd.org/handbook/mta/)
 
 12. [连接无线网络](../newhandbook/WirelessNetwork.md)
 
@@ -48,4 +48,4 @@
 
 19. [安全地运行浏览器](RunSecureBrowser.md)
 
-> **译者注：** 原文第 11 项链接至 `docs/handbook/mta`，该页面在上游已不存在（HTTP 404），因此保留条目标题并标注“原文缺失”。
+> **译者注：** 原文第 11 项链接至 `handbook/mta`，即 `https://www.dragonflybsd.org/handbook/mta/`，该页面可正常访问；同步清单检查的 `docs/handbook/mta` 路径返回 HTTP 404，与原文链接不是同一地址。

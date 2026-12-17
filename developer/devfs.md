@@ -10,7 +10,7 @@ DragonFly devfs 实现完全不基于 FreeBSD 的实现，只有在 open/close/r
 
 ### 主设备号
 
-DragonFly devfs 仍使用主设备号（虽然是由内核动态分配而不是由驱动指定），而 FreeBSD 已完全摆脱它们。
+DragonFly devfs 仍使用主设备号（虽然它们是动态分配的，而不是由驱动指定），而 FreeBSD 已完全摆脱它们。
 
 ### 克隆
 

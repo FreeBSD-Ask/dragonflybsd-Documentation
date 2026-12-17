@@ -130,7 +130,7 @@
 
     makeoptions     DEBUG=-g          #Build kernel with gdb(1) debug symbols
 
-DragonFly 的正常构建过程在构建内核时不包含调试信息，并在内核链接后剥离大多数符号，以节省安装位置的空间。如果你要在 DEVELOPMENT 分支测试内核，或为 DragonFly 内核开发自己的更改，可能希望取消注释此行；这会启用 `-g` 选项，传给 [gcc(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=gcc&section=1) 时，该选项会启用调试信息。
+DragonFly 的正常构建过程在构建内核时不包含调试信息，并在内核链接后剥离大多数符号，以节省安装位置的空间。如果你要在 DEVELOPMENT 分支测试内核，或为 DragonFly 内核开发自己的更改，可能希望保持此行不注释；这会启用 `-g` 选项，传给 [gcc(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=gcc&section=1) 时，该选项会启用调试信息。
 
     options          INET          #InterNETworking
 
