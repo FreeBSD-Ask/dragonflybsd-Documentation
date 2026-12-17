@@ -2,7 +2,7 @@
 
 ## 前言
 
-本文由一名 DragonFlyBSD 新手为其他新手编写，因此设置 ipw2200 wlan 适配器可能有更好的方法。它在 Asus V6800 笔记本上测试过，但希望适用于所有带 ipw2200 适配器的笔记本。目前（2006 年 4 月）WPA 加密不可用，我也没能让 wlan 适配器建立 WEP 连接，因此只有未受保护的 WiFi 连接，但这可能是我笔记本或路由器的问题。
+本文由一名 DragonFlyBSD 新手为其他新手编写，因此设置 ipw2200 wlan 适配器可能还有更好的方法。本文的步骤在 Asus V6800 笔记本上测试过，希望也适用于所有带 ipw2200 适配器的笔记本。目前（2006 年 4 月）WPA 加密不可用，我也没能让 wlan 适配器建立 WEP 连接，所以只能连未加密的 WiFi，但这可能是我的笔记本或路由器的问题。
 
 ## 前提
 
@@ -18,11 +18,11 @@
 
       # kldload if_iwi 
 
-如果没有错误消息，必要模块已加载。如果看到：
+如果没有错误消息，说明必要模块已加载。如果看到：
 
       kldload: can't load if_iwi: File exists
 
-也没问题，表示模块已为你加载。顺便说一句，可以用以下命令检查是否已加载：
+也没问题，这说明模块已经为你加载好了。顺便说一句，可以用以下命令检查它是否已加载：
 
       # kldstat | grep if_iwi
 
@@ -30,20 +30,20 @@
 
       6    1 0xc0759000 c2c8     if_iwi.ko
 
-如果没有该内核模块，必须构建新内核。必要信息见[构建自定义内核的说明](http://leaf.dragonflybsd.org/~justin/handbook/kernelconfig.htm)。
+如果没有该内核模块，必须构建新内核。所需信息见[构建自定义内核的说明](http://leaf.dragonflybsd.org/~justin/handbook/kernelconfig.htm)。
 
-之后可以通过 /boot/loader.conf 自动加载内核驱动。
+之后可以在 /boot/loader.conf 中设置内核驱动的自动加载。
 
 ## 获取固件
 
-如果已在机器上设置 pkgsrc 系统，可以这样安装：
+如果这台机器上已经装好 pkgsrc 系统，可以这样安装：
 
       # cd /usr/pkgsrc/sysutils/iwi-firmware
       # make install clean
 
-然后继续阅读下一节（“加载固件”）。
+然后继续读下一节（“加载固件”）。
 
-否则，可以[从这里下载](http://damien.bergamini.free.fr/iwifw/ipw2200-fw-2.3.tgz)（http://damien.bergamini.free.fr/iwifw/ipw2200-fw-2.3.tgz）并解压到新目录，例如 /usr/libdata/iwi_firmware：
+否则，可以[从这里下载](http://damien.bergamini.free.fr/iwifw/ipw2200-fw-2.3.tgz)（http://damien.bergamini.free.fr/iwifw/ipw2200-fw-2.3.tgz），解压到新目录，例如 /usr/libdata/iwi_firmware：
 
       # mkdir /tmp/firmware
       # cd /tmp/firmware
@@ -54,7 +54,7 @@
       # cd ..
       # rm -fd firmware
 
-不幸的是，必须重命名文件：
+遗憾的是，必须重命名这些文件：
 
       # cd /usr/libdata/if_iwi
       # mv ipw-2.3-ibss_ucode.fw iwi-ucode-ibss.fw
@@ -99,19 +99,19 @@
            rtsthreshold 2312 protmode CTS txpower 100
            wepmode OFF weptxkey 1
 
-我们获得 IP 地址 192.168.2.101，掩码 255.255.255.0（0xffffff00），并已“关联”到名为 “catalan” 的接入点。这里不使用 WEP（wepmode OFF）。
+我们拿到了 IP 地址 192.168.2.101，掩码 255.255.255.0（0xffffff00），并已“关联”到名为 “catalan” 的接入点。这里没有使用 WEP（wepmode OFF）。
 
 如开头所说，我未能连接到启用了 WEP 的路由器/AP，但按理说应该可行（tm）。我只能在启用 SSID 广播时建立连接，也许你会更幸运 ![;-)](../assets/smileys/smile4.png)
 
 ## DragonFlyBSD 主机接入点
 
-DragonFlyBSD 可以充当接入点（AP），从而无需购买硬件 AP 或运行 ad-hoc 网络。当 DragonFlyBSD 机器充当通往其他网络（例如互联网）的网关时，这尤其有用。
+DragonFlyBSD 可以充当接入点（AP），这样就不必购买硬件 AP，也不必运行 ad-hoc 网络。当 DragonFlyBSD 机器充当通往其他网络（例如互联网）的网关时，这一点尤其有用。
 
-在把 DragonFlyBSD 机器配置为 AP 之前，内核必须为无线卡配置适当的无线网络支持，还必须添加打算使用的安全协议支持。
+把 DragonFlyBSD 机器配置为 AP 之前，内核必须针对你的无线网卡配置好相应的无线网络支持，还要加上你打算使用的安全协议支持。
 
        # kldload /boot/kernel/wlan_xauth.ko   
 
-以添加 WPA 安全协议。
+这条命令会加载 WPA 安全协议。
 
 加载无线网络支持后，可以检查无线设备是否支持基于主机的接入点模式（也称为 hostap 模式）：
 
@@ -122,13 +122,13 @@ DragonFlyBSD 可以充当接入点（AP），从而无需购买硬件 AP 或运�
         SHPREAMBLE,MONITOR,MBSS,WPA1,WPA2,BURST,WME,WDS,BGSCAN,TXFRAG>
         cryptocaps=1f<WEP,TKIP,AES,AES_CCM,TKIPMIC>
 
-该输出显示网卡能力；HOSTAP 一词确认该无线卡可以充当接入点。还列出了各种受支持的密码：WEP、TKIP、AES 等；这些信息对于了解接入点可以设置哪些安全协议很重要。
+该输出显示网卡具备哪些能力；HOSTAP 一词说明这张无线卡可以充当接入点。输出里还列出了各种受支持的密码：WEP、TKIP、AES 等；要想知道接入点可以设置哪些安全协议，这些信息很重要。
 
-无线设备只能在创建网络伪设备时进入 hostap 模式，因此必须先销毁先前创建的设备：
+无线设备只有在创建网络伪设备时才能进入 hostap 模式，因此必须先销毁先前创建的设备：
 
        # ifconfig wlan0 destroy
 
-然后在设置其他参数之前，用正确选项重新生成：
+然后在设置其他参数之前，用正确的选项重新创建它：
 
        # ifconfig wlan0 create wlandev ath0 wlanmode hostap
        # ifconfig wlan0 inet 192.168.0.1 netmask 255.255.255.0 ssid dfbsdap mode 11g channel 1
@@ -145,12 +145,12 @@ DragonFlyBSD 可以充当接入点（AP），从而无需购买硬件 AP 或运�
          regdomain 100 indoor ecm authmode OPEN privacy OFF txpower 19
          scanvalid 60 protmode CTS wme burst dtimperiod 1 -dfs
 
-hostap 参数表示接口在基于主机的接入点模式下运行。
+hostap 参数表示该接口正以基于主机的接入点模式运行。
 
-现在需要配置 hostapd 并成为网关：
+接下来需要配置 hostapd，并让这台机器成为网关：
 
         # sysctl net.inet.ip.forwarding=1
 
-如果使用 PF，设置 NAT；[Book of PF](http://nostarch.com/pf2.htm) 的[示例](http://www.nostarch.com/download/PF04.pdf)解释了如何做。
+如果使用 pf，还要设置 NAT；[Book of PF](http://nostarch.com/pf2.htm) 的[示例](http://www.nostarch.com/download/PF04.pdf)说明了做法。
 
 再配上一个 dhclient 守护进程，就大功告成。

@@ -6,7 +6,7 @@
 
 ### DragonFly 是否已可用于生产环境？
 
-是的。目前 DragonFly 总体稳定且运行迅速。对于第三方软件，它使用 [DPorts](../howtos/DPortsUsage.md)，后者基于 [FreeBSD Ports 集合](http://www.freebsd.org/ports/index.html)，包含超过 24,000 个软件包。我们有一个活跃的社区，持续维护这些软件的正常运行。与任何开源项目一样，如果你发现问题，[报告问题](https://bugs.dragonflybsd.org/)会增加他人修复它的机会。
+是的。目前 DragonFly 总体稳定且运行迅速。第三方软件使用 [DPorts](../howtos/DPortsUsage.md)，它基于 [FreeBSD Ports 集合](http://www.freebsd.org/ports/index.html)，包含超过 24,000 个软件包。我们有一个活跃的社区，持续维护这些软件。与任何开源项目一样，如果你发现问题，[报告问题](https://bugs.dragonflybsd.org/)会增加他人修复它的机会。
 
 ### 下一个发行版可能有哪些目标？
 

@@ -8,17 +8,17 @@
 
 ### 目标
 
-在已运行的系统上，我想添加一个廉价的小型磁盘池，保存关键任务数据。容错比速度更重要。因此这里展示使用 natacontrol(8) 设置软件 RAID 有多容易。
+在已运行的系统上，我想添加一个廉价的小型磁盘池，保存关键任务数据。容错比速度更重要。因此这里展示如何用 natacontrol(8) 设置软件 RAID，其实很简单。
 
 ## 前置步骤
 
 ### 不要在 BIOS 中配置 SATA 适配器
 
-请确保适配器未配置（BIOS 之后、dfBSD 启动之前）为 RAID——只需把磁盘单独暴露给 DragonFly。我们将设置软件 RAID。
+请确保适配器在 BIOS 之后、dfBSD 启动之前没有被设为 RAID——只需把磁盘单独暴露给 DragonFly。我们将设置软件 RAID。
 
 ### 识别磁盘
 
-启动系统后，请检查将要使用的适配器是否被正确找到。
+启动系统后，请检查要使用的适配器是否被系统正确找到。
 
 dmesg 显示：
 
@@ -85,7 +85,7 @@ https://www.servethehome.com/raid-calculator/
 
 https://www.icc-usa.com/raid-calculator/
 
-由于我想要备份文件服务器，我选择容错性**非常高**的 RAID10 类方案。当然还有其他可能更好的方案，例如 RAID60 甚至 RAID50，但我们必须考虑 nata(4) 驱动提供什么，以及我只有 4 块磁盘。
+因为我想把它用作备份文件服务器，所以选择容错性**非常高**的 RAID10 类方案。当然还有其他可能更好的方案，例如 RAID60 甚至 RAID50，但我们必须考虑 nata(4) 驱动能提供什么，还要考虑我只有 4 块磁盘。
 
 查看 natacontrol(8) 手册页，我们看到软件 RAID 选项：
 
@@ -95,7 +95,7 @@ https://www.icc-usa.com/raid-calculator/
           tors.  The RAID will be created of the individual disks named
           disk0 ... diskN.
 
-由于我只有 4 块 1TB 磁盘，我认为如上所述 RAID0+1 是最佳方案。
+由于我只有 4 块 1TB 磁盘，我认为 RAID0+1（如上所述）是最佳方案。
 
 ## 创建阵列
 
@@ -104,7 +104,7 @@ https://www.icc-usa.com/raid-calculator/
     # natacontrol create RAID10 128 ad14 ad12 ad10 ad8
     > ar1 created
 
-有趣的是 RAID10 被接受，我认为它只是 RAID0+1 的同义词。128 是我使用的交错值——对于这种设置应该合理。如果空间不大，natacontrol 会自动把条带调整为较小的数值（例如 64KB）。
+有趣的是 natacontrol 居然接受了 RAID10，我认为它只是 RAID0+1 的同义词。128 是我使用的交错值，对这种设置来说应该合理。如果空间不大，natacontrol 会自动把条带调整为较小的数值（例如 64KB）。
 
 看看发生了什么，检查日志。
 
@@ -123,7 +123,7 @@ https://www.icc-usa.com/raid-calculator/
 
 ### 配置 RAID
 
-该设置允许你的磁盘与计算机上可能安装的其他操作系统正确配合，且不会混淆其他操作系统的 fdisk 工具。建议在新磁盘安装时使用此方法。
+该设置允许你的磁盘与计算机上可能安装的其他操作系统正确配合，也不会干扰其他操作系统的 fdisk 工具。建议在新磁盘安装时使用此方法。
 
 接下来是常规操作：
 

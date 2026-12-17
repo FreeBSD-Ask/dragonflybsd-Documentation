@@ -6,7 +6,7 @@
 
 ## 准备补丁
 
-如果你（作为非开发者）对 DragonFly 源代码做了一些更改，并希望它们被纳入主存储库，请把补丁发送到 `submit@lists.dragonflybsd.org`。为此，你需要把自己和所用电子邮件地址注册到 <http://bugs.dragonflybsd.org/> 缺陷/问题跟踪器；否则你的贡献会被静默丢弃。
+如果你（作为非开发者）对 DragonFly 源代码做了一些更改，并希望把它们纳入主存储库，请把补丁发送到 `submit@lists.dragonflybsd.org`。为此，你需要把自己和所用电子邮件地址注册到 <http://bugs.dragonflybsd.org/> 缺陷/问题跟踪器；否则跟踪器会静默丢弃你的贡献。
 
 Git 帮助你创建开发者易于处理的补丁。
 

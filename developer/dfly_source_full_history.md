@@ -19,7 +19,7 @@
 
 这把 DragonFly BSD 源代码历史向前延伸了约 5 万个来自 FreeBSD 的提交，直到 FreeBSD 源代码的起点。
 
-这里采用的方法是 [git-replace](https://git-scm.com/docs/git-replace)。DragonFly BSD 的[首个提交](https://gitweb.dragonflybsd.org/dragonfly.git/commit/984263bcb83ad82313113c6ac840d99124d8f90c)被来自 FreeBSD 源代码存储库的历史提交*替换*。实际上，首个提交并*没有*真正被修改，只是 Git 以不同方式解释它。DragonFly BSD 存储库中的所有提交保持完整，即哈希不变。可以把嫁接历史视为一个独立分支，并照常使用存储库。
+这里采用的方法是 [git-replace](https://git-scm.com/docs/git-replace)。DragonFly BSD 的[首个提交](https://gitweb.dragonflybsd.org/dragonfly.git/commit/984263bcb83ad82313113c6ac840d99124d8f90c)由来自 FreeBSD 源代码存储库的历史提交*替换*。实际上，首个提交并未真正改动，只是 Git 以不同方式解释它。DragonFly BSD 存储库中的所有提交保持完整，即哈希不变。可以把嫁接历史视为一个独立分支，并照常使用存储库。
 
 要使用嫁接历史，例如：
 

@@ -8,4 +8,4 @@
 | --- | --- | --- |
 | 在 FreeBSD Ports 中创建 opengrok-tools | OpenGrok 脚本已用 Python 重写，因此我以类似 Port 的方式创建了 devel/py-opengrok-tools，其依赖会在 Ports 内解析。链接：[Rev 491363](https://svnweb.freebsd.org/ports?view=revision&revision=491363) | 已完成 |
 | 把 FreeBSD Ports 中的 devel/opengrok 更新到最新 | 该 Port 应同时适用于 DragonFly BSD 与 FreeBSD | 进行中 |
-| 重写 Port 提取脚本 | 最初想法是编写一个多进程 Python 脚本，以更干净的方式并行提取多个 Port。当前的提取脚本太混乱。 | 待处理 |
+| 重写 Port 提取脚本 | 最初想法是编写一个多进程 Python 脚本，以更干净的方式并行提取多个 Port。当前提取脚本太混乱。 | 待处理 |

@@ -2,7 +2,7 @@
 
 ## 简介
 
-本页旨在展示如何在最新的 DragonFly 6.5-DEVELOPMENT 分支中使用 UHIDD，推荐提交 088552，但只需要 ec3f0bf；DragonFly 6.5+ 发行分支将默认支持。UHIDD 是一项系统服务，为内核驱动不直接支持的通用 USB HID 设备提供鼠标与键盘支持。
+本页介绍如何在最新的 DragonFly 6.5-DEVELOPMENT 分支中使用 UHIDD，推荐提交 088552，但只需 ec3f0bf 即可；DragonFly 6.5+ 发行分支将默认支持。UHIDD 是一项系统服务，为内核驱动不直接支持的通用 USB HID 设备提供鼠标与键盘支持。
 
 ## 安装
 
@@ -10,15 +10,15 @@
 
 代码位于：https://gitlab.com/YusufAbdulHalim/uhidd
 
-该 Port 比 FreeBSD 原版精简得多，并且与 FreeBSD 版本 1:1 工作。
+该 Port 比 FreeBSD 原版精简得多，并且与 FreeBSD 版 1:1 兼容。
 
-服务可以像这样常规启动（如果我没记错）：
+可以像下面这样常规启动服务（如果我没记错）：
 
 ` service uhidd start && service uhidd stop && service uhidd restart `
 
 或在终端中：uhidd -kmohs /dev/ugen\[ID\]
 
-请注意，如果要放入 rc，必须添加 `uhidd_flags` 等于你指定的标志，并把 `uhidd_enable` 设为 YES。
+请注意，如果要放入 rc，必须添加 `uhidd_flags`，令其值等于你指定的标志，再把 `uhidd_enable` 设为 YES。
 
 `-u` 选项可用于从 USB 设备移除所有输入内核设备，这会带来一个问题：仅使用 UHIDD 时 libinput/evdev 可能不可用！
 

@@ -93,7 +93,7 @@ estd 会根据当前 CPU 使用率自动设置处理器速度。要使用 estd�
             psk="myPreSharedKey"
     }
 
-如果一切正确，重启后应自动获得 WLAN 连接。
+如果一切正常，重启后应自动获得 WLAN 连接。
 
 if_iwi 的已知问题：
 

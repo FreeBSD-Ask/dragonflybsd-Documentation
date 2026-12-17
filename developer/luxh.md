@@ -106,6 +106,6 @@ avahi/services/afpd.service：
     </service>
     </service-group>
 
-然后在 Finder 中点击服务器，输入用户名与密码，再双击卷使其挂载。进入 Time Machine 并选择它。系统会要求输入密码。现在可以卸载该卷。Time Machine 会跟踪它，并在需要时挂载。记住，在 Finder 中，同一时间每个服务器只能用一个用户名登录。不过 Time Machine 可以有自己单独的用户，你只需在首次挂载卷时使用一次。
+然后在 Finder 中点击服务器，输入用户名与密码，再双击卷使其挂载。进入 Time Machine 并选择它。系统会要求输入密码。现在可以卸载该卷。Time Machine 会跟踪它，并在需要时挂载。记住，在 Finder 中，同一时间每个服务器只能用一个用户名登录。不过 Time Machine 可以有自己单独的用户，你只需在首次挂载卷时使用一次即可。
 
 目前 Time Machine 有时会抱怨卷上的 CNID 数据库混乱，并拒绝备份。不知怎么它会自我修复，之后又能工作。

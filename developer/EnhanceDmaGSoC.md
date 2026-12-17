@@ -48,12 +48,12 @@ dma 以 root 运行，现在把自己分成 3 个分支：
 
 3 个分支之间通过两对 socketpair 通信，每个新分支一对。为防止并发通信，每对用一个信号量同步。
 
-一旦所有入队邮件都已发送或退回，新进程会自行终止。这由另一个信号量发出信号：投递开始前递增，邮件成功发送或写入、或退信生成并投递后递减。
+一旦所有入队邮件都已发送或退回，新进程会自行终止。另一个信号量负责发出终止信号：投递开始前递增，邮件成功发送或写入、或退信生成并投递后递减。
 
 **更智能的 smarthost 投递**
 
-为实现新的 smarthost 投递，我使用新函数 deliver_smarthost。deliver 函数一次处理一个 qitem，而 deliver_smarthost 函数接收一个队列。该队列在 go_background 期间生成，是移除了本地收件人的主队列。该队列被传给 deliver_remote 函数，后者为每个 qitem 发送一个 “RCPT TO: xy@foo.bar”。
+为实现新的 smarthost 投递，我编写了新函数 deliver_smarthost。deliver 函数一次处理一个 qitem，而 deliver_smarthost 函数接收一个队列。该队列在 go_background 期间生成，是移除了本地收件人的主队列。deliver_remote 函数接收该队列，后者为每个 qitem 发送一个 “RCPT TO: xy@foo.bar”。
 
-根据返回状态码（接受、临时错误、永久错误），qitem 被复制到另外 3 个队列之一。deliver_smarthost 在完成 deliver_remote 函数后再次处理这 3 个队列。已发送的 qitem 被删除，临时失败的项会重试，永久失败的项会退信。
+根据返回状态码（接受、临时错误、永久错误），deliver_smarthost 会把 qitem 复制到另外 3 个队列之一，在完成 deliver_remote 函数后再次处理这 3 个队列。已发送的 qitem 会被删除，临时失败的项会重试，永久失败的项会退信。
 
-对于 cram-md5 认证，我修改了 read_remote() 函数，使其能返回收到的缓冲区。该缓冲区中包含一个 challenge，必须与用户名和密码一起使用，以创建适当的响应。
+对于 cram-md5 认证，我修改了 read_remote() 函数，让它能返回收到的缓冲区。该缓冲区中包含一个 challenge，必须与用户名和密码一起使用，以创建适当的响应。

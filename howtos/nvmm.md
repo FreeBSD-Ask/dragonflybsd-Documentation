@@ -4,7 +4,7 @@
 
 ## 简介
 
-NVMM 是一个 Type-2 虚拟机监控器与虚拟机监控器平台，提供硬件加速虚拟化支持。libnvmm(3) 中附带虚拟化 API，使现有模拟器（例如 QEMU）可以通过 NVMM 轻松创建与管理虚拟机。
+NVMM 是一个 Type-2 虚拟机监控器及其平台，提供硬件加速虚拟化支持。libnvmm(3) 附带虚拟化 API，现有模拟器（例如 QEMU）可以借此通过 NVMM 轻松创建与管理虚拟机。
 
 NVMM 最多支持 128 台虚拟机，每台最多 128 个 vCPU 与 127TB RAM。它同时适用于 x86 AMD CPU（SVM/AMD-V）与 x86 Intel CPU（VMX/VT-x）。
 
@@ -21,7 +21,7 @@ NVMM 为内核驱动与用户态模拟器提供所需基础设施。
 
 内核 NVMM 驱动以内核模块形式提供。它由通用、与机器无关的前端，以及若干与机器相关的后端（目前只有 x86 AMD SVM 与 x86 Intel VMX 后端）组成。初始化期间，NVMM 为系统选择合适的后端。前端处理所有非 CPU 特定内容：虚拟机、虚拟 CPU、来宾物理地址空间等。前端还为用户态模拟器提供 IOCTL 接口。
 
-在用户态模拟器方面，NVMM 不提供一个。换句话说，它不重新实现 QEMU、VirtualBox、Bhyve（FreeBSD）或 VMD（OpenBSD）。相反，它通过 libnvmm(3) 库提供虚拟化 API，可以毫不费力地为现有模拟器添加 NVMM 支持。该 API 设计得简单直接，并有完整文档。它与 Windows 上的 WHPX 和 macOS 上的 HVF 有些相似。其想法是为应用提供一种使用 NVMM 实现服务的简单方式，范围从小型沙箱系统到高级系统模拟器。
+在用户态模拟器方面，NVMM 不提供一个。换句话说，它不重新实现 QEMU、VirtualBox、Bhyve（FreeBSD）或 VMD（OpenBSD）。相反，它通过 libnvmm(3) 库提供虚拟化 API，可以毫不费力地为现有模拟器添加 NVMM 支持。该 API 设计得简单直接，并有完整文档。它与 Windows 上的 WHPX 和 macOS 上的 HVF 有些相似。其想法是让应用能以简单方式借助 NVMM 获得服务，适用范围从小型沙箱系统到高级系统模拟器。
 
 NVMM 独特设计概览：\
 [![NVMM 设计](../assets/howtos/nvmm/400x-NvmmDesign.png)](https://www.dragonflybsd.org/docs/docs/howtos/nvmm/NvmmDesign.png)\
@@ -160,7 +160,7 @@ NVMM 独特设计概览：\
         # sysctl net.link.tap.up_on_open=1
         # sysctl net.link.tap.user_open=1
 
-4.  使你本人可以打开 TAP 设备：
+4.  让你可以打开 TAP 设备：
 
         # chown $USER /dev/tap666
 
@@ -180,7 +180,7 @@ NVMM 独特设计概览：\
         guest# ifconfig vtnet0 inet 10.66.6.2/24 up
         guest# route add default 10.66.6.1
 
-    然后客户机可以与宿主通信，反之亦然。
+    然后客户机与宿主可以互相通信。
 
         guest# ping 10.66.6.1
         host$ ping 10.66.6.2
@@ -224,11 +224,11 @@ NVMM 独特设计概览：\
                 media: Ethernet 1000baseT <full-duplex>
                 status: active
 
-**警告**：该方法把 VM 暴露到 LAN，使其除宿主机外还可被所有其他 LAN 机器访问。这会使 VM 面临风险，也可能泄露 VM 中的敏感信息！！
+**警告**：该方法把 VM 暴露到 LAN，这样除宿主机外，所有其他 LAN 机器都能访问它。这会使 VM 面临风险，也可能泄露 VM 中的敏感信息！！
 
 #### NAT
 
-另一种允许 VM 访问互联网的方法是在宿主侧配置 NAT。该方法不会把 VM 暴露到宿主机之外，因此被认为更安全。
+另一种允许 VM 访问互联网的方法是在宿主侧配置 NAT。该方法不会把 VM 暴露到宿主机之外，因此更安全。
 
 1.  启用 IP 转发：
 

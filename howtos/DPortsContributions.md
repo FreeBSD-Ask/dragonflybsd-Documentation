@@ -51,11 +51,11 @@
 
 #### 测试 DeltaPorts PR
 
-有时人们会发现某个已构建的 Port 行为异常，于是在 GitHub 上提交 PR 来修复。你可以查看该 PR 在做什么，尝试复现最初的问题，并在 PR 中评论它是否按预期工作。
+有时人们会发现某个已构建的 Port 行为异常，于是在 GitHub 上提交 PR 来修复。你可以查看该 PR 想做什么，尝试复现最初的问题，并在 PR 中评论它是否按预期工作。
 
 #### 检查开放的 PR
 
-有时 PR 可能提交不当、发错存储库，或在我们遵循 FreeBSD Ports 节奏时试图更新某个 Port 的版本等。因此，检查哪些 PR 处于开放状态并加以筛选，对 DPorts 维护者很有帮助。
+有时 PR 可能提交不当、发错存储库，或试图在跟随 FreeBSD Ports 节奏时更新某个 Port 的版本等。因此，检查哪些 PR 处于开放状态并加以筛选，对 DPorts 维护者很有帮助。
 
 ### 自行修复 DPorts 构建失败
 
@@ -63,11 +63,11 @@
 
 #### 找出在下一个工作分支中无法正常构建的 Port
 
-你可以在 [ironman](https://ironman.dragonflybsd.org/dports/logs/Report) 上查看当前 DPorts staged 分支构建的进度，并查找 “failed” 或 “skipped”。“ignored” 的 Port 要么完全不适用于我们（例如我们不支持的架构），要么因为需要大量移植而无人抽时间处理。
+你可以在 [ironman](https://ironman.dragonflybsd.org/dports/logs/Report) 上查看当前 DPorts staged 分支的构建进度，并查找 “failed” 或 “skipped”。“ignored” 的 Port 要么完全不适用于我们（例如我们不支持的架构），要么因为需要大量移植而无人处理。
 
 #### 找出在当前已发行分支中无法正常构建的 Port
 
-你可以查看 [thor](https://thor.dragonflybsd.org/dports/)（基于最新 master 构建）与 [loki](https://loki.dragonflybsd.org/dports/)（基于我们最新的发行版本构建），并查找 “failed” 或 “skipped”。“ignored” 的 Port 要么完全不适用于我们（例如我们不支持的架构），要么因为需要大量移植而无人抽时间处理。
+你可以查看 [thor](https://thor.dragonflybsd.org/dports/)（基于最新 master 构建）与 [loki](https://loki.dragonflybsd.org/dports/)（基于我们最新的发行版本构建），并查找 “failed” 或 “skipped”。“ignored” 的 Port 要么完全不适用于我们（例如我们不支持的架构），要么因为需要大量移植而无人处理。
 
 ##### 设置环境
 
@@ -156,7 +156,7 @@
 
 确保 `FPORTS` 处于当前同步的提交。查看此文档中的时间戳与 commitid：<https://github.com/DragonFlyBSD/DeltaPorts/blob/master/docs/synclog.json>
 
-本指南将选取 `www/node12`，它当前显示有 7 个跳过。所有操作都在 chroot 内进行。如果你有足够的内存与交换空间，可以在 chroot 内把 tmpfs 挂载到 `/usr/obj`。
+本指南选取 `www/node12`，它当前显示有 7 个跳过。所有操作都在 chroot 内进行。如果你有足够的内存与交换空间，可以在 chroot 内把 tmpfs 挂载到 `/usr/obj`。
 
     # chroot $BASEDIR tcsh
     # mount_tmpfs tmpfs /usr/obj
@@ -195,7 +195,7 @@
     sting-chroot# find . -iname "*.rej"
     ./deps/uv/src/unix/udp.c.rej
 
-修复补丁并重新生成。在本例中，将其移动到 `dragonfly` 目录，覆盖先前应用失败的补丁：
+修复补丁并重新生成。在本例中，将其移动到 `dragonfly` 目录，覆盖之前应用失败的补丁：
 
     # $EDITOR deps/uv/src/unix/udp.c
     # genpatch deps/uv/src/unix/udp.c

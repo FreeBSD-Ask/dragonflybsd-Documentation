@@ -4,7 +4,7 @@
 
 ### 关于
 
-本 HOWTO 帮助你设置 dma，以便通过 Gmail 账户发送邮件。如果你不想运行——尤其是配置——sendmail、postfix 或其他大型 MTA，它会很有用。因此它非常适合家庭使用。
+本 HOWTO 帮助你设置 dma，以便通过 Gmail 账户发送邮件。如果你不想运行——尤其是配置——sendmail、postfix 或其他大型 MTA，它会对你很有用。因此它非常适合家庭使用。
 
 通过 Gmail 发送邮件可降低邮件落入垃圾邮件箱的风险。
 
@@ -12,7 +12,7 @@
 
 DragonFly Mail Agent（dma）是一个小型邮件传输代理（MTA），为家庭与办公使用设计。在 DragonFly 系统上，你为什么还要用别的？
 
-[Mutt](http://www.mutt.org) 是一个小巧但非常强大的、面向 Unix 操作系统的文本邮件客户端。到目前为止我还没找到更好的。
+[Mutt](http://www.mutt.org) 是一个小巧但非常强大的、面向 Unix 的文本邮件客户端。到目前为止我还没找到更好的。
 
 ### 安装
 

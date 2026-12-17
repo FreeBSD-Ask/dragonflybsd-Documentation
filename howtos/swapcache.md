@@ -1,22 +1,24 @@
 # swapcache
 
-本页由我设置 SSD 作为 swapcache 的笔记整理而成。我使用的是 Intel 40 GB X25-V SATA II MLC。
+本页由我自己设置 SSD 作为 swapcache 的笔记整理而成。我使用的是 Intel 40 GB X25-V SATA II MLC。
 
 ## 为新驱动器格式化
 
-安装驱动器后，应能从 dmesg 中找到它。对于 Intel，只需 grep INTEL：
+安装驱动器后，应能从 dmesg 中找到它。如果是 Intel，只需 grep INTEL：
 
     # dmesg | grep  INTEL
     ad6: 38166MB <INTEL SSDSA2M040G2GC 2CV102HB> at ata3-master SATA150
 
-所以新驱动器是 ad6。现在设置驱动器 **如果选错设备，你可能会/将会毁掉该磁盘上的所有数据。**
+所以新驱动器是 ad6。现在设置驱动器。
+
+> **警告：** 如果选错设备，你可能会、甚至一定会毁掉该磁盘上的所有数据。
 
     # dd if=/dev/zero of=/dev/ad6 bs=1k count=1
     # fdisk -BI ad6
     # disklabel64 -B -w -r ad6s1 auto
     # disklabel64 -e ad6s1
 
-现在应进入编辑器并看到 disklabel 数据。向下箭头移到屏幕底部。应看到一些示例标签：
+现在应进入编辑器并看到 disklabel 数据。按向下箭头键把光标移到屏幕底部。应看到一些示例标签：
 
     # EXAMPLE
     #a:          4g          0    4.2BSD

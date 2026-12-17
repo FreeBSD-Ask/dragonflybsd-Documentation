@@ -1,10 +1,10 @@
 # 如何使用 Git 镜像 DragonFly
 
-本指南概述运行 DragonFlyBSD git 镜像的基础知识。你应对 git 有一定熟悉。
+本指南概述运行 DragonFlyBSD git 镜像的基础知识。你应对 git 有一定了解。
 
 ## 选择目录
 
-我倾向于选择 `/srv/git`，其他常见位置包括 `/usr/local/git`、`/home/git` 或 `/var/lib/git`。位置不重要，找一个符合你偏好或操作系统建议的地方，但确保有若干 GB 空闲空间（截至 2009 年）。最好使用顶层 `git` 文件夹，这样可以在层级中镜像多个 DragonFly 子项目。这是运行 `update-repo` shell 脚本的前提（稍后详述）。
+我倾向于选择 `/srv/git`，其他常见位置包括 `/usr/local/git`、`/home/git` 或 `/var/lib/git`。位置不重要，找一个符合你偏好或操作系统建议的地方，但确保有若干 GB 空闲空间（截至 2009 年）。最好使用顶层 `git` 文件夹，这样可以在层级中镜像多个 DragonFly 子项目。这是运行 `update-repo` 脚本的前提（稍后详述）。
 
 这是我的配置：
 
@@ -15,24 +15,24 @@
         run
         supervise
 
-如你所见，`df-webtool` 没有 “.git” 扩展名，这是因为 update-repo 脚本镜像 `/srv/git/*.git`，而我不想镜像 `df-webtool`，因为它没有 origin。`run` 与 `supervise` 文件是由 `daemon-tools` 创建的特殊文件。Daemon-tools（以及许多类似工具）保持 git-daemon 运行，对运行 git 镜像并非必需。
+如你所见，`df-webtool` 没有 “.git” 扩展名，这是因为 update-repo 脚本镜像 `/srv/git/*.git`，而我不想镜像 `df-webtool`，因为它没有 origin。`run` 与 `supervise` 文件是由 `daemon-tools` 创建的特殊文件。Daemon-tools（以及许多类似工具）能让 git-daemon 保持运行，但对运行 git 镜像并非必需。
 
 ## 克隆 DragonFly 源代码
 
-创建运行 git 镜像的 git 用户后（我使用 `gitlog`，它随 Debian 下的 git 包提供），以该用户登录并执行检出。要查找合适的克隆源 git 服务器（`$MASTER_GIT_SERVER`），请查看[镜像列表](https://www.dragonflybsd.org/mirrors/)。该系统应是系统用户，不需要主目录或有效 shell。
+创建运行 git 镜像的 git 用户后（我使用 `gitlog`，它随 Debian 下的 git 包提供），以该用户登录并执行检出。要查找合适的克隆源 git 服务器（`$MASTER_GIT_SERVER`），请查看[镜像列表](https://www.dragonflybsd.org/mirrors/)。该账户应是系统用户，不需要主目录或有效 shell。
 
 **注意：** 必须使用支持 `clone --mirror` 的 git 版本。
 
     # REPODIR=/srv/git
     # cd $REPODIR && git clone --mirror $MASTER_GIT_SERVER
 
-确保以 git 用户执行。
+确保以 git 用户身份执行。
 
 ## 设置 update-repo 脚本
 
     # cd $REPODIR && git clone git://leaf.dragonflybsd.org/~corecode/update-repo.git
 
-你可能想使用 root 或其他用户，这样 git 用户就没有权限修改 update-repo 脚本。
+你可能想用 root 或其他用户运行，这样 git 用户就没有权限修改 update-repo 脚本。
 
 以运行 git daemon 的用户运行：
 

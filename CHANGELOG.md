@@ -74,3 +74,13 @@
 - 新增 `.github/workflows/md-padding.yml`：使用 `huacnlee/autocorrect-action`（固定 SHA）与 `md-padding@1.10.0` 双重检查 CJK 空格与 Markdown 格式。
 - 不新增外链检查工作流；站内链接与图片继续由 `sync-dfly-docs check` 校验，外部链接保持上游原样。
 - 更新 `AGENTS.md`：非代码清单转 GFM 列表；源文错误保留原文并加注。
+
+## 2026-12-17
+
+### 全项目现代汉语复核
+
+- 按“现代汉语标准 + 去欧化”对全部 107 页逐段通读复核，分 10 组并行推进，进度记录在 `.work/eurostyle/progress.tsv`（已全部 done）。
+- 修订范围：无施事“被”字句与被动堆叠、“对于……”式状语、“进行+名词”、“通过……来/以……”、“使得……能够”、长定语套叠、名词化滥用、“性/化/度”堆砌、语序生硬与超长句拆分；术语、事实、警告与限制条件保持不变。
+- 共修改 66 个文件；`sync-dfly-docs check` 与 CI 同版本 markdownlint（115 文件）均为 0 问题。
+- 复核中修复 3 处越界改动：`developer/GoogleSoCStudent.md` 多余空行（回退）、`howtos/swapcache.md` 警告改回规范提示块、`user/DragonFlyOnLaptops.md` 与 `developer/GEMdrmKMS.md` 回正偏离原意的措辞。
+- `handbook/Users.md` 按英文源恢复 `adduser`、`rmuser`、`chpass`、`passwd`、`pw` 示例块中的逐行空行，保持代码块输出原样。

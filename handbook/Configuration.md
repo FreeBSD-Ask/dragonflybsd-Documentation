@@ -6,7 +6,7 @@
 
 ## 概要
 
-DragonFly 较重要的方面之一是系统配置。正确的系统配置有助于避免麻烦，并确保系统在负载条件下平稳运行。本章将解释 DragonFly 配置过程的许多内容，包括一些可用于调优 DragonFly 系统的参数。
+DragonFly 较重要的方面之一是系统配置。正确的配置有助于避免麻烦，并确保系统在负载条件下平稳运行。本章将介绍 DragonFly 配置的许多内容，包括一些可用于调优 DragonFly 系统的参数。
 
 阅读本章后，你将了解：
 
@@ -30,13 +30,13 @@ DragonFly 较重要的方面之一是系统配置。正确的系统配置有助�
 
 #### 基本分区
 
-通常，DragonFly 系统相关的所有分区都用 [disklabel(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=disklabel&section=8) 配置。过去，/var 与 /usr 等主要子系统目录会放在各自分区中；但现代几乎一切都放在根文件系统上。
+通常，DragonFly 系统相关的所有分区都用 [disklabel(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=disklabel&section=8) 来配置。过去，/var 与 /usr 等主要子系统目录会放在各自分区中；但现代几乎一切都放在根文件系统上。
 
 按惯例，分区配置如下：a：启动，b：交换，d：根；无论驱动器是用 [fdisk(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=fdisk&section=8) 还是 [gpt(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=gpt&section=8) 格式化，disklabel 都放在驱动器的切片 1 中。对于传统引导，驱动器用 [fdisk(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=fdisk&section=8) 格式化；对于 UEFI 引导，驱动器用 [gpt(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=gpt&section=8) 格式化，切片 0 包含 msdos GPT 文件系统。驱动器的初始格式化大多可以自动化，直到安装 disklabel 为止，参见相应手册页。
 
 有时把希望备份的数据与不希望备份的数据分开很有用。按 DragonFly 的惯例，不希望备份的数据放在 e: build，挂载在 `/build`，其子目录 `var.crash`、`usr.obj`、`var.tmp`、`tmp` 等通过 `/etc/fstab` 以 nullfs 空挂载到常规位置 `/var/crash`、`/usr/obj`、`/var/tmp` 与 `/tmp`。记住，`/var/tmp` 与 `/tmp` 必须 chmod 设置粘滞位，即 1777。
 
-同样按惯例，拥有 `/tmp` 与 `/var/tmp` 的常规方式是在 `/etc/fstab` 中把它们指定为 TMPFS 文件系统，而不是驱动器上的目录。至少 `/tmp` 如此。`/var/tmp` 理应稍微持久，但并非必须。
+按惯例，拥有 `/tmp` 与 `/var/tmp` 的常规做法是在 `/etc/fstab` 中把它们指定为 TMPFS 文件系统，而不是驱动器上的目录。至少 `/tmp` 如此。`/var/tmp` 理应稍微持久，但并非必须。
 
 选择分区大小时，请牢记空间需求。一个分区空间耗尽而另一个几乎未使用会很麻烦。我们建议以下大小：
 
@@ -66,7 +66,7 @@ DragonFly 可以支持大量交换空间，数百 GB 甚至更多（如果需要
 
 ## 核心配置
 
-系统配置信息的主要位置是 `/etc/rc.conf`。该文件包含广泛的配置信息，主要用于系统启动时配置系统。其名称直接表明了这一点；它是 `rc*` 文件的配置信息。
+系统配置信息的主要位置是 `/etc/rc.conf`。该文件包含大量配置信息，主要用于在系统启动时配置系统。其名称直接表明了这一点：它是 `rc*` 文件的配置信息。
 
 管理员应在 `rc.conf` 文件中添加条目，以覆盖 `/etc/defaults/rc.conf` 中的默认设置。不应把默认文件逐字复制到 `/etc`——它包含默认值，而不是示例。所有系统特定更改都应在 `rc.conf` 文件本身中进行。
 
@@ -114,7 +114,7 @@ DragonFly 可以支持大量交换空间，数百 GB 甚至更多（如果需要
 
 一台系统承载多项服务很常见。这些服务可以以几种不同方式启动，各有优点。
 
-从 Port 或软件包集合安装的软件通常会在 `/usr/local/etc/rc.d` 放置脚本，系统启动时以 `start` 参数调用，系统关闭时以 `stop` 参数调用。这是启动以 `root` 运行或期望以 `root` 启动的系统级服务的推荐方式。这些脚本在安装软件包时注册，并在移除软件包时移除。RC 系统会自动搜索该目录，你可以像启用系统服务一样，从 `/etc/rc.conf` 在启动时启用已安装的软件包。
+从 Port 或软件包集合安装的软件通常会在 `/usr/local/etc/rc.d` 放置脚本，系统启动时以 `start` 参数调用，系统关闭时以 `stop` 参数调用。对于以 `root` 运行或期望以 `root` 启动的系统级服务，这是推荐的启动方式。这些脚本在安装软件包时注册，并在移除软件包时移除。RC 系统会自动搜索该目录，你可以像启用系统服务一样，从 `/etc/rc.conf` 在启动时启用已安装的软件包。
 
 `/usr/local/etc/rc.d` 中的通用启动脚本类似：
 
@@ -152,13 +152,13 @@ DragonFly 可以支持大量交换空间，数百 GB 甚至更多（如果需要
 
 **由 Tom Rhodes 贡献。**
 
-DragonFly 中最有用的工具之一是 [cron(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=cron&section=8)。`cron` 工具在后台运行，不断检查 `/etc/crontab` 文件。`cron` 工具还会检查 `/var/cron/tabs` 目录，寻找新的 `crontab` 文件。这些 `crontab` 文件存储 `cron` 应在特定时间执行的特定功能信息。
+DragonFly 中最有用的工具之一是 [cron(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=cron&section=8)。`cron` 工具在后台运行，不断检查 `/etc/crontab` 文件。`cron` 工具还会检查 `/var/cron/tabs` 目录，寻找新的 `crontab` 文件。这些 `crontab` 文件记录 `cron` 应在特定时间执行哪些任务的信息。
 
 `cron` 工具使用两种不同类型的配置文件：系统 crontab 与用户 crontab。两种格式的唯一区别是第六个字段。在系统 crontab 中，第六个字段是命令运行所属用户的名称。这使系统 crontab 能以任何用户身份运行命令。在用户 crontab 中，第六个字段是要运行的命令，所有命令都以创建 crontab 的用户身份运行；这是一个重要的安全特性。
 
 **注意：** 用户 crontab 允许个人用户安排任务，而无需 root 权限。用户 crontab 中的命令以拥有该 crontab 的用户的权限运行。
 
-`root` 用户可以像任何其他用户一样拥有用户 crontab。这个与 `/etc/crontab`（系统 crontab）不同。由于有系统 crontab，通常无需为 `root` 创建用户 crontab。
+`root` 用户可以像任何其他用户一样拥有用户 crontab。这一点与 `/etc/crontab`（系统 crontab）不同。由于有系统 crontab，通常无需为 `root` 创建用户 crontab。
 
 让我们看看 `/etc/crontab` 文件（系统 crontab）：
 
@@ -198,7 +198,7 @@ DragonFly 中最有用的工具之一是 [cron(8)](https://leaf.dragonflybsd.org
 
 还有一个选项可以列出已安装的 `crontab` 文件：只需把 `-l` 选项传给 `crontab` 并查看输出。
 
-对于希望从零开始创建自己 crontab 文件、不使用模板的用户，可以使用 `crontab -e` 选项。这会用空文件调用所选编辑器。保存文件后，`crontab` 命令会自动安装它。
+如果你希望从零开始创建自己的 crontab 文件、不使用模板，可以使用 `crontab -e` 选项。这会用空文件调用所选编辑器。保存文件后，`crontab` 命令会自动安装它。
 
 如果之后想完全移除用户 `crontab`，请使用带 `-r` 选项的 `crontab`。
 
@@ -206,7 +206,7 @@ DragonFly 中最有用的工具之一是 [cron(8)](https://leaf.dragonflybsd.org
 
 **由 Tom Rhodes 贡献。**
 
-DragonFly 使用 NetBSD® `rc.d` 系统进行系统初始化。用户应注意到 `/etc/rc.d` 目录中列出的文件。其中许多文件用于基本服务，可以用 `start`、`stop` 与 `restart` 选项控制。例如，[sshd(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=sshd&section=8&manpath=OpenBSD+3.3) 可以用以下命令重启：
+DragonFly 使用 NetBSD® `rc.d` 系统完成系统初始化。用户应注意到 `/etc/rc.d` 目录中列出的文件。其中许多文件用于基本服务，可以用 `start`、`stop` 与 `restart` 选项控制。例如，[sshd(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=sshd&section=8&manpath=OpenBSD+3.3) 可以用以下命令重启：
 
     # /etc/rc.d/sshd restart
 
@@ -216,7 +216,7 @@ DragonFly 使用 NetBSD® `rc.d` 系统进行系统初始化。用户应注意�
 
 如果已有 `natd_enable="NO"` 行，只需把 `NO` 改为 `YES`。如下所述，rc 脚本会在下次重启时自动加载任何其他依赖服务。
 
-把服务加入自动启动/关闭的另一种方式是，例如对 `natd` 输入：
+把服务加入自动启动/关闭的另一种方式，以 `natd` 为例，是输入：
 
     # rcenable natd
 
@@ -324,7 +324,7 @@ DragonFly 使用 NetBSD® `rc.d` 系统进行系统初始化。用户应注意�
 
 大多数常见网络芯片组默认已编译进内核，运行 `ifconfig` 命令时就会显示。如果网卡未显示，而芯片组受 DragonFly 支持，你可能需要用 `kldload if_<blah>` 加载相应驱动，并查看它是否出现。可以在启动时把 `<modulename>_load="YES"` 行放入 `/boot/loader.conf` 加载模块，例如 `if_emx_load="YES"`。可以这样查找可用驱动：`ls /boot/kernel/if*.ko`。
 
-如果不确定哪个驱动正确，请阅读驱动手册页。手册页会提供关于支持硬件甚至可能问题的更多信息。
+如果不确定哪个驱动正确，请阅读驱动手册页。手册页会提供更多信息，包括支持的硬件，甚至可能遇到的问题。
 
 在本例中，我们看到系统上有两块使用 [em(4)](https://leaf.dragonflybsd.org/cgi/web-man?command=em&section=4) 驱动的网卡。
 
@@ -397,7 +397,7 @@ DragonFly 使用驱动名加上内核启动时检测到网卡的顺序来命名�
 
 手动配置网卡的缺点是每次系统重启后都必须再做一次。`/etc/rc.conf` 文件是添加网卡配置的地方。
 
-用你喜欢的编辑器打开 `/etc/rc.conf`。需要为系统上每块网卡添加一行，例如我们的情况添加了这些行：
+用你喜欢的编辑器打开 `/etc/rc.conf`。需要为系统上每块网卡添加一行，例如，在我们的情况中，添加了这些行：
 
     ifconfig_em0="inet 192.168.1.3 netmask 255.255.255.0"
 
@@ -451,7 +451,7 @@ DragonFly 使用驱动名加上内核启动时检测到网卡的顺序来命名�
 
 #### 故障排查
 
-排查硬件与软件配置总是很痛苦，而先检查简单问题可以减轻这种痛苦。网线插好了吗？网络服务配置正确吗？防火墙配置正确吗？使用的网卡受 DragonFly 支持吗？发送缺陷报告前务必检查硬件说明。把 DragonFly 版本更新到最新的 PREVIEW 版本。检查邮件列表存档，或上网搜索。
+排查硬件与软件配置总是很痛苦，先检查简单问题可以省去不少麻烦。网线插好了吗？网络服务配置正确吗？防火墙配置正确吗？使用的网卡受 DragonFly 支持吗？发送缺陷报告前务必检查硬件说明。把 DragonFly 版本更新到最新的 PREVIEW 版本。检查邮件列表存档，或上网搜索。
 
 如果网卡工作但性能很差，阅读 [tuning(7)](https://leaf.dragonflybsd.org/cgi/web-man?command=tuning&section=7) 手册页值得一试。也可以检查网络配置，错误的网络设置可能导致连接缓慢。在 DragonFly 下，网络接口普遍默认采用最高性能配置，但极端网络条件可能需要一些调优才能达到最佳结果。
 
@@ -459,7 +459,7 @@ DragonFly 使用驱动名加上内核启动时检测到网卡的顺序来命名�
 
 有时用户会看到一些***`watchdog timeout`***错误。这里首先要检查网线。许多网卡需要支持总线主控的 PCI 插槽。在一些旧主板上，只有一个 PCI 插槽支持（通常是插槽 0）。检查网卡与主板文档，确定这是否可能是问题所在。
 
-***`No route to host`***消息在系统无法把包路由到目的主机时出现。如果未指定默认路由，或网线被拔出，就可能发生。检查 `netstat -rn` 的输出，确保有到达目标主机的有效路由。如果没有，请继续阅读网络路由相关文档。
+***`No route to host`***消息在系统无法把包路由到目的主机时出现。如果未指定默认路由，或网线被拔出，就可能出现该消息。检查 `netstat -rn` 的输出，确保有到达目标主机的有效路由。如果没有，请继续阅读网络路由相关文档。
 
 ***`ping: sendto: Permission denied`***错误消息通常由配置错误的防火墙引起。如果内核启用了 `ipfw` 但未定义任何规则，默认策略是拒绝所有流量，甚至包括 ping 请求！更多信息请参阅防火墙相关文档。
 
@@ -467,7 +467,7 @@ DragonFly 使用驱动名加上内核启动时检测到网卡的顺序来命名�
 
 ## 虚拟主机
 
-DragonFly 一个非常常见的用途是虚拟站点托管，即一台服务器在网络看来像多台服务器。这通过为单个接口分配多个网络地址实现。
+DragonFly 一个非常常见的用途是虚拟站点托管，即一台服务器在网络看来像多台服务器。这通过给单个接口分配多个网络地址实现。
 
 一个给定网络接口有一个***真实***地址，并可以有任意数量的***别名***地址。这些别名通常通过在 `/etc/rc.conf` 中放置别名条目添加。
 
@@ -616,7 +616,7 @@ DragonFly 一个非常常见的用途是虚拟站点托管，即一台服务器�
 
 #### newsyslog.conf
 
-`newsyslog.conf` 是 [newsyslog(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=newsyslog&section=8) 的配置文件，该程序通常由 [cron(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=cron&section=8) 定期运行。[newsyslog(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=newsyslog&section=8) 确定日志文件何时需要归档或重排。`logfile` 变为 `logfile.0`，`logfile.0` 变为 `logfile.1`，依此类推。或者，日志文件可以 [gzip(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=gzip&section=1) 格式归档，命名为 `logfile.0.gz`、`logfile.1.gz` 等。
+`newsyslog.conf` 是 [newsyslog(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=newsyslog&section=8) 的配置文件，该程序通常由 [cron(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=cron&section=8) 定期运行。[newsyslog(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=newsyslog&section=8) 确定日志文件何时需要归档或重排。`logfile` 变为 `logfile.0`，`logfile.0` 变为 `logfile.1`，依此类推。或者，日志文件可以用 [gzip(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=gzip&section=1) 格式归档，命名为 `logfile.0.gz`、`logfile.1.gz` 等。
 
 `newsyslog.conf` 指定要管理哪些日志文件、保留多少以及何时处理它们。日志文件可以在达到一定大小或某个周期性时间/日期时重排和/或归档。
 
@@ -698,7 +698,7 @@ sysctl 变量的设置通常是字符串、数字或布尔值（布尔值为 `1`
 
 #### `vfs.write_behind`
 
-`vfs.write_behind` sysctl 变量默认为 `1`（开启）。这告诉文件系统在收集到完整簇时发出介质写入，这通常发生在写入大型顺序文件时。其想法是避免在不利于 I/O 性能时用脏缓冲区饱和缓冲区缓存。不过，这可能导致进程停顿，在某些情况下你可能希望关闭它。
+`vfs.write_behind` sysctl 变量默认为 `1`（开启）。这告诉文件系统在收集到完整簇时发出介质写入，这通常发生在写入大型顺序文件时。这样做是为了避免在不利于 I/O 性能时用脏缓冲区饱和缓冲区缓存。不过，这可能导致进程停顿，在某些情况下你可能希望关闭它。
 
 #### `vfs.hirunningspace`
 
@@ -708,13 +708,13 @@ sysctl 变量的设置通常是字符串、数字或布尔值（布尔值为 `1`
 
 #### `vm.swap_idle_enabled`
 
-`vm.swap_idle_enabled` sysctl 变量在大型多用户系统中很有用，那里有许多用户进入与离开系统，以及大量空闲进程。此类系统往往对空闲内存储备产生大量持续压力。开启该功能，并通过 `vm.swap_idle_threshold1` 与 `vm.swap_idle_threshold2` 调整换出滞后（以空闲秒计），可以比正常页出算法更快地降低空闲进程相关内存页的优先级。这给页出守护进程提供了帮助。除非需要，否则不要开启该选项，因为你所做的权衡本质上是更早而非更晚地预分页内存；因此会消耗更多交换空间与磁盘带宽。在小型系统中该选项效果可确定，但在已经进行中等分页的大型系统中，该选项让 VM 系统能轻松地把整个进程移入与移出内存。
+`vm.swap_idle_enabled` sysctl 变量在大型多用户系统中很有用，那里有许多用户进入与离开系统，以及大量空闲进程。此类系统往往对空闲内存储备产生大量持续压力。开启该功能，并通过 `vm.swap_idle_threshold1` 与 `vm.swap_idle_threshold2` 调整换出滞后（以空闲秒计），可以比正常页出算法更快地降低空闲进程相关内存页的优先级。这有助于页出守护进程。除非需要，否则不要开启该选项，因为你所做的权衡本质上是更早而非更晚地预分页内存；因此会消耗更多交换空间与磁盘带宽。在小型系统中该选项效果可确定，但在已经进行中等分页的大型系统中，该选项让 VM 系统能轻松地把整个进程移入与移出内存。
 
 只有在默认分页活动不足时才应使用该选项。
 
 #### kern.cam.da.0.trim_enabled
 
-你希望允许 TRIM 操作的 AHCI 存储设备必须通过相关 sysctl 启用 trim。
+要让 AHCI 存储设备支持 TRIM 操作，必须通过相关 sysctl 启用 trim。
 
 #### dev.ahci.0.0.link_pwr_mgmt
 
@@ -740,7 +740,7 @@ sysctl 变量的设置通常是字符串、数字或布尔值（布尔值为 `1`
 
 `kern.ipc.nmbclusters` 与 `kern.ipc.nmbjclusters` 可调参数（放在 `/boot/loader.conf`）可用于覆盖网络允许使用的普通簇与巨型簇默认数量。默认值通常基于系统内存，相当宽裕。
 
-流量很大的服务器若 Mbuf 数量少，会妨碍 DragonFly 的能力。每个簇约代表 2 K 内存，因此值 1024 表示保留 2 MB 内核内存用于网络缓冲区。可以进行简单计算来算出需要多少。如果 Web 服务器最多同时 1000 个连接，每个连接消耗 16 K 接收与 16 K 发送缓冲区，则需要约 32 MB 网络缓冲区来覆盖 Web 服务器。好的经验法则是乘以 2，即原文所写 2x32 MB / 2 KB # 64 MB / 2 kB 32768（按语义应为 2 × 32 MB = 64 MB，64 MB / 2 kB = 32768）。
+流量很大的服务器若 Mbuf 数量少，会妨碍 DragonFly 的能力。每个簇约代表 2 K 内存，因此值 1024 表示保留 2 MB 内核内存用于网络缓冲区。可以简单计算一下需要多少。如果 Web 服务器最多同时 1000 个连接，每个连接消耗 16 K 接收与 16 K 发送缓冲区，则需要约 32 MB 网络缓冲区来覆盖 Web 服务器。好的经验法则是乘以 2，即原文所写 2x32 MB / 2 KB # 64 MB / 2 kB 32768（按语义应为 2 × 32 MB = 64 MB，64 MB / 2 kB = 32768）。
 
 在任何情况下都不应为此参数指定任意高的值，因为它可能导致启动时崩溃或耗尽系统内存。[netstat(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=netstat&section=1) 的 `-m` 选项可用于观察网络簇使用。`kern.ipc.nmbclusters` loader 可调参数应在启动时用于调整。
 
@@ -813,11 +813,11 @@ DragonFly ***不***建议交换到文件。充其量可以用这种技术在 NFS
 
 高效利用硬件资源非常重要。在 ACPI 引入之前，操作系统管理系统功耗与热特性非常困难且不灵活。硬件由某种 BIOS 嵌入接口控制，例如***即插即用 BIOS（PNPBIOS）***或***高级电源管理（APM）***等。电源与资源管理是现代操作系统的关键组件之一。例如，你可能希望操作系统监控系统限制（并在系统温度意外升高时提醒你）。
 
-本节将提供关于 ACPI 的全面信息，末尾提供进一步阅读的参考。请注意，ACPI 在 DragonFly 系统上作为默认内核模块可用。
+本节全面介绍 ACPI，并在末尾给出进一步阅读的参考资料。请注意，ACPI 在 DragonFly 系统上作为默认内核模块可用。
 
 ### 什么是 ACPI？
 
-高级配置与电源接口（ACPI）是由厂商联盟编写的标准，为硬件资源与电源管理提供标准接口（名称由此而来）。它是***操作系统主导的配置与电源管理***的关键要素，即为操作系统提供更多控制与灵活性。在 ACPI 引入之前，现代系统把当前即插即用接口（如 APM）的能力发挥到了极限。ACPI 是 APM（高级电源管理）的直接后继。在 DragonFly 中，ACPI 现在是必需的，APM 不再使用。
+高级配置与电源接口（ACPI）是由厂商联盟编写的标准，为硬件资源与电源管理提供标准接口（名称由此而来）。它是***操作系统主导的配置与电源管理***的关键要素，让操作系统获得更多控制与灵活性。在 ACPI 引入之前，现代系统把当前即插即用接口（如 APM）的能力发挥到了极限。ACPI 是 APM（高级电源管理）的直接后继。在 DragonFly 中，ACPI 现在是必需的，APM 不再使用。
 
 ### 配置 ACPI
 
@@ -835,7 +835,7 @@ DragonFly ***不***建议交换到文件。充其量可以用这种技术在 NFS
 
 **由 Nate Lawson 编写，Peter Schultz 与 Tom Rhodes 贡献。**
 
-ACPI 是一种全新的发现设备、管理功耗以及为先前由 BIOS 管理的各种硬件提供标准化访问的方式。ACPI 正在越来越多系统上正常工作，但某些主板 ***ACPI 机器语言***（AML）字节码中的缺陷、DragonFly 内核子系统的不完整，以及 Intel ACPI-CA 解释器中的缺陷仍不断出现。
+ACPI 提供了一种全新的方式来发现设备、管理功耗，以及为先前由 BIOS 管理的各种硬件提供标准化访问。ACPI 正在越来越多系统上正常工作，但某些主板 ***ACPI 机器语言***（AML）字节码中的缺陷、DragonFly 内核子系统的不完整，以及 Intel ACPI-CA 解释器中的缺陷仍不断出现。
 
 本文档旨在帮助你协助 DragonFly ACPI 维护者识别所观察问题的根本原因，并调试与开发解决方案。感谢阅读，我们希望解决你系统的问题。
 
@@ -863,7 +863,7 @@ ACPI 是一种全新的发现设备、管理功耗以及为先前由 BIOS 管理
 
 ### 背景
 
-ACPI 存在于所有符合 ia32（x86）、ia64（Itanium）与 amd64（AMD）架构的现代计算机中。完整标准有许多特性，包括 CPU 性能管理、电源平面控制、热区、各种电池系统、嵌入式控制器与总线枚举。大多数系统实现少于完整标准。例如，台式机通常只实现总线枚举部分，而笔记本电脑可能还有散热与电池管理支持。笔记本电脑还有挂起与恢复，以及相关的复杂性。
+ACPI 存在于所有符合 ia32（x86）、ia64（Itanium）与 amd64（AMD）架构的现代计算机中。完整标准有许多特性，包括 CPU 性能管理、电源平面控制、热区、各种电池系统、嵌入式控制器与总线枚举。大多数系统只实现完整标准的一部分。例如，台式机通常只实现总线枚举部分，而笔记本电脑可能还有散热与电池管理支持。笔记本电脑还有挂起与恢复，以及相关的复杂性。
 
 符合 ACPI 的系统有各种组件。BIOS 与芯片组厂商在内存中提供各种固定表（例如 FADT），指定 APIC 映射（用于 SMP）、配置寄存器与简单配置值。此外还提供字节码表（***差异化系统描述表***，DSDT），指定设备与方法的树状命名空间。
 
@@ -886,7 +886,7 @@ ACPI 有三个挂起到内存（STR）状态 `S1`-`S3`，以及一个挂起到�
 
 测试挂起/恢复时，如果支持，从 `S1` 开始。这个状态最可能工作，因为它不需要太多驱动支持。没有人实现 `S2`，但如果你有，它与 `S1` 类似。接下来尝试 `S3`。这是最深的 STR 状态，需要大量驱动支持才能正确重新初始化硬件。如果恢复有问题，可以给 [bugs](https://leaf.dragonflybsd.org/mailarchive/) 列表发邮件，但不要期望问题很快解决，因为有许多驱动/硬件需要更多测试与工作。
 
-为帮助隔离问题，从内核中移除尽可能多的驱动。如果有效，可以通过逐个加载驱动直到再次失败来缩小问题驱动范围。通常 `nvidia.ko` 等二进制驱动、**X11** 显示驱动与 USB 问题最多，而以太网接口通常正常。如果驱动加载/卸载正常，可以把相应命令放入 `/etc/rc.suspend` 与 `/etc/rc.resume` 来自动化。那里有卸载与加载驱动的注释示例。如果恢复后显示异常，尝试把 `hw.acpi.reset_video` 设为 0。尝试为 `hw.acpi.sleep_delay` 设置更长或更短的值，看是否有帮助。
+为帮助隔离问题，从内核中移除尽可能多的驱动。如果有效，可以逐个加载驱动，直到再次失败，逐步缩小问题驱动的范围。通常 `nvidia.ko` 等二进制驱动、**X11** 显示驱动与 USB 问题最多，而以太网接口通常正常。如果驱动加载/卸载正常，可以把相应命令放入 `/etc/rc.suspend` 与 `/etc/rc.resume` 来自动化。那里有卸载与加载驱动的注释示例。如果恢复后显示异常，尝试把 `hw.acpi.reset_video` 设为 0。尝试为 `hw.acpi.sleep_delay` 设置更长或更短的值，看是否有帮助。
 
 另一件可以尝试的事是加载带 ACPI 支持的近期 Linux 发行版，并在相同硬件上测试其挂起/恢复支持。如果在 Linux 上有效，很可能是 DragonFly 驱动问题，缩小问题驱动将有助于我们修复。注意 ACPI 维护者通常不维护其他驱动（例如声音、ATA 等），因此追踪驱动问题的工作最终可能应发布到 [bugs](https://leaf.dragonflybsd.org/mailarchive/) 列表，并邮件通知驱动维护者。如果你喜欢冒险，可以在问题驱动中放入一些调试 [printf(3)](https://leaf.dragonflybsd.org/cgi/web-man?command=printf&section=3)，以追踪其恢复函数卡在哪里。
 
@@ -894,11 +894,11 @@ ACPI 有三个挂起到内存（STR）状态 `S1`-`S3`，以及一个挂起到�
 
 #### 系统挂起（临时或永久）
 
-大多数系统挂起由中断丢失或中断风暴引起。芯片组根据 BIOS 在启动前配置中断的方式、APIC（MADT）表的正确性，以及***系统控制中断***（SCI）的路由，存在许多问题。
+大多数系统挂起由中断丢失或中断风暴引起。芯片组在 BIOS 启动前配置中断的方式、APIC（MADT）表的正确性以及***系统控制中断***（SCI）的路由等方面存在许多问题。
 
-可以通过检查 `vmstat -i` 输出并查看 `acpi0` 所在行来区分中断风暴与中断丢失。如果计数器每秒增加超过几个，就有中断风暴。如果系统似乎挂起，尝试进入 DDB（控制台上 **Ctrl** + **Alt** + **Esc**），输入 `show interrupts`。
+检查 `vmstat -i` 输出并查看 `acpi0` 所在行，即可区分中断风暴与中断丢失。如果计数器每秒增加超过几个，就有中断风暴。如果系统似乎挂起，尝试进入 DDB（控制台上 **Ctrl** + **Alt** + **Esc**），输入 `show interrupts`。
 
-处理中断问题时最大的希望是通过缺陷报告系统或 irc.efnet.org 上的 #dragonflybsd 获取开发者帮助。
+处理中断问题时，最好通过缺陷报告系统，或 irc.efnet.org 上的 #dragonflybsd 获取开发者帮助。
 
 #### Panic
 
@@ -916,7 +916,7 @@ ACPI 相关的 panic 相对罕见，是最高优先级修复对象。第一步�
 
 ### 获取 ACPI 调试输出
 
-ACPI 驱动有非常灵活的调试设施。它允许你指定一组子系统以及详细程度。希望调试的子系统指定为***层***，分为 ACPI-CA 组件（ACPI_ALL_COMPONENTS）与 ACPI 硬件支持（ACPI_ALL_DRIVERS）。调试输出的详细程度指定为***级别***，从 ACPI_LV_ERROR（只报告错误）到 ACPI_LV_VERBOSE（所有内容）。***级别***是位掩码，因此可以同时设置多个选项，以空格分隔。实践中，如果输出太长以致刷新控制台消息缓冲区，你会希望使用串行控制台记录输出。
+ACPI 驱动有非常灵活的调试设施。它允许你指定一组子系统以及详细程度。希望调试的子系统指定为***层***，分为 ACPI-CA 组件（ACPI_ALL_COMPONENTS）与 ACPI 硬件支持（ACPI_ALL_DRIVERS）。调试输出的详细程度指定为***级别***，从 ACPI_LV_ERROR（只报告错误）到 ACPI_LV_VERBOSE（所有内容）。***级别***是位掩码，因此可以同时设置多个选项，以空格分隔。实践中，如果输出太长，刷新了控制台消息缓冲区，你会希望使用串行控制台记录输出。
 
 默认不启用调试输出。要启用，把 `options ACPI_DEBUG` 加入内核配置并重新编译内核。可以把 `ACPI_DEBUG=1` 加入 `/etc/make.conf` 以全局启用。
 
@@ -925,7 +925,7 @@ ACPI 驱动有非常灵活的调试设施。它允许你指定一组子系统以
     debug.acpi.layer="ACPI_ALL_COMPONENTS ACPI_ALL_DRIVERS"
     debug.acpi.level="ACPI_LV_ERROR"
 
-如果所需信息由特定事件触发（例如挂起然后恢复），可以省略对 `loader.conf` 的更改，而在启动并准备好系统进行特定事件后，用 `sysctl` 指定层与级别。`sysctl` 的名称与 `loader.conf` 中的可调参数相同。
+如果所需信息由特定事件触发（例如挂起然后恢复），可以省略对 `loader.conf` 的更改，而在启动并让系统准备好接受特定事件后，用 `sysctl` 指定层与级别。`sysctl` 的名称与 `loader.conf` 中的可调参数相同。
 
 ### 参考
 

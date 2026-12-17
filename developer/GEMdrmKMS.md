@@ -8,7 +8,7 @@
 
 ## 简介
 
-我们把已经或正在为 Linux 编写的现代显卡驱动移植到 BSD。对 BSD 来说幸运的是，这些驱动的基础源代码、托管在可从 [freedesktop.org](http://cgit.freedesktop.org/) 访问的 git 存储库中的用户态代码，甚至现在驻留在 Linux 内核中的部分，大多采用与 [MIT X 许可证](http://www.opensource.org/licenses/mit-license.php)兼容的条款，因此可以直接移植到 BSD 而没有许可问题。
+我们把已经或正在为 Linux 编写的现代显卡驱动移植到 BSD。对 BSD 来说幸运的是，这些驱动的基础源代码托管在可从 [freedesktop.org](http://cgit.freedesktop.org/) 访问的 git 存储库中，甚至现在驻留在 Linux 内核中的部分，大多采用与 [MIT X 许可证](http://www.opensource.org/licenses/mit-license.php)兼容的条款，因此可以直接移植到 BSD，不存在许可问题。
 
 当我们提到 DRM 时，指的是[直接渲染管理器](http://dri.freedesktop.org/wiki/DRM)，它是一个仲裁各种图形相关服务请求的内核模块。由于这个缩写，DragonFly 的 DRM 模块源代码位于 **sys/dev/drm** 目录，而 Linux 的 DRM 模块源代码已拆分为 **include/drm**（存放公共头文件）与 **drivers/gpu/drm**。此外，Linux 文件已把厂商特定代码拆到各自独立目录，BSD 应考虑这一变化，因为把所有文件放在一个目录已变得相当笨重。
 
@@ -22,9 +22,9 @@
 
 我们打算编写一个可移植层，使 BSD 能尽可能多地使用 Linux DRM 代码。X.org / freedesktop.org 相关图形驱动的开发者目前把精力集中在 Linux，因为他们必须尽快让东西在任何地方工作。BSD 有责任跟上这些努力，并回馈这些开发者，以证明他们继续慷慨地以 BSD 许可证兼容条款授权 DRM 代码是值得的。
 
-对 BSD 来说，立即移植 Linux DRM 的 GEM、TTM、KMS 代码尤为重要，因为开发者正在从当前图形驱动中移除用户态模式设置代码。用 freedesktop.org 开发者告诉我们的意思转述：如果我们不移植这些代码，很快 BSD 将只能使用最简单的 VESA 驱动、1024 x 768 分辨率且无硬件加速。
+对 BSD 来说，立即移植 Linux DRM 的 GEM、TTM、KMS 代码尤为重要，因为开发者正在从当前图形驱动中移除用户态模式设置代码。套用 freedesktop.org 开发者告诉我们的话：如果我们不移植这些代码，很快 BSD 将只能使用最简单的 VESA 驱动、1024 x 768 分辨率且无硬件加速。
 
-我们相信，尽量减少与 Linux DRM 代码的差异是 BSD 跟上最新 DRM 发展的最清晰路径。
+我们相信，尽量减少与 Linux DRM 代码的差异，是 BSD 跟上最新 DRM 发展的最清晰路径。
 
 ## 免责声明
 
@@ -44,7 +44,7 @@ git://leaf.dragonflybsd.org/~davshao/dragonfly.git
 
 ### 示例 *\*dmesg* 输出
 
-用于图形的软件，无论是内核还是用户态 Mesa，都出奇地有韧性。只要它能编译，它就会尝试通过回退到默认行为来处理其他不匹配的组件。在快速的 x86_64 机器上工作，很容易误以为一切正常，除非检查日志。
+用于图形的软件，无论是内核还是用户态 Mesa，都出奇地有韧性。只要它能编译，它就会尝试回退到默认行为，处理其他不匹配的组件。在快速的 x86_64 机器上工作，很容易误以为一切正常，除非检查日志。
 
 这里 x86_64 机器似乎加载了正确的内核模块。我们以前曾未意识到某个错误导致内核模块完全未加载，而从消息看像是设备不存在问题。
 
@@ -118,11 +118,11 @@ i386 r200 机器上的 pkgsrc 确实有支持驱动；因此从日志得到：
     (II) GLX: Initialized DRI GL provider for screen 0
     (II) RADEON(0): Setting screen physical size to 510 x 290
 
-讽刺的是，当我们成功把机器硬锁死时，就知道移植最新 git 版 X.org 栈的方向是对的。这意味着加载了真正的硬件加速模块，而之前的内核无法处理，这也是必须导入 FreeBSD 最新 DRM 的原因。
+讽刺的是，当我们成功把机器硬锁死时，就知道移植最新 git 版 X.org 栈的方向是对的。这意味着加载了真正的硬件加速模块，而之前的内核无法处理它，这也是必须导入 FreeBSD 最新 DRM 的原因。
 
 ## 状态
 
-FreeBSD 9.x current 的最新 DRM 代码已成功移植到 DragonFly BSD（[补丁](https://leaf.dragonflybsd.org/~davshao/r600fbsd.diff)与 git 分支 **r600fbsd** git://leaf.dragonflybsd.org/~davshao/dragonfly.git），并在 x86_64 机器（Shuttle SG45H7）的 Radeon HD 4550 上测试。不过必须记住，只在这一块显卡上测试过，完全不知道 Intel 机器等是否会硬锁死。也没有移植 FreeBSD 已移植的大量 Via 驱动。
+FreeBSD 9.x current 的最新 DRM 代码已成功移植到 DragonFly BSD（[补丁](https://leaf.dragonflybsd.org/~davshao/r600fbsd.diff)与 git 分支 **r600fbsd** git://leaf.dragonflybsd.org/~davshao/dragonfly.git），并在 x86_64 机器（Shuttle SG45H7）的 Radeon HD 4550 上测试。不过必须记住，只在这一块显卡上测试过，完全不知道 Intel 机器等是否会硬锁死。也没有移植 FreeBSD 已移植过来的大量 Via 驱动。
 
 ## Google Summer of Code 2010 当前进展
 
@@ -136,7 +136,7 @@ Linux DRM 有用于表示不同设备（例如 */dev/dri/card0*，类似于设�
 
 ### 锁定移植几乎完成
 
-传统 BSD 代码对 DRM 设备使用相当于一个全局锁，而 Linux 代码已改用更多锁，并为 DRM 设备使用不同的全局锁。移植的大部分时间花在仔细更改锁定以适配 Linux 模型，同时让所有机器继续工作；这个过程就是锁死测试机，然后想办法修复。截至 7 月 16 日，我们非常接近基本使用 Linux DRM 锁；用 DragonFly BSD 术语翻译，就是使用 *lockmgr*。我们很清楚，在 DragonFly BSD 上尤其有更好的替代方案，但眼下使用最低共同标准只是为了让东西以某种方式工作。
+传统 BSD 代码对 DRM 设备使用相当于一个全局锁，而 Linux 代码已改用更多锁，并为 DRM 设备使用不同的全局锁。移植的大部分时间花在仔细更改锁定以适配 Linux 模型，同时让所有机器继续工作；这个过程就是锁死测试机，然后想办法修复。截至 7 月 16 日，我们几乎完全采用 Linux DRM 锁；用 DragonFly BSD 术语翻译，就是使用 *lockmgr*。我们很清楚，在 DragonFly BSD 上尤其有更好的替代方案，但眼下使用最低共同标准只是为了让东西以某种方式工作。
 
 移植 minor/master 数据结构与 Linux DRM 锁定的组合，意味着 DragonFly BSD 非常接近与 Linux DRM 说同一种语言。
 

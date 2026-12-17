@@ -2,7 +2,7 @@
 
 ## TET
 
-一个自动系统，用于检查重复出现的旧缺陷或缺失的标准符合性。
+一个自动系统，用来检查反复出现的旧缺陷或尚未满足的标准符合性。
 
 参见 FreeBSD 的 <http://wikitest.freebsd.org/TetIntegration>，了解结构化方法的思路。
 

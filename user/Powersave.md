@@ -79,7 +79,7 @@ ACPI 只支持到 C3 状态，但现代移动 CPU 支持到 C6。可以强制 CP
 
 ## 关闭网络接口
 
-把未使用的网络接口 down 掉（ifconfig if\[NUM\] down）。这对功耗与温度都可能有巨大影响，尤其是无线设备。
+把未使用的网络接口关闭（ifconfig if\[NUM\] down）。这对功耗与温度都可能有巨大影响，尤其是无线设备。
 
 在我的 X61s 上配合 [ath(4)](https://leaf.dragonflybsd.org/cgi/web-man?command=ath&section=4) 卡，功耗约差 2.5W，温度约差 10°C（根据 [acpi_thinkpad(4)](https://leaf.dragonflybsd.org/cgi/web-man/?command=acpi_thinkpad&section4) 传感器）。
 

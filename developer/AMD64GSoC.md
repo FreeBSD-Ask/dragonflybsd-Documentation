@@ -8,7 +8,7 @@
 
 ## 这到底是怎么回事？
 
-本项目旨在用人类智慧混合 DragonFly/i386 代码与 FreeBSD/amd64 代码，以生成 DragonFly/amd64。
+本项目旨在把 DragonFly/i386 代码与 FreeBSD/amd64 代码混合，生成 DragonFly/amd64。
 
 ## 我承诺交付什么
 

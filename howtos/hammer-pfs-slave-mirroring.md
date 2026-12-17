@@ -2,7 +2,7 @@
 
 ## 场景
 
-我有两块 500 GB 硬盘，都使用 HAMMER 文件系统。我想在一块硬盘上创建主 PFS，在另一块硬盘上创建从 PFS。我希望把数据从主 PFS 持续镜像到从 PFS。这有助于避免非正常关机后漫长的 `fsck` 与 RAID 奇偶校验重写时间，也能给我一个类似 RAID 1 的设置。
+我有两块 500 GB 硬盘，都使用 HAMMER 文件系统。我想在一块硬盘上创建主 PFS，在另一块硬盘上创建从 PFS。我希望把数据持续从主 PFS 镜像到从 PFS。这有助于避免非正常关机后漫长的 `fsck` 与 RAID 奇偶校验重写，也能让我拥有类似 RAID 1 的设置。
 
 ## 准备磁盘
 
@@ -14,7 +14,7 @@
 
 ### 创建磁盘标签
 
-如果磁盘是全新的，在创建切片/分区之前需要格式化为 GPT 或 MBR。以下是创建 disklabel 并在每块磁盘上添加切片/分区的一些资源。
+如果磁盘是全新的，在创建切片/分区之前需要先格式化为 GPT 或 MBR。以下是创建 disklabel 并在每块磁盘上添加切片/分区的一些资源。
 
 [https://www.dragonflybsd.org/docs/handbook/UnixBasics/](../handbook/UnixBasics.md)
 
@@ -60,7 +60,7 @@
 
 #### 定位序列号
 
-定位磁盘分区/切片的序列号。要找到 serno，可以查看 dmesg 并与 /dev/serno 中的条目匹配。定位后把它们加入 /etc/crypttab。（如果无法复制粘贴，可以执行以下操作，然后删除不需要的内容）
+定位磁盘分区/切片的序列号。要找到 serno，可以查看 dmesg，并与 /dev/serno 中的条目匹配。定位后把它们加入 /etc/crypttab。（如果无法复制粘贴，可以执行以下操作，然后删除不需要的内容）
 
     # ls /dev/serno >> /etc/crypttab
 
@@ -92,13 +92,13 @@
     /dev/ad4s1h             /Backup1        hammer  rw              2       2
     /dev/ad6s1h             /Backup2        hammer  rw              2       2
 
-进入磁盘 1 上的 HAMMER 文件系统。我们将创建一个名为 `test` 的主 PFS，并用 null 挂载它。如果 HAMMER 文件系统下没有名为 `pfs` 的目录，应创建它。
+进入磁盘 1 上的 HAMMER 文件系统。我们要创建一个名为 `test` 的主 PFS，并用 null 挂载它。如果 HAMMER 文件系统下没有名为 `pfs` 的目录，应先创建它。
 
     # pwd
     /Backup1
     # mkdir pfs
 
-如果 HAMMER 文件系统下已有 pfs 目录，可以跳过上述步骤并继续。
+如果 HAMMER 文件系统下已有 pfs 目录，可以跳过上述步骤，直接继续。
 
     # hammer pfs-master /Backup1/pfs/test
     Creating PFS #3 succeeded!
@@ -112,7 +112,7 @@
     operating as a MASTER
     snapshots dir for master defaults to <fs>/snapshots
 
-现在主 PFS `test` 已创建。记下它的 `shared-uuid`，因为创建用于镜像的从 PFS 时需要它。可以按以下方式在磁盘 1 的 HAMMER 文件系统下挂载该 PFS。
+现在主 PFS `test` 已创建。记下它的 `shared-uuid`，因为创建用于镜像的从 PFS 时需要它。之后可以在磁盘 1 的 HAMMER 文件系统下挂载该 PFS。
 
     # mkdir /Backup1/test
 

@@ -74,7 +74,7 @@ M_CORAL 缺点：
 
 关于访问 tcpcb 问题的概述见[此消息](https://leaf.dragonflybsd.org/mailarchive/kernel/2008-06/msg00055.html)。
 
-现在对 tcpcb 的访问总是通过协议线程进行。工作始于[这里](https://leaf.dragonflybsd.org/mailarchive/commits/2008-06/msg00123.html)，[后来](https://leaf.dragonflybsd.org/mailarchive/commits/2008-07/msg00055.html)修订，我随后不久[修复](https://leaf.dragonflybsd.org/mailarchive/commits/2008-07/msg00104.html)了最后已知缺陷。
+现在总是通过协议线程访问 tcpcb。工作始于[这里](https://leaf.dragonflybsd.org/mailarchive/commits/2008-06/msg00123.html)，[后来](https://leaf.dragonflybsd.org/mailarchive/commits/2008-07/msg00055.html)修订，我随后不久[修复](https://leaf.dragonflybsd.org/mailarchive/commits/2008-07/msg00104.html)了最后已知缺陷。
 
 ## UDP inpcb
 
@@ -82,4 +82,4 @@ M_CORAL 缺点：
 
 ## socket
 
-请先阅读[这封邮件](https://leaf.dragonflybsd.org/mailarchive/kernel/2008-08/msg00037.html)；不用说，我的分析并非完全无瑕。考虑到 Matt 的[建议](https://leaf.dragonflybsd.org/mailarchive/kernel/2008-08/msg00040.html)，工作已在 netmp 存储库的 socket 分支中持续进行（见上文）。也请参阅该线程其余部分。其余 socket 字段（除 -\>so_oobmark 外）在[这里](https://leaf.dragonflybsd.org/mailarchive/kernel/2008-08/msg00065.html)讨论。
+请先阅读[这封邮件](https://leaf.dragonflybsd.org/mailarchive/kernel/2008-08/msg00037.html)；不用说，我的分析并非完全无瑕。考虑到 Matt 的[建议](https://leaf.dragonflybsd.org/mailarchive/kernel/2008-08/msg00040.html)，工作已在 netmp 存储库的 socket 分支中持续推进（见上文）。也请参阅该线程其余部分。其余 socket 字段（除 -\>so_oobmark 外）在[这里](https://leaf.dragonflybsd.org/mailarchive/kernel/2008-08/msg00065.html)讨论。

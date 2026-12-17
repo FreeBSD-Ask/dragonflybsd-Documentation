@@ -6,9 +6,9 @@
 
 我有一块 250GB SATA 硬盘，安装了 DragonFlyBSD 2.3.2 32 位。
 
-实际上我想重新分区硬盘，以便在 DragonFly 之外安装其他操作系统，因此需要缩小当前安装大小。最重要的是，我希望系统保持现状。
+实际上我想重新分区硬盘，以便在 DragonFly 之外安装其他操作系统，因此需要缩小当前安装的大小。最重要的是，我希望系统保持现状。
 
-虽然可以使用多种方法，但这是 HAMMER 安装，我将使用 HAMMER 的 mirror-{read,write} 能力。这假定你无法把 PFS 存储到另一块 HAMMER 磁盘，因此必须把物理数据压缩存储到文件，放到你拥有的任何共享上。这里我将使用 NFS 共享。
+虽然可以使用多种方法，但我会使用 HAMMER 的 mirror-{read,write} 能力来重装。这假定你无法把 PFS 存储到另一块 HAMMER 磁盘，因此必须把物理数据压缩存储到一个文件中，放到你拥有的任何共享上。这里我将使用 NFS 共享。
 
 ## 前置步骤
 
@@ -34,7 +34,7 @@
 
 ## 数据备份
 
-此时应准备好一个位置，用于存放将要生成的所有压缩文件。我们的情况是：
+现在应准备好一个位置，用于存放将要生成的所有压缩文件。我们的情况是：
 
     smash64# df -h /mnt/pfs
     Filesystem                 Size   Used  Avail Capacity  Mounted on
@@ -218,7 +218,7 @@
 
 下一步是把所有从 PFS 设为主 PFS，并清除临时的 rootcopy。
 
-此外还要创建 /usr/obj、/var/tmp 与 /var/crash 的 PFS。
+此外，还要为 /usr/obj、/var/tmp 与 /var/crash 创建 PFS。
 
     # hammer pfs-destroy /root/target/pfs/rootcopy/
     You have requested that PFS#6 () be destroyed
@@ -241,7 +241,7 @@
     # hammer pfs-master /root/target/pfs/usr.obj
     Creating PFS #9 succeeded!
 
-最后，修改 /etc/fstab 以匹配新的切片条目！
+最后，修改 /etc/fstab 以匹配新的切片条目。
 
 ## 启动
 

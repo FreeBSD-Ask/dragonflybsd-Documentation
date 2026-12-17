@@ -2,9 +2,9 @@
 
 ## 概述
 
-有些人可能在 commits@ 上读过 Peter Holm 的压力测试套件，是的，Matt 和我用它发现了几个缺陷。
+有些人可能在 commits@ 上读过 Peter Holm 的压力测试套件。没错，Matt 和我曾用它发现几个缺陷。
 
-为了获得更广泛的测试，我想可以写一份简短的压力测试套件指南。![:)](../assets/smileys/smile.png)
+为了获得更广泛的测试，我写了这份简短的压力测试套件指南。![:)](../assets/smileys/smile.png)
 
 ## 获取源代码
 
@@ -36,7 +36,7 @@ SHA1 (stress2dfly.patch.gz) = f0fd1b4290d2bdcfc45862b4279687afac9d2210
 
     # cd stress2; zcat ../stress2dfly.patch.gz | patch -p1
 
-但在开始编译之前，需要告诉 stress2/lib/resources.c 你的交换空间大小；打开编辑器并搜索 “const int64_t sz = 524256;”。现在需要把 524256 替换为你的交换大小。
+但在开始编译之前，需要先设置 stress2/lib/resources.c 中的交换空间大小；打开编辑器并搜索 “const int64_t sz = 524256;”。然后把 524256 替换为你的交换大小。
 
 如何操作：
 
@@ -66,7 +66,7 @@ SHA1 (stress2dfly.patch.gz) = f0fd1b4290d2bdcfc45862b4279687afac9d2210
 
 ## 设置环境并重启
 
-首先考虑一些事情。你想对机器进行压力测试？机器可能 panic，fsck 需要相当长时间……上传 1GB 以上的崩溃转储也不好玩。所以我们要重启！
+首先有几点要考虑。你想对机器做压力测试吗？机器可能 panic，fsck 需要相当长时间……上传 1GB 以上的崩溃转储也不好玩。所以我们要重启！
 
 在 Beasty 启动菜单选择：
 
@@ -76,7 +76,7 @@ SHA1 (stress2dfly.patch.gz) = f0fd1b4290d2bdcfc45862b4279687afac9d2210
 
     ok
 
-提示符下，先把 DragonFly BSD 看到的内存（因而崩溃转储大小）限制为 256MB：
+提示符下，先把 DragonFly BSD 识别到的内存（即崩溃转储大小）限制为 256MB：
 
     ok set hw.physmem="256M"
 

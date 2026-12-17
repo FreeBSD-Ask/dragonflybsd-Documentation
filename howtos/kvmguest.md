@@ -2,7 +2,7 @@
 
 *假设使用 GNU/Linux KVM 宿主机/虚拟机监控器*
 
-获取 ISO，并通过 VNC 操作，直到切换到串行模式。诀窍是不使用预定义的 os-variant，因为它会覆盖我们的 virtio 设置。
+获取 ISO，然后通过 VNC 操作，直到切换到串行模式。诀窍是不使用预定义的 os-variant，因为它会覆盖我们的 virtio 设置。
 
         virt-install \
                 --name dfly621 \
@@ -13,7 +13,7 @@
                 --network bridge=virbr0,model=virtio \
                         --graphics vnc --noautoconsole
 
-注意：我使用 HAMMER2 时遇到内核 panic，因此最终改用 UFS。
+注意：我使用 HAMMER2 时遇到内核 panic，于是最后改用 UFS。
 
 安装成功后，启用串行控制台。
 

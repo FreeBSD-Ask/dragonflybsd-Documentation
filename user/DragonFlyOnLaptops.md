@@ -114,7 +114,7 @@
 
 ## Dell
 
-- N5050（i3，i915）。总体非常好。HMDI 与 LVDS 按预期工作。声音驱动（Intel HDA）需要手动加载 ![(?)](../assets/smileys/question.png)，我不确定是否支持 HDMI 音频。WiFi 需要我还没有的 NDIS 驱动。（其他 \*BSD 在这台机器上失败——通常相当严重。）可能是与 HP Pavilion DM3（见下）相同的主板。KDE 工作良好，XFCE4 飞快！从 USB3 外置 SSD 启动——这相当奇特却工作无瑕。其他问题与我笨拙的手指有关。
+- N5050（i3，i915）。总体非常好。HMDI 与 LVDS 按预期工作。声音驱动（Intel HDA）需要手动加载 ![(?)](../assets/smileys/question.png)，我不确定是否支持 HDMI 音频。WiFi 需要 NDIS 驱动，而我还没有。（其他 \*BSD 在这台机器上启动失败，通常失败得很严重。）它很可能与下面的 HP Pavilion DM3 采用相同主板。KDE 运行良好，XFCE4 飞快！它能从 USB3 外置 SSD 启动——这相当奇怪，却运行无误。其他问题则怪我手指笨拙。
 
 - [DellD830](https://www.dragonflybsd.org/docs/user/delld830/) 成功
 

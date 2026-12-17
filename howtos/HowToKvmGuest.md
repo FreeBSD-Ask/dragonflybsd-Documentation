@@ -12,7 +12,7 @@
 8.  照常重启 DragonFly BSD 客户机（不带 `-no-kvm` 选项）
 9.  通过 ssh 登录 DragonFly BSD 客户机
 
-客户机中可能遇到时钟同步/抖动问题——如果是这样，以下内容可能有帮助：
+客户机中可能遇到时钟同步或抖动问题——如果是这样，以下内容可能有帮助：
 
 http://lists.dragonflybsd.org/pipermail/users/2013-October/090184.html
 

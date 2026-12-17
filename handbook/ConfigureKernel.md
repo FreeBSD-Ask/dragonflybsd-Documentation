@@ -4,7 +4,7 @@
 
 ## 概要
 
-内核是 DragonFly 操作系统的核心。它负责管理内存、实施安全控制、网络、磁盘访问等大量工作。尽管 DragonFly 越来越多的部分可以动态配置，但偶尔仍需要重新配置并重新编译内核。
+内核是 DragonFly 操作系统的核心。它负责管理内存、实施安全控制、处理网络与磁盘访问等大量工作。尽管 DragonFly 越来越多的部分可以动态配置，但偶尔仍需要重新配置并重新编译内核。
 
 阅读本章后，你将了解：
 
@@ -18,9 +18,9 @@
 
 传统上，DragonFly 拥有所谓的*单体*内核。这意味着内核是一个大型程序，支持固定的设备列表；如果你想更改内核行为，就必须编译新内核，然后用新内核重启计算机。
 
-如今，DragonFly 正迅速转向一种模型：内核的许多功能包含在模块中，这些模块可以根据需要动态加载与卸载。这使内核能够适应突然出现的新硬件（例如笔记本电脑中的 PCMCIA 卡），或者把内核最初编译时不需要的新功能引入内核。这称为模块化内核。通俗地说，这些模块称为 KLD。
+如今，DragonFly 正迅速转向一种模型：内核的许多功能包含在模块中，这些模块可以根据需要动态加载与卸载。这样，内核就能适应突然出现的新硬件（例如笔记本电脑中的 PCMCIA 卡），或者在内核首次编译后引入当初并不需要的新功能。这称为模块化内核。通俗地说，这些模块称为 KLD。
 
-尽管如此，仍然需要进行一些静态内核配置。有时是因为功能与内核绑定太紧，无法做成动态可加载；另一些时候则仅仅是因为还没有人为该功能编写动态可加载内核模块。
+尽管如此，仍然需要做一些静态内核配置。有时是因为功能与内核绑定太紧，无法做成动态可加载；另一些时候则仅仅是因为还没有人为该功能编写动态可加载内核模块。
 
 构建自定义内核几乎是每个 UNIX® 用户都必须经历的重要仪式之一。这个过程虽然耗时，但会为你的 DragonFly 系统带来许多好处。通用内核必须支持广泛的硬件，而自定义内核只包含对*你的* PC 硬件的支持。这有许多好处，例如：
 
@@ -73,7 +73,7 @@
 
 ### 构建内核——完整源码树
 
-**注意：** 在[同步源码树](https://www.dragonflybsd.org/docs/handbook/ConfigureKernel/updating.html#UPDATING-SETUP)与 DragonFly 项目的最新源码之前，务必始终检查文件 `/usr/src/UPDATING`。该文件列出了更新 DragonFly 时所有重要问题。`/usr/src/UPDATING` 始终与你的 DragonFly 源码版本匹配，因此对于新信息来说比手册更准确。
+**注意：** 在将[源码树](https://www.dragonflybsd.org/docs/handbook/ConfigureKernel/updating.html#UPDATING-SETUP)与 DragonFly 项目的最新源码同步之前，务必先检查文件 `/usr/src/UPDATING`。该文件列出了更新 DragonFly 时所有重要问题。`/usr/src/UPDATING` 始终与你的 DragonFly 源码版本匹配，因此对于新信息来说比手册更准确。
 
 **注意：** 使用 -j N 并行化构建目标。我们不建议对安装目标使用 -j N（也没有必要）。
 
@@ -101,13 +101,13 @@
 
 ### 运行新内核
 
-安装程序会把新内核与模块复制到 `/boot/kernel/`，内核为 `/boot/kernel/kernel`，模块为 `/boot/kernel/*.ko`。旧内核与模块被移到 `/boot/kernel.old/`。现在关闭系统并重启以使用新内核。如果出问题，本章末尾有一些[故障排查](https://www.dragonflybsd.org/docs/handbook/ConfigureKernel/kernelconfig-trouble.html)说明。务必阅读解释新内核[无法启动](https://www.dragonflybsd.org/docs/handbook/ConfigureKernel/kernelconfig-trouble.html#KERNELCONFIG-NOBOOT)时如何恢复的部分。
+安装过程会把新内核与模块复制到 `/boot/kernel/`，内核为 `/boot/kernel/kernel`，模块为 `/boot/kernel/*.ko`。旧内核与模块被移到 `/boot/kernel.old/`。现在关闭系统并重启以使用新内核。如果出问题，本章末尾有一些[故障排查](https://www.dragonflybsd.org/docs/handbook/ConfigureKernel/kernelconfig-trouble.html)说明。务必阅读解释新内核[无法启动](https://www.dragonflybsd.org/docs/handbook/ConfigureKernel/kernelconfig-trouble.html#KERNELCONFIG-NOBOOT)时如何恢复的部分。
 
 **注意：** 如果添加了任何新设备（例如声卡），可能需要在使用它们之前向 `/dev` 目录添加一些设备节点。更多信息请参见本章后面的设备节点部分。
 
 ## 配置文件
 
-配置文件的一般格式相当简单。每一行包含一个关键字与一个或多个参数。为简单起见，大多数行只包含一个参数。`#` 之后的任何内容都被视为注释并忽略。以下各节描述感兴趣的关键字，通常按它们在 `X86_64_GENERIC` 中的顺序列出；不过一些相关关键字被归入同一节（例如网络），尽管它们在 `X86_64_GENERIC` 文件中实际上是分散的。选项的详尽列表以及设备行的更详细说明见 `LINT64` 配置文件，它与 `X86_64_GENERIC` 位于同一目录。如果不确定某行的用途或必要性，请先查 `LINT64`。
+配置文件的一般格式相当简单。每一行包含一个关键字与一个或多个参数。为简单起见，大多数行只包含一个参数。`#` 之后的任何内容都被视为注释并忽略。以下各节介绍值得关注的关键字，通常按它们在 `X86_64_GENERIC` 中的顺序列出；不过一些相关关键字被归入同一节（例如网络），尽管它们在 `X86_64_GENERIC` 文件中实际上是分散的。选项的详尽列表以及设备行的更详细说明见 `LINT64` 配置文件，它与 `X86_64_GENERIC` 位于同一目录。如果不确定某行的用途或必要性，请先查 `LINT64`。
 
     ident          X86_64_GENERIC
 
@@ -117,7 +117,7 @@
 
 `maxusers` 选项设置若干重要系统表的大小。该数字应大致等于你预期机器上同时使用的用户数。
 
-如果将其保留为 `0`（推荐），系统会自动调整该设置（自动调整算法把 `maxuser` 设为系统内存量，最小 32，最大 384）。如果你想自行管理，至少应把 `maxusers` 设为 4，尤其是在使用 X Window 系统或编译软件时。原因在于，`maxusers` 设置的最重要表是最大进程数，其值为 `20 + 16 * maxusers`；因此若把 `maxusers` 设为 1，就只能有 36 个同时进程，包括系统启动时启动的约 18 个，以及启动 X Window 系统时可能创建的约 15 个。即使像阅读手册页这样简单的任务，也会启动九个进程来过滤、解压与查看它。把 `maxusers` 设为 64 可允许最多 1044 个同时进程，这应足以满足几乎所有用途。然而，如果在尝试启动另一个程序时看到可怕的 proc 表已满错误，或运行有大量同时用户的服务器，你始终可以增大该数字并重新构建。
+如果将其保留为 `0`（推荐），系统会自动调整该设置（自动调整算法把 `maxuser` 设为系统内存量，最小 32，最大 384）。如果你想自行管理，至少应把 `maxusers` 设为 4，尤其是在使用 X Window 系统或编译软件时。原因在于，由 `maxusers` 设置的最重要的表是最大进程数，其值为 `20 + 16 * maxusers`；因此若把 `maxusers` 设为 1，就只能有 36 个同时进程，包括系统启动时启动的约 18 个，以及启动 X Window 系统时可能创建的约 15 个。即使像阅读手册页这样简单的任务，也会启动九个进程来过滤、解压与查看它。把 `maxusers` 设为 64 可允许最多 1044 个同时进程，这应足以满足几乎所有用途。然而，如果在尝试启动另一个程序时看到可怕的 proc 表已满错误，或运行有大量同时用户的服务器，你随时可以增大该数字并重新构建。
 
 **注意：** `maxusers` *并不*限制可以登录机器的用户数。它只是考虑到你系统上可能的最大用户数以及每个用户可能运行的进程数，把各种表大小设为合理值。一个*确实*限制同时*远程登录与 X 终端窗口*数量的关键字是 `pseudo-device pty 16`（见下文）。
 
@@ -130,7 +130,7 @@
 
     makeoptions     DEBUG=-g          #Build kernel with gdb(1) debug symbols
 
-DragonFly 的正常构建过程在构建内核时不包含调试信息，并在内核链接后剥离大多数符号，以节省安装位置的空间。如果你要在 DEVELOPMENT 分支测试内核，或为 DragonFly 内核开发自己的更改，可能希望取消注释此行；它会启用 `-g` 选项，传给 [gcc(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=gcc&section=1) 时启用调试信息。
+DragonFly 的正常构建过程在构建内核时不包含调试信息，并在内核链接后剥离大多数符号，以节省安装位置的空间。如果你要在 DEVELOPMENT 分支测试内核，或为 DragonFly 内核开发自己的更改，可能希望取消注释此行；这会启用 `-g` 选项，传给 [gcc(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=gcc&section=1) 时，该选项会启用调试信息。
 
     options          INET          #InterNETworking
 
@@ -155,7 +155,7 @@ DragonFly 的正常构建过程在构建内核时不包含调试信息，并在�
 
     options          SOFTUPDATES  #Enable FFS Soft Updates support
 
-该选项在内核中启用 Soft Updates，有助于加速 UFS 文件系统上的写入访问。即使内核提供了该功能，也必须为特定磁盘开启。查看 [mount(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=mount&section=8) 的输出，查看系统磁盘是否启用了 Soft Updates。如果没有看到 `soft-updates` 选项，则需要使用 [tunefs(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=tunefs&section=8)（用于现有文件系统）或 [newfs(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=newfs&section=8)（用于新文件系统）命令启用它。
+该选项在内核中启用 Soft Updates，有助于加速 UFS 文件系统上的写入访问。即使内核提供了该功能，也必须为特定磁盘开启。查看 [mount(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=mount&section=8) 的输出，确认系统磁盘是否启用了 Soft Updates。如果没有看到 `soft-updates` 选项，则需要使用 [tunefs(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=tunefs&section=8)（用于现有文件系统）或 [newfs(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=newfs&section=8)（用于新文件系统）命令启用它。
 
     options          MFS          #Memory Filesystem
     options          MD_ROOT      #MD is a potential root device
@@ -364,7 +364,7 @@ PCMCIA 支持。如果使用笔记本电脑，你会需要它。
     # PCI Ethernet NICs that use the common MII bus controller code.
     device          miibus     # MII bus support
 
-某些 PCI 10/100 以太网卡需要 MII 总线支持，即那些使用符合 MII 的收发器，或实现类似 MII 的收发器控制接口的网卡。把 `device miibus` 加入内核配置会引入对通用 miibus API 以及所有 PHY 驱动的支持，包括用于未被个别驱动专门处理的 PHY 的通用驱动。
+某些 PCI 10/100 以太网卡需要 MII 总线支持，即那些使用符合 MII 的收发器，或实现类似 MII 的收发器控制接口的网卡。把 `device miibus` 加入内核配置会引入对通用 miibus API 以及所有 PHY 驱动的支持，包括一个通用驱动，用于个别驱动未专门处理的 PHY。
 
 接下来是一组使用 MII 总线控制器代码的驱动；同上，可以禁用系统中没有的驱动。对于 ISA 网卡驱动列表（哪些卡由哪个驱动支持见 `LINT64`）以及无线网卡，也这样做。
 
@@ -414,17 +414,17 @@ PCMCIA 支持。如果使用笔记本电脑，你会需要它。
 
 内核中几乎每个设备在 `/dev` 目录中都有一个对应的节点条目。这些节点看起来像普通文件，但实际上是进入内核的特殊条目，程序用它们访问设备。
 
-这些节点在挂载 devfs 后自动创建；对于根 `/dev`，这是在启动期间、根挂载之后手动发生的。
+这些节点在挂载 devfs 后自动创建；对于根 `/dev`，这些节点是在启动期间、根文件系统挂载之后手动创建的。
 
 ## 如果出问题
 
-**注意：** 如果在构建内核时遇到问题，务必保留一个 `GENERIC` 或其他已知可用的内核，并以不同名称存放，以免下次构建时被删除。不能依赖 `kernel.old`，因为安装新内核时，`kernel.old` 会被最后安装的内核覆盖，而后者可能无法工作。此外，尽快把可工作的内核移到正确的 `kernel` 位置，否则 [ps(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=ps&section=1) 等命令将无法正常工作。“解锁” `make` 安装的内核文件（以便永久移回另一个内核）的正确命令是：
+**注意：** 如果在构建内核时遇到问题，务必保留一个 `GENERIC` 或其他已知可用的内核，并以不同名称存放，以免下次构建时被删除。不能依赖 `kernel.old`，因为安装新内核时，`kernel.old` 会被最后安装的内核覆盖，而后者可能无法工作。此外，尽快把可工作的内核移到正确的 `kernel` 位置，否则 [ps(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=ps&section=1) 等命令将无法正常工作。要“解锁” `make` 安装的内核文件（以便永久移回另一个内核），正确命令是：
 
      $ chflags noschg /boot/kernel
 
-如果发现无法执行，你可能正运行在大于零的 [securelevel(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=securelevel&section=8)。编辑 `/etc/rc.conf` 中的 `kern_securelevel`，设为 `-1`，然后重启。当你对新内核满意后，可以改回之前的设置。
+如果发现命令无法执行，你可能正运行在大于零的 [securelevel(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=securelevel&section=8)。编辑 `/etc/rc.conf` 中的 `kern_securelevel`，设为 `-1`，然后重启。当你对新内核满意后，可以改回之前的设置。
 
-另外，如果你想锁定新内核（或任何文件）使其无法被移动或篡改：
+另外，如果你想锁定新内核（或任何文件），让任何人都无法移动或篡改它：
 
     $ chflags schg /boot/kernel
 

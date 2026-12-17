@@ -2,11 +2,11 @@
 
 我在 http://www.ffnn.nl/pages/articles/linux/vmware-player-image-creation.php 找到了这些信息与磁盘镜像。
 
-以下是在 Windows XP 下把 LiveCD ISO 安装到 VMware Player 控制的磁盘镜像中的方法：
+以下介绍在 Windows XP 下把 LiveCD ISO 安装到 VMware Player 控制的磁盘镜像中的方法：
 
 1.  下载 VMware Player 应用：http://www.vmware.com/download/player/ 并安装。
 2.  创建一个子目录，例如 `C:\Documents and Settings\smith\Desktop\dfbsd\`。
-3.  下载附带的、存储在 `20GB-ide.zip` 中的 VMware 兼容稀疏 IDE 磁盘镜像，并解压到该目录。
+3.  下载存储在 `20GB-ide.zip` 中的 VMware 兼容稀疏 IDE 磁盘镜像，并解压到该目录。
 4.  在该目录创建一个扩展名为 `.vmx` 的 VMware 虚拟机配置文件，例如 `dfbsd.vmx`：见下文。
 5.  把参数 `ide1:0.fileName` 改为 ISO 镜像的名称。
 6.  双击 `.vmx` 文件。
@@ -38,6 +38,6 @@ vmx 配置：
      guestOS = "other" 
      ide1:0.autodetect = "TRUE" 
 
-可以调整 `memsize` 来改变内存。默认情况下，VMware Player 会创建一个 VLAN 并进行 DHCP，因此运行 `dhclient` 即可。我没有尝试安装 X11。我还没有尝试 VMware Player 的 Linux 版本。我试过 SCSI 磁盘镜像，但它们不能立即工作，因此放弃并改用 IDE 镜像。
+可以调整 `memsize` 来改变内存。默认情况下，VMware Player 会创建一个 VLAN 并进行 DHCP，因此运行 `dhclient` 即可。我没有尝试安装 X11，也不了解 VMware Player 的 Linux 版本。我试过 SCSI 磁盘镜像，但它们不能立即工作，于是放弃，改用 IDE 镜像。
 
 如果你想做更花哨的事情，可能需要 VMware Workstation。

@@ -1,10 +1,10 @@
 # 用户与基本账户管理
 
-> **译者注：** 原文若干处存在笔误或失效的章节引用：`/etc/rc.conf` 应为 `/etc/login.conf`；`id` 示例缺少两处 `=`；相关章节引用已改为语义化描述。
+> **译者注：** 原文 `id` 示例输出写作 `uid#1001(jru) gid1001(jru)`，按 `id(1)` 实际格式应为 `uid=1001(jru) gid=1001(jru)`；相关章节引用已改为语义化描述。
 
 ## 概要
 
-Unix 是多用户、多任务系统。因此，许多用户同时登录到一台计算机、并且每个用户都在运行许多不同任务，是完全可能且非常常见的。虽然只有一个用户能实际坐在计算机前使用与之相连的显示器、键盘与鼠标，但其他人可以通过网络登录来完成工作。
+Unix 是多用户、多任务系统。因此，许多用户同时登录到一台计算机、各自运行许多不同任务，完全是可能的，也很常见。虽然只有一个用户能实际坐在计算机前使用与之相连的显示器、键盘与鼠标，但其他人可以通过网络登录来完成工作。
 
 阅读本章后，你将了解：
 
@@ -22,7 +22,7 @@ Unix 是多用户、多任务系统。因此，许多用户同时登录到一台
 
 用户与账户管理在 DragonFly 系统中至关重要。
 
-DragonFly 系统上的每个账户都有关联的信息来标识该账户。
+DragonFly 系统上的每个账户都带有一组用于标识该账户的信息。
 
 - 用户名：在 `login:` 提示符下输入的用户名。用户名在整台计算机上必须唯一。创建有效用户名有许多规则，见 [passwd(5)](https://leaf.dragonflybsd.org/cgi/web-man?command=passwd&section=5)；通常应使用八个或更少字符、全部小写的用户名。
 
@@ -64,59 +64,94 @@ UNIX® 环境中有各种不同命令可用于操作用户账户。下表总结�
 
 **示例 8-1. 配置 `adduser` 并添加用户**
 
-    # adduser -v
+```console
+# adduser -v
 
-    Use option -silent if you don't want to see all warnings and questions.
+Use option -silent if you don't want to see all warnings and questions.
 
-    Check /etc/shells
-    Check /etc/master.passwd
-    Check /etc/group
+Check /etc/shells
 
-    Enter your default shell: csh date no sh tcsh zsh [sh]: zsh
-    Your default shell is: zsh -> /usr/local/bin/zsh
+Check /etc/master.passwd
 
-    Enter your default HOME partition: [/home]:
-    Copy dotfiles from: /usr/share/skel no [/usr/share/skel]:
-    Send message from file: /etc/adduser.message no
-    [/etc/adduser.message]: no
-    Do not send message
+Check /etc/group
 
-    Use passwords (y/n) [y]: y
+Enter your default shell: csh date no sh tcsh zsh [sh]: zsh
 
-    Write your changes to /etc/adduser.conf? (y/n) [n]: y
+Your default shell is: zsh -> /usr/local/bin/zsh
 
-    Ok, let's go.
-    Don't worry about mistakes. I will give you the chance later to correct any input.
+Enter your default HOME partition: [/home]:
 
-    Enter username [a-z0-9_-]: jru
-    Enter full name []: J. Random User
-    Enter shell csh date no sh tcsh zsh [zsh]:
-    Enter home directory (full path) [/home/jru]:
-    Uid [1001]:
-    Enter login class: default []:
-    Login group jru [jru]:
-    Login group is ***jru***. Invite jru into other groups: guest no
-    [no]: wheel
-    Enter password []:
-    Enter password again []:
+Copy dotfiles from: /usr/share/skel no [/usr/share/skel]:
 
-    Name:     jru
-    Password: ****
-    Fullname: J. Random User
-    Uid:      1001
-    Gid:      1001 (jru)
-    Class:
-    Groups:   jru wheel
-    HOME:     /home/jru
-    Shell:    /usr/local/bin/zsh
+Send message from file: /etc/adduser.message no
 
-    OK? (y/n) [y]: y
-    Added user ***jru***
-    Copy files from /usr/share/skel to /home/jru
-    Add another user? (y/n) [y]: n
-    Goodbye!
+[/etc/adduser.message]: no
 
-    #
+Do not send message
+
+Use passwords (y/n) [y]: y
+
+
+Write your changes to /etc/adduser.conf? (y/n) [n]: y
+
+
+Ok, let's go.
+
+Don't worry about mistakes. I will give you the chance later to correct any input.
+
+Enter username [a-z0-9_-]: jru
+
+Enter full name []: J. Random User
+
+Enter shell csh date no sh tcsh zsh [zsh]:
+
+Enter home directory (full path) [/home/jru]:
+
+Uid [1001]:
+
+Enter login class: default []:
+
+Login group jru [jru]:
+
+Login group is jru. Invite jru into other groups: guest no
+
+[no]: wheel
+
+Enter password []:
+
+Enter password again []:
+
+
+Name:     jru
+
+Password: ****
+
+Fullname: J. Random User
+
+Uid:      1001
+
+Gid:      1001 (jru)
+
+Class:
+
+Groups:   jru wheel
+
+HOME:     /home/jru
+
+Shell:    /usr/local/bin/zsh
+
+OK? (y/n) [y]: y
+
+Added user jru
+
+Copy files from /usr/share/skel to /home/jru
+
+Add another user? (y/n) [y]: n
+
+Goodbye!
+
+#
+```
 
 总之，我们把默认 shell 改为 **zsh**（pkgsrc® 中的另一个 shell），并关闭向新用户发送欢迎邮件。然后保存配置，为 `jru` 创建账户，并确保 `jru` 属于 `wheel` 组（这样她就能用 [su(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=su&section=1) 命令承担 `root` 角色）。
 
@@ -152,22 +187,31 @@ UNIX® 环境中有各种不同命令可用于操作用户账户。下表总结�
 
 **示例 8-2. `rmuser` 交互式删除账户**
 
-    # rmuser jru
+```console
+# rmuser jru
 
-    Matching password entry:
-    jru:*:1001:1001::0:0:J. Random User:/home/jru:/usr/local/bin/zsh
+Matching password entry:
 
-    Is this the entry you wish to remove? y
-    Remove user's home directory (/home/jru)? y
+jru:*:1001:1001::0:0:J. Random User:/home/jru:/usr/local/bin/zsh
 
-    Updating password file, updating databases, done.
-    Updating group file: trusted (removing group jru -- personal group is empty) done.
-    Removing user's incoming mail file /var/mail/jru: done.
-    Removing files belonging to jru from /tmp: done.
-    Removing files belonging to jru from /var/tmp: done.
-    Removing files belonging to jru from /var/tmp/vi.recover: done.
+Is this the entry you wish to remove? y
 
-    #
+Remove user's home directory (/home/jru)? y
+
+Updating password file, updating databases, done.
+
+Updating group file: trusted (removing group jru -- personal group is empty) done.
+
+Removing user's incoming mail file /var/mail/jru: done.
+
+Removing files belonging to jru from /tmp: done.
+
+Removing files belonging to jru from /var/tmp: done.
+
+Removing files belonging to jru from /var/tmp/vi.recover: done.
+
+#
+```
 
 ### chpass
 
@@ -175,39 +219,61 @@ UNIX® 环境中有各种不同命令可用于操作用户账户。下表总结�
 
 只有系统管理员（作为超级用户）才能用 [chpass(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=chpass&section=1) 更改其他用户的信息与密码。
 
-当不带选项（除了可选用户名）调用时，[chpass(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=chpass&section=1) 会显示一个包含用户信息的编辑器。用户退出编辑器后，用户数据库会用新信息更新。
+当不带选项（除了可选用户名）调用时，[chpass(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=chpass&section=1) 会显示一个包含用户信息的编辑器。用户退出编辑器后，系统会用新信息更新用户数据库。
 
 ***示例 8-3. 超级用户交互式使用 `chpass`***
 
-    #Changing user database information for jru.
+```console
+#Changing user database information for jru.
 
-    Login: jru
-    Password: *
-    Uid [#]: 1001
-    Gid [# or name]: 1001
-    Change [month day year]:
-    Expire [month day year]:
-    Class:
-    Home directory: /home/jru
-    Shell: /usr/local/bin/zsh
-    Full Name: J. Random User
-    Office Location:
-    Office Phone:
-    Home Phone:
-    Other information:
+Login: jru
+
+Password: *
+
+Uid [#]: 1001
+
+Gid [# or name]: 1001
+
+Change [month day year]:
+
+Expire [month day year]:
+
+Class:
+
+Home directory: /home/jru
+
+Shell: /usr/local/bin/zsh
+
+Full Name: J. Random User
+
+Office Location:
+
+Office Phone:
+
+Home Phone:
+
+Other information:
+```
 
 普通用户只能更改其中一小部分信息，而且只能更改自己的信息。
 
 **示例 8-4. 普通用户交互式使用 chpass**
 
-    #Changing user database information for jru.
+```console
+#Changing user database information for jru.
 
-    Shell: /usr/local/bin/zsh
-    Full Name: J. Random User
-    Office Location:
-    Office Phone:
-    Home Phone:
-    Other information:
+Shell: /usr/local/bin/zsh
+
+Full Name: J. Random User
+
+Office Location:
+
+Office Phone:
+
+Home Phone:
+
+Other information:
+```
 
 **注意：** [chfn(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=chfn&section=1) 与 [chsh(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=chsh&section=1) 只是 [chpass(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=chpass&section=1) 的链接，[ypchpass(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=ypchpass&section=1)、[ypchfn(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=ypchfn&section=1) 与 [ypchsh(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=ypchsh&section=1) 也是如此。NIS 支持是自动的，因此不必在命令前指定 `yp`。如果这让你困惑，不必担心，NIS 将在关于高级网络的章节中介绍。
 
@@ -219,24 +285,37 @@ UNIX® 环境中有各种不同命令可用于操作用户账户。下表总结�
 
 **示例 8-5. 更改你的密码**
 
-    $ passwd
+```console
+$ passwd
 
-    Changing local password for jru.
-    Old password:
-    New password:
-    Retype new password:
-    passwd: updating the database...
-    passwd: done
+Changing local password for jru.
+
+Old password:
+
+New password:
+
+Retype new password:
+
+passwd: updating the database...
+
+passwd: done
+```
 
 ***示例 8-6. 以超级用户身份更改他人密码***
 
-    # passwd jru
+```console
+# passwd jru
 
-    Changing local password for jru.
-    New password:
-    Retype new password:
-    passwd: updating the database...
-    passwd: done
+Changing local password for jru.
+
+New password:
+
+Retype new password:
+
+passwd: updating the database...
+
+passwd: done
+```
 
 **注意：** 与 [chpass(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=chpass&section=1) 一样，[yppasswd(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=yppasswd&section=1) 只是 [passwd(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=passwd&section=1) 的链接，因此 NIS 对两个命令都有效。
 
@@ -252,13 +331,13 @@ UNIX® 环境中有各种不同命令可用于操作用户账户。下表总结�
 
 如果你有用户，可能已经想到限制他们的系统使用。DragonFly 提供多种方式让管理员限制个人可使用的系统资源量。这些限制分为两部分：磁盘配额与其他资源限制。
 
-磁盘配额限制用户的磁盘使用量，并提供一种无需每次计算就能快速检查使用量的方法。磁盘配额不在本文范围内。
+磁盘配额限制用户的磁盘使用量，还能让你无需每次重新计算就快速查看使用量。磁盘配额不在本文范围内。
 
 其他资源限制包括限制用户可消耗的 CPU、内存及其他资源量。这些限制通过登录类定义，并在此讨论。
 
-登录类在 `/etc/login.conf` 中定义。确切语义超出本节范围，但在 [login.conf(5)](https://leaf.dragonflybsd.org/cgi/web-man?command=login.conf&section=5) 手册页中有详细描述。可以简单地说，每个用户被分配到一个登录类（默认为 `default`），每个登录类都有一组与之关联的登录能力。登录能力是一个 `name=value` 对，其中 `name` 是众所周知的标识符，`value` 是任意字符串，根据名称进行相应处理。设置登录类与能力相当直接，[login.conf(5)](https://leaf.dragonflybsd.org/cgi/web-man?command=login.conf&section=5) 中也有描述。
+登录类在 `/etc/login.conf` 中定义。确切语义超出本节范围，但在 [login.conf(5)](https://leaf.dragonflybsd.org/cgi/web-man?command=login.conf&section=5) 手册页中有详细描述。可以简单地说，系统会把你分配到一个登录类（默认为 `default`），每个登录类都有一组与之关联的登录能力。登录能力是一个 `name=value` 对，其中 `name` 是众所周知的标识符，`value` 是任意字符串，根据名称进行相应处理。设置登录类与能力相当直接，[login.conf(5)](https://leaf.dragonflybsd.org/cgi/web-man?command=login.conf&section=5) 中也有描述。
 
-资源限制与普通登录能力有两点不同。第一，每个限制都有软（当前）限制与硬限制。软限制可由用户或应用调整，但不得高于硬限制。硬限制可由用户降低，但永远不能提高。第二，大多数资源限制按进程适用于特定用户，而不是用户整体。但请注意，这些差异是由限制的具体处理方式决定的，而不是由登录能力框架的实现决定的（即它们***并非***登录能力的特例）。
+资源限制与普通登录能力有两点不同。第一，每个限制都有软（当前）限制与硬限制。软限制可由用户或应用调整，但不得高于硬限制。硬限制可由用户降低，但永远不能提高。第二，大多数资源限制按进程适用于特定用户，而不是用户整体。但请注意，这些差异源于限制的具体处理方式，而非登录能力框架的实现方式（即它们***并非***登录能力的特例）。
 
 因此，不再赘述，以下是最常用的资源限制（其余限制以及所有其他登录能力可在 [login.conf(5)](https://leaf.dragonflybsd.org/cgi/web-man?command=login.conf&section=5) 中找到）。
 
@@ -284,11 +363,11 @@ UNIX® 环境中有各种不同命令可用于操作用户账户。下表总结�
 
 设置资源限制时还有几件事需要记住。以下是一些一般提示、建议与杂项评论。
 
-- 由 `/etc/rc` 在系统启动时启动的进程被分配到 `daemon` 登录类。
+- 由 `/etc/rc` 在系统启动时启动的进程会被归入 `daemon` 登录类。
 
-- 尽管系统自带的 `/etc/login.conf` 为大多数限制提供了合理的值，但只有你（管理员）知道什么适合你的系统。设置得太高可能让系统面临滥用，设置得太低可能影响生产力。
+- 尽管系统自带的 `/etc/login.conf` 为大多数限制提供了合理的值，但只有你（管理员）知道什么适合你的系统。设置得太高可能让系统更容易遭到滥用，设置得太低可能影响生产力。
 
-- X Window 系统（X11）用户可能应被授予比其他用户更多的资源。X11 本身占用大量资源，而且鼓励用户同时运行更多程序。
+- X Window 系统（X11）用户可能需要比其他用户更多的资源。X11 本身占用大量资源，而且鼓励用户同时运行更多程序。
 
 - 记住，许多限制适用于单个进程，而不是用户整体。例如，把 `openfiles` 设为 50 意味着用户运行的每个进程最多可打开 50 个文件。因此，用户可打开的文件总量是 `openfiles` 的值乘以 `maxproc` 的值。这也适用于内存消耗。
 
@@ -300,38 +379,43 @@ UNIX® 环境中有各种不同命令可用于操作用户账户。下表总结�
 
 ## 组
 
-组就是一列用户。组由组名与 GID（组 ID）标识。在 DragonFly（以及大多数其他类 UNIX® 系统）中，内核用来决定进程是否被允许做某事的两个因素是用户 ID 及其所属组列表。与用户 ID 不同，进程有一个与之关联的组列表。你可能会听到某些地方提到用户或进程的***组 ID***；大多数时候，这只是指列表中的第一个组。
+组就是若干用户的集合。组由组名与 GID（组 ID）标识。在 DragonFly（以及大多数其他类 UNIX® 系统）中，内核用来决定进程是否被允许做某事的两个因素是用户 ID 及其所属组列表。与用户 ID 不同，进程有一个与之关联的组列表。你可能会听到某些地方提到用户或进程的***组 ID***；大多数时候，这只是指列表中的第一个组。
 
-组名到组 ID 的映射在 `/etc/group` 中。这是一个纯文本文件，包含四个冒号分隔的字段。第一个字段是组名，第二个是加密密码，第三个是组 ID，第四个是逗号分隔的成员列表。可以安全地手动编辑它（当然，前提是不要犯语法错误！）。关于语法的更完整描述，请参见 [group(5)](https://leaf.dragonflybsd.org/cgi/web-man?command=group&section=5) 手册页。
+组名到组 ID 的映射在 `/etc/group` 中。这是一个纯文本文件，包含四个冒号分隔的字段。第一个字段是组名，第二个是加密密码，第三个是组 ID，第四个是逗号分隔的成员列表。可以安全地手动编辑它（当然，前提是不要犯语法错误！）。更完整的语法描述请参见 [group(5)](https://leaf.dragonflybsd.org/cgi/web-man?command=group&section=5) 手册页。
 
 如果你不想手动编辑 `/etc/group`，可以使用 [pw(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=pw&section=8) 命令添加与编辑组。例如，要添加名为 `teamtwo` 的组并确认它存在，可以使用：
 
 **示例 8-7. 使用 pw(8) 添加组**
 
-    # pw groupadd teamtwo
+```console
+# pw groupadd teamtwo
 
-    # pw groupshow teamtwo
+# pw groupshow teamtwo
 
-    teamtwo:*:1100:
+teamtwo:*:1100:
+```
 
 上面的数字 `1100` 是组 `teamtwo` 的组 ID。现在 `teamtwo` 没有成员，因此相当无用。让我们邀请 `jru` 加入 `teamtwo` 组。
 
 **示例 8-8. 使用 pw(8) 向组添加成员**
 
-    # pw groupmod teamtwo -M jru
+```console
+# pw groupmod teamtwo -M jru
 
-    # pw groupshow teamtwo
+# pw groupshow teamtwo
 
-    teamtwo:*:1100:jru
+teamtwo:*:1100:jru
+```
 
-`-M` 选项的参数是组成员用户的逗号分隔列表。从前面的章节可知，密码文件中也为每个用户包含一个组。后者（用户）由系统自动加入组列表；使用 `groupshow` 命令查询 [pw(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=pw&section=8) 时，该用户不会显示为成员，但通过 [id(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=id&section=1) 或类似工具查询时会显示。换句话说，[pw(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=pw&section=8) 只操作 `/etc/group` 文件；它永远不会尝试从 `/etc/passwd` 读取额外数据。
+`-M` 选项的参数是组成员用户的逗号分隔列表。如前所述，密码文件中也为每个用户包含一个组。后者（用户）由系统自动加入组列表；使用 `groupshow` 命令查询 [pw(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=pw&section=8) 时，该用户不会显示为成员，但通过 [id(1)](https://leaf.dragonflybsd.org/cgi/web-man?command=id&section=1) 或类似工具查询时会显示。换句话说，[pw(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=pw&section=8) 只操作 `/etc/group` 文件；它永远不会尝试从 `/etc/passwd` 读取额外数据。
 
 **示例 8-9. 使用 id(1) 确定组成员关系**
 
-    $ id jru
-
-    uid=1001(jru) gid=1001(jru) groups=1001(jru), 1100(teamtwo)
+```console
+$ id jru
+uid#1001(jru) gid1001(jru) groups=1001(jru), 1100(teamtwo)
+```
 
 如你所见，`jru` 是组 `jru` 与 `teamtwo` 的成员。
 
-关于 [pw(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=pw&section=8) 的更多信息，请参见其手册页；关于 `/etc/group` 格式的更多信息，请查阅 [group(5)](https://leaf.dragonflybsd.org/cgi/web-man?command=group&section=5) 手册页。
+[pw(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=pw&section=8) 的更多信息请参见其手册页；`/etc/group` 格式的更多信息请查阅 [group(5)](https://leaf.dragonflybsd.org/cgi/web-man?command=group&section=5) 手册页。

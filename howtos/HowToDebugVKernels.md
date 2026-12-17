@@ -2,7 +2,7 @@
 
 ## 简介
 
-本文旨在向读者介绍 vkernel 调试。vkernel 架构允许我们在用户态运行 DragonFly 内核。这些虚拟内核可以被 panic 或以其他方式滥用，而不影响宿主操作系统。
+本文介绍如何调试 vkernel。vkernel 架构允许我们在用户态运行 DragonFly 内核。这些虚拟内核可以被 panic 或以其他方式滥用，而不会影响宿主操作系统。
 
 为了让事情更有趣，我们将使用一个真实例子。
 
@@ -22,7 +22,7 @@
 
 系统挂起。
 
-我的本意是跟踪 t_aio 的系统调用，但我输入的命令实际上会禁用所有进程到 ktrace.out（默认跟踪文件）的所有跟踪。纯属运气，发现了一个缺陷。
+我的本意是跟踪 t_aio 的系统调用，但输入的命令实际上会禁用所有进程到 ktrace.out（默认跟踪文件）的跟踪。纯属运气，发现了一个缺陷。
 
 ## 设置 vkernel
 
@@ -152,7 +152,7 @@
 
     # ktrace -c 
 
-Gdb 停止 vkernel 执行，gdb 缓冲区弹出消息：
+gdb 停止 vkernel 执行，gdb 缓冲区弹出消息：
 
     Breakpoint 1, sys_ktrace (uap=0x573e2ca0) at ./machine/thread.h:83
     83          __asm ("movl %%fs:globaldata,%0" : "=r" (gd) : "m"(__mycpu__dummy));
@@ -197,7 +197,7 @@ Gdb 停止 vkernel 执行，gdb 缓冲区弹出消息：
 
 ### 访问 vkernel 内存
 
-对于使用 HEAD 的人，libkvm 有一些更改，现在可以直接通过 /proc/\$pid/mem 访问 vkernel 内存。
+如果你使用 HEAD，libkvm 已有所改动，现在可以直接通过 /proc/\$pid/mem 访问 vkernel 内存。
 
 除其他外，可以使用 ps 查看 vkernel 的进程列表：
 

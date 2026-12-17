@@ -20,7 +20,7 @@
 
 打开计算机并启动操作系统会带来一个有趣的困境。根据定义，在操作系统启动之前，计算机不知道如何做任何事情，包括从磁盘运行程序。因此，如果计算机没有操作系统就不能从磁盘运行程序，而操作系统程序又在磁盘上，那么操作系统是如何启动的？
 
-这个问题与***《吹牛大王历险记》***一书中的情形类似。书中一个角色掉进了部分敞开的下水道，他抓住自己的靴带把自己提了出来。在计算早期，***bootstrap*** 一词被用于指加载操作系统所用的机制，后来缩短为 ***booting***。
+这个问题与***《吹牛大王历险记》***一书中的情形类似。书中一个角色掉进了部分敞开的下水道，他抓住自己的靴带把自己提了出来。在计算早期，***bootstrap*** 一词用来指加载操作系统所用的机制，后来缩短为 ***booting***。
 
 在 x86 硬件上，基本输入/输出系统（BIOS）负责加载操作系统。为此，BIOS 会在硬盘上查找主引导记录（MBR），MBR 必须位于磁盘上的特定位置。BIOS 具备足够的知识来加载并运行 MBR，并假定 MBR 随后可以在 BIOS 的帮助下完成加载操作系统所需的其余任务。
 
@@ -30,7 +30,7 @@ MBR 中的代码通常被称为***引导管理器***，尤其是当它与用户�
 
 如果磁盘上安装了多个操作系统，则可以安装另一种引导管理器，它可以显示不同操作系统的列表，并允许你选择要从哪个系统启动。下一小节将讨论其中两个。
 
-DragonFly 引导系统的其余部分分为三个阶段。第一阶段由 MBR 运行，它只知道足够把计算机带入特定状态并运行第二阶段。第二阶段可以多做一点事情，然后运行第三阶段。第三阶段完成加载操作系统的任务。工作被分成三个阶段，是因为 PC 标准限制了第一、第二阶段可运行程序的大小。把任务串联起来，使 DragonFly 能够提供更灵活的加载器。
+DragonFly 引导系统的其余部分分为三个阶段。第一阶段由 MBR 运行，它只知道足够把计算机带入特定状态并运行第二阶段。第二阶段可以多做一点事情，然后运行第三阶段。第三阶段完成加载操作系统的任务。之所以分为三个阶段，是因为 PC 标准限制了第一、第二阶段可运行程序的大小。把任务串联起来，使 DragonFly 能够提供更灵活的加载器。
 
 随后内核启动，开始探测设备并初始化它们以供使用。内核启动过程完成后，内核把控制权交给用户进程 [init(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=init&section=8)，后者确保磁盘处于可用状态。随后 [init(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=init&section=8) 启动用户级资源配置：挂载文件系统、设置网卡以便在网络上通信，并通常启动 DragonFly 系统启动时运行的所有进程。
 
@@ -46,32 +46,38 @@ MBR 或引导管理器中的代码有时被称为启动过程的***第零阶段*
 
 **示例 7-1. `boot0` 截图**
 
-    F1 DOS
-    F2 FreeBSD
-    F3 Linux
-    F4 ??
-    F5 Drive 1
+```console
+F1 DOS
+F2 FreeBSD
+F3 Linux
+F4 ??
+F5 Drive 1
 
-    Default: F2
+Default: F2
+```
 
 已知其他操作系统，尤其是 Windows®，会用自己的 MBR 覆盖现有 MBR。如果遇到这种情况，或者你想用 DragonFly 的 MBR 替换现有 MBR，请使用以下命令：
 
-    # fdisk -B -b /boot/boot0 device
+```sh
+# fdisk -B -b /boot/boot0 device
+```
 
-其中 `***device***` 是你启动所用的设备，例如第一个 IDE 磁盘为 `ad0`，第二个 IDE 控制器上的第一个 IDE 磁盘为 `ad2`，第一个 SCSI 磁盘为 `da0`，依此类推。或者，如果你想要自定义 MBR 配置，请使用 [boot0cfg(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=boot0cfg&section=8)。
+其中 `device` 是你启动所用的设备，例如第一个 IDE 磁盘为 `ad0`，第二个 IDE 控制器上的第一个 IDE 磁盘为 `ad2`，第一个 SCSI 磁盘为 `da0`，依此类推。或者，如果你想要自定义 MBR 配置，请使用 [boot0cfg(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=boot0cfg&section=8)。
 
 **LILO 引导管理器：** 要安装这个引导管理器并使其也能启动 DragonFly，请先启动 Linux，并在现有的 `/etc/lilo.conf` 配置文件中添加以下内容：
 
-    other=/dev/hdXY
-    table=/dev/hdX
-    loader=/boot/chain.b
-    label=DragonFly
+```ini
+other=/dev/hdXY
+table=/dev/hdX
+loader=/boot/chain.b
+label=DragonFly
+```
 
-在上面的内容中，使用 Linux 的表示法指定 DragonFly 的主分区与驱动器，把 `***X***` 替换为 Linux 驱动器字母，把 `***Y***` 替换为 Linux 主分区编号。如果使用 SCSI 驱动器，则需要把 `***/dev/hd***` 改为类似 `***/dev/sd***`。如果两个操作系统位于同一驱动器上，可以省略 `loader=/boot/chain.b` 行。然后运行 `/sbin/lilo -v` 把新更改提交到系统；应通过查看其屏幕消息来验证。
+在上面的内容中，使用 Linux 的表示法指定 DragonFly 的主分区与驱动器，把 `X` 替换为 Linux 驱动器字母，把 `Y` 替换为 Linux 主分区编号。如果使用 SCSI 驱动器，则需要把 `/dev/hd` 改为类似 `/dev/sd`。如果两个操作系统位于同一驱动器上，可以省略 `loader=/boot/chain.b` 行。然后运行 `/sbin/lilo -v` 把新更改提交到系统；应通过查看其屏幕消息来验证。
 
 ### 第一阶段 `/boot/boot1` 与第二阶段 `/boot/boot2`
 
-从概念上讲，第一阶段与第二阶段是同一程序的一部分，位于磁盘的同一区域。由于空间限制，它们被拆分为两部分，但你应始终一起安装它们。它们由安装程序或 **disklabel**（见下文）从合并文件 `/boot/boot` 复制而来。
+从概念上讲，第一阶段与第二阶段是同一程序的一部分，位于磁盘的同一区域。由于空间限制，它们分为两部分，但你应始终一起安装它们。它们由安装程序或 **disklabel**（见下文）从合并文件 `/boot/boot` 复制而来。
 
 它们位于文件系统之外，在启动切片的第一个磁道中，从第一个扇区开始。这正是 [boot0](https://www.dragonflybsd.org/docs/handbook/Booting/boot-blocks.html#BOOT-BOOT0) 或任何其他引导管理器期望找到可继续启动过程的程序的位置。使用的扇区数可以很容易地从 `/boot/boot` 的大小确定。
 
@@ -85,17 +91,21 @@ MBR 或引导管理器中的代码有时被称为启动过程的***第零阶段*
 
 **示例 7-2. boot2 截图**
 
-    >> DragonFly/i386 BOOT
+```console
+>> DragonFly/i386 BOOT
 
-    Default: 0:ad(0,a)/boot/loader
+Default: 0:ad(0,a)/boot/loader
 
-    boot:
+boot:
+```
 
 如果确实需要替换已安装的 `boot1` 与 `boot2`，请使用 [disklabel(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=disklabel&section=8)：
 
-    # disklabel -B diskslice
+```sh
+# disklabel -B diskslice
+```
 
-其中 `***diskslice***` 是你启动所用的磁盘与切片，例如第一个 IDE 磁盘上的第一个切片为 `ad0s1`。
+其中 `diskslice` 是你启动所用的磁盘与切片，例如第一个 IDE 磁盘上的第一个切片为 `ad0s1`。
 
 ### 第三阶段 `/boot/loader`
 
@@ -113,31 +123,31 @@ MBR 或引导管理器中的代码有时被称为启动过程的***第零阶段*
 
 #### 加载器内置命令
 
-以下是常用的加载器命令。关于所有可用命令的完整讨论，请参见 [loader(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=loader&section=8)。
+以下是常用的加载器命令。所有可用命令的完整讨论见 [loader(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=loader&section=8)。
 
-- autoboot `***seconds***`：如果在给定秒数内未被打断，就继续启动内核。它会显示倒计时，默认时间跨度为 10 秒。
+- autoboot `seconds`：如果在给定秒数内未被打断，就继续启动内核。它会显示倒计时，默认时间跨度为 10 秒。
 
-- boot \[`***-options***`\] \[`***kernelname***`\]：立即启动内核，使用给定选项（如果有）与给定内核名（如果有）。
+- boot `[-options] [kernelname]`：立即启动内核，使用给定选项（如果有）与给定内核名（如果有）。
 
 - boot-conf：根据变量执行与启动时相同的模块自动配置。只有先使用 `unload` 并更改某些变量（最常见的是 `kernel`）时，这才有意义。
 
-- help \[`***topic***`\]：显示从 `/boot/loader.help` 读取的帮助消息。如果给定主题为 `index`，则给出可用主题列表。
+- help `[topic]`：显示从 `/boot/loader.help` 读取的帮助消息。如果给定主题为 `index`，则给出可用主题列表。
 
-- include `***filename***` ...：处理给定文件名的文件。该文件会被读入并逐行解释。一旦出错，include 命令立即停止。
+- include `filename` ...：处理给定文件名的文件。include 命令会读入该文件并逐行解释；一旦出错，立即停止。
 
-- load \[`-t` `***type***`\] `***filename***`：加载给定文件名的内核、内核模块或给定类型的文件。文件名之后的任何参数都会传给该文件。
+- load `[-t type] filename`：加载给定文件名的内核、内核模块或给定类型的文件。文件名之后的任何参数都会传给该文件。
 
-- ls \[`-l`\] \[`***path***`\]：显示给定路径中的文件列表；如果未指定路径，则显示根目录。如果指定 `-l`，还会显示文件大小。
+- ls `[-l] [path]`：显示给定路径中的文件列表；如果未指定路径，则显示根目录。如果指定 `-l`，还会显示文件大小。
 
-- lsdev \[`-v`\]：列出可能从中加载模块的所有设备。如果指定 `-v`，会打印更多细节。
+- lsdev `[-v]`：列出可能从中加载模块的所有设备。如果指定 `-v`，会打印更多细节。
 
-- lsmod \[`-v`\]：显示已加载的模块。如果指定 `-v`，会显示更多细节。
+- lsmod `[-v]`：显示已加载的模块。如果指定 `-v`，会显示更多细节。
 
-- more `***filename***`：显示指定文件，每显示 `LINES` 行暂停一次。
+- more `filename`：显示指定文件，每显示 `LINES` 行暂停一次。
 
 - reboot：立即重启系统。
 
-- set `***variable***`、set `***variable***`=`***value***`：设置加载器的环境变量。
+- set `variable`、set `variable=value`：设置加载器的环境变量。
 
 - unload：移除所有已加载模块。
 
@@ -147,27 +157,32 @@ MBR 或引导管理器中的代码有时被称为启动过程的***第零阶段*
 
 - 要简单地以单用户模式启动常用内核：
 
-        boot -s
+    ```sh
+    boot -s
+    ```
 
 - 要卸载常用内核与模块，然后只加载旧内核（或其他内核）：
 
-        unload
-
-        load kernel.old
+    ```sh
+    unload
+    load kernel.old
+    ```
 
   可以使用 `kernel.GENERIC` 引用安装盘上的通用内核，或使用 `kernel.old` 引用此前安装的内核（例如在你升级或配置了自己的内核之后）。
 
   **注意：** 使用以下命令以另一个内核加载常用模块：
 
-        unload
-
-        set kernel="kernel.old"
-
-        boot-conf
+    ```sh
+    unload
+    set kernel="kernel.old"
+    boot-conf
+    ```
 
 - 要加载内核配置文件（一个自动脚本，执行你通常在内核启动时配置器中做的事情）：
 
-       load -t userconfig_script /boot/kernel.conf
+    ```sh
+    load -t userconfig_script /boot/kernel.conf
+    ```
 
 ------------------------------------------------------------------------
 
@@ -209,15 +224,13 @@ MBR 或引导管理器中的代码有时被称为启动过程的***第零阶段*
 
 ***示例 7-3. `/etc/ttys` 中的不安全控制台***
 
-    # name  getty                           type    status          comments
-
-    #
-
-    # If console is marked "insecure", then init will ask for the root password
-
-    # when going to single-user mode.
-
-    console none                            unknown off insecure
+```ini
+# 名称  getty                           类型    状态          注释
+#
+# 如果 console 被标记为 “insecure”，init 进入单用户模式前会要求 root 密码。
+#
+console none                            unknown off insecure
+```
 
 **注意：** `insecure` 控制台意味着你认为控制台的物理安全不可靠，并希望确保只有知道 `root` 密码的人才能使用单用户模式；它并不意味着你想以不安全的方式运行控制台。因此，如果你想要安全，请选择 `insecure`，而不是 `secure`。
 
@@ -233,7 +246,7 @@ MBR 或引导管理器中的代码有时被称为启动过程的***第零阶段*
 
 ## 关机序列
 
-通过 [shutdown(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=shutdown&section=8) 进行受控关机时，[init(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=init&section=8) 会尝试运行脚本 `/etc/rc.shutdown`，然后向所有进程发送 `TERM` 信号，随后向任何未及时终止的进程发送 `KILL` 信号。
+执行受控关机时，[init(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=init&section=8) 会尝试运行脚本 `/etc/rc.shutdown`，然后向所有进程发送 `TERM` 信号，随后向任何未及时终止的进程发送 `KILL` 信号。
 
 在支持电源管理的架构与系统上，要关闭 DragonFly 机器的电源，只需使用 `poweroff` 或 `shutdown -p now` 命令立即断电。要仅重启 DragonFly 系统，只需使用 `shutdown -r now`。运行 [shutdown(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=shutdown&section=8) 需要是 `root` 或 `operator` 组成员。[halt(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=halt&section=8) 与 [reboot(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=reboot&section=8) 命令也可以使用；请参阅它们的手册页以及 [shutdown(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=shutdown&section=8) 的手册页了解更多信息。
 
