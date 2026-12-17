@@ -60,13 +60,13 @@ KDE 在 DragonFlyBSD 上以最新形态可用。你可以通过 pkgsrc 以二进
 
 以下是我发现的一些问题：
 
-- 首次启动 kdm 时，它无法构建会话。解决方法：在主目录创建 “.xinitrc” 文件，内容为 “startkde”。然后执行 “startx” 并退出 KDE。之后就可以正常使用 kdm。
+- 首次启动 kdm 时，它无法构建会话。解决方法：在主目录创建“.xinitrc”文件，内容为“startkde”。然后执行“startx”并退出 KDE。之后就可以正常使用 kdm。
 
 - 安装 kdemultimedia 后，KDE 会失去播放 OGG 编码声音通知的能力。不安装 kdemultimedia 时则可以。WAV 编码的声音文件仍可工作。
 
 - 我还没找到能很好放入 KDE 托盘的电池监控器。我现在使用 gkrellm。也许 KDE 主干中的 kbatterymonitor 某天会为 DragonFly 提供。
 
-- DragonFly 没有 GUI 的桌面优先级。例如，为 pkgsrc 树执行 “cvs up” 会大大降低 KDE 的响应速度。
+- DragonFly 没有 GUI 的桌面优先级。例如，为 pkgsrc 树执行“cvs up”会大大降低 KDE 的响应速度。
 
 - Ksysguard 在 CURRENT（1.9）中无法编译，你需要[这个补丁](http://article.gmane.org/gmane.os.netbsd.devel.pkgsrc.user/3836)。
 
@@ -79,7 +79,7 @@ KDE 在 DragonFlyBSD 上以最新形态可用。你可以通过 pkgsrc 以二进
 
 ## 技巧与提示
 
-- 如果希望从 KDE 执行带断电的关机，必须在文件 /usr/pkg/share/kde/config/kdm/kdmrc 的 “Shutdown” 段中添加以下行：
+- 如果希望从 KDE 执行带断电的关机，必须在文件 /usr/pkg/share/kde/config/kdm/kdmrc 的“Shutdown”段中添加以下行：
 
   ```ini
   [Shutdown]

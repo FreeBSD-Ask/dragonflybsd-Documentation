@@ -10,7 +10,7 @@
 
 ## The DragonFly BSD License
 
-被称为 “DragonFly” 或 “DragonFly BSD” 的软件按以下条款分发：
+被称为“DragonFly”或“DragonFly BSD”的软件按以下条款分发：
 
 Copyright (c) 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010 The DragonFly Project. All rights reserved.
 

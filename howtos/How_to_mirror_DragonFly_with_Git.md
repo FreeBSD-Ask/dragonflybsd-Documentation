@@ -15,7 +15,7 @@
         run
         supervise
 
-如你所见，`df-webtool` 没有 “.git” 扩展名，这是因为 update-repo 脚本镜像 `/srv/git/*.git`，而我不想镜像 `df-webtool`，因为它没有 origin。`run` 与 `supervise` 文件是由 `daemon-tools` 创建的特殊文件。Daemon-tools（以及许多类似工具）能让 git-daemon 保持运行，但对运行 git 镜像并非必需。
+如你所见，`df-webtool` 没有“.git”扩展名，这是因为 update-repo 脚本镜像 `/srv/git/*.git`，而我不想镜像 `df-webtool`，因为它没有 origin。`run` 与 `supervise` 文件是由 `daemon-tools` 创建的特殊文件。Daemon-tools（以及许多类似工具）能让 git-daemon 保持运行，但对运行 git 镜像并非必需。
 
 ## 克隆 DragonFly 源代码
 

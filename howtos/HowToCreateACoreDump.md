@@ -12,7 +12,7 @@
 
 - `/var/crash` 必须位于有足够空间容纳转储（主内存大小）的文件系统上。
 
-- 内核中应禁用 “sync on panic”。
+- 内核中应禁用“sync on panic”。
 
 ## 配置
 
@@ -36,7 +36,7 @@
     # rm -rf /var/crash
     # ln -s /home/var.crash /var/crash
 
-### 禁用 “sync on panic”
+### 禁用“sync on panic”
 
 `kern.sync_on_panic` 控制是否在 panic 重启前执行同步；按我们的要求，它默认已禁用。否则，请把以下内容加入 `/etc/sysctl.conf`：
 

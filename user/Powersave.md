@@ -32,7 +32,7 @@
      hw.acpi.cpu1.cx_lowest_use: C3
      hw.acpi.cpu1.cx_usage: 0.00% 9.09% 90.90% last 804us
 
-可能需要把以下行加入 */boot/loader.conf*（例如，在用上述参数调用 sysctl 时，dmesg 中出现 “No such file or directory” 错误与 “no suitable intr cputimer found” 消息）：
+可能需要把以下行加入 */boot/loader.conf*（例如，在用上述参数调用 sysctl 时，dmesg 中出现“No such file or directory”错误与“no suitable intr cputimer found”消息）：
 
      # 使用 i8254 作为中断 cputimer
      hw.i8254.intr_disable="0"

@@ -70,7 +70,7 @@
 
 ### 启动 LiveCD
 
-在要安装的机器上启动 LiveCD。可以在 “LiveCD utilities” 选项下运行安装程序，为 LiveCD 环境做一些基本配置，然后退出回到 shell。
+在要安装的机器上启动 LiveCD。可以在“LiveCD utilities”选项下运行安装程序，为 LiveCD 环境做一些基本配置，然后退出回到 shell。
 
 ### 备份数据可访问性
 

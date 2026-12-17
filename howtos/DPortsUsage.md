@@ -2,13 +2,13 @@
 
 DPorts 是 DragonFly 自有的第三方软件构建系统。它基于 FreeBSD 的 Ports 集合。Ports 与 DPorts 之间的差异被有意保持在最低限度：这既让两个操作系统的共同用户保持熟悉感，也便于利用 FreeBSD 贡献者在 Ports 上投入的大量工作。DPorts 可以并且确实包含 DragonFly 独有的 Port，因此它是一个真正原生的系统。
 
-名为 “pkg” 的 **pkg(8)** 工具是一个现代的二进制软件包管理器。它最初为 FreeBSD 开发，但 PC-BSD 率先将其用于生产环境，DragonFly 随后跟进。FreeBSD 此后移除了旧工具，因此 **pkg(8)** 也成为 FreeBSD 唯一使用的包管理器。
+名为“pkg”的 **pkg(8)** 工具是一个现代的二进制软件包管理器。它最初为 FreeBSD 开发，但 PC-BSD 率先将其用于生产环境，DragonFly 随后跟进。FreeBSD 此后移除了旧工具，因此 **pkg(8)** 也成为 FreeBSD 唯一使用的包管理器。
 
 **pkg(8)** 不能替代 `ports-mgmt/portmaster` 与 `ports-mgmt/portupgrade` 这类 Port 管理工具。`ports-mgmt/portmaster` 与 `ports-mgmt/portupgrade` 既能从二进制软件包安装第三方软件，也能从 DPorts 安装；而 **pkg(8)** 只能安装二进制软件包。另一方面，很多人只用 **pkg(8)**，从不安装可选的 portupgrade 或 portmaster 工具。
 
 ## pkg(8) 入门
 
-DragonFly 的每日快照与发行版（从 3.4 开始）已预装 **pkg(8)**。但从更早版本升级而来的系统不会有它。如果系统中因任何原因缺少 “pkg” 程序，可以快速引导安装，无需从源码构建，甚至无需安装 DPorts：
+DragonFly 的每日快照与发行版（从 3.4 开始）已预装 **pkg(8)**。但从更早版本升级而来的系统不会有它。如果系统中因任何原因缺少“pkg”程序，可以快速引导安装，无需从源码构建，甚至无需安装 DPorts：
 
     # cd /usr
     # make pkg-bootstrap

@@ -4,7 +4,7 @@
 
 ## 在 DragonFlyBSD 上安装 Linux 模拟层
 
-首先必须安装 Linux 模拟。这在 [DragonFly 手册](https://www.dragonflybsd.org/docs/howtos/HowToFirefoxandFlashplayer/linuxemu.html)中描述。当然，也可以安装更新版本的 Suse 软件包，例如 meta-pkgs/suse100。进行后续步骤前，Linux 模拟必须已运行。以 “root” 执行以下步骤。
+首先必须安装 Linux 模拟。这在 [DragonFly 手册](https://www.dragonflybsd.org/docs/howtos/HowToFirefoxandFlashplayer/linuxemu.html)中描述。当然，也可以安装更新版本的 Suse 软件包，例如 meta-pkgs/suse100。进行后续步骤前，Linux 模拟必须已运行。以“root”执行以下步骤。
 
 > **注意：** 你也可以直接从 pkgsrc 安装 firefox-linux 软件包与 flashplayer，这实际上是首选方式。
 

@@ -99,7 +99,7 @@
            rtsthreshold 2312 protmode CTS txpower 100
            wepmode OFF weptxkey 1
 
-我们拿到了 IP 地址 192.168.2.101，掩码 255.255.255.0（0xffffff00），并已“关联”到名为 “catalan” 的接入点。这里没有使用 WEP（wepmode OFF）。
+我们拿到了 IP 地址 192.168.2.101，掩码 255.255.255.0（0xffffff00），并已“关联”到名为“catalan”的接入点。这里没有使用 WEP（wepmode OFF）。
 
 如开头所说，我未能连接到启用了 WEP 的路由器/AP，但按理说应该可行（tm）。我只能在启用 SSID 广播时建立连接，也许你会更幸运 ![;-)](../assets/smileys/smile4.png)
 

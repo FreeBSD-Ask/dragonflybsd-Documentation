@@ -36,7 +36,7 @@ SHA1 (stress2dfly.patch.gz) = f0fd1b4290d2bdcfc45862b4279687afac9d2210
 
     # cd stress2; zcat ../stress2dfly.patch.gz | patch -p1
 
-但在开始编译之前，需要先设置 stress2/lib/resources.c 中的交换空间大小；打开编辑器并搜索 “const int64_t sz = 524256;”。然后把 524256 替换为你的交换大小。
+但在开始编译之前，需要先设置 stress2/lib/resources.c 中的交换空间大小；打开编辑器并搜索“const int64_t sz = 524256;”。然后把 524256 替换为你的交换大小。
 
 如何操作：
 
@@ -110,7 +110,7 @@ SHA1 (stress2dfly.patch.gz) = f0fd1b4290d2bdcfc45862b4279687afac9d2210
 
     $ /etc/rc.d/netif start
 
-如果网络中某处没有启用 UDP discard 的 “blasthost”，只需启动本地 inetd：
+如果网络中某处没有启用 UDP discard 的“blasthost”，只需启动本地 inetd：
 
     $ inetd -R 0 -p /tmp/inetd.pid # -R 0 禁用速率限制，
 

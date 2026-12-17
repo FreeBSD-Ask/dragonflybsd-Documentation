@@ -10,7 +10,7 @@
 `Last attempt: X_Z,1`\
 `Last success: X_Y,1`
 
-如果 “Last success” 行报告的版本与 “Last attempt” 相同，就表示它会被构建。
+如果“Last success”行报告的版本与“Last attempt”相同，就表示它会被构建。
 
 ## DPorts 详情
 
@@ -63,11 +63,11 @@
 
 #### 找出在下一个工作分支中无法正常构建的 Port
 
-你可以在 [ironman](https://ironman.dragonflybsd.org/dports/logs/Report) 上查看当前 DPorts staged 分支的构建进度，并查找 “failed” 或 “skipped”。“ignored” 的 Port 要么完全不适用于我们（例如我们不支持的架构），要么因为需要大量移植而无人处理。
+你可以在 [ironman](https://ironman.dragonflybsd.org/dports/logs/Report) 上查看当前 DPorts staged 分支的构建进度，并查找“failed”或“skipped”。“ignored”的 Port 要么完全不适用于我们（例如我们不支持的架构），要么因为需要大量移植而无人处理。
 
 #### 找出在当前已发行分支中无法正常构建的 Port
 
-你可以查看 [thor](https://thor.dragonflybsd.org/dports/)（基于最新 master 构建）与 [loki](https://loki.dragonflybsd.org/dports/)（基于我们最新的发行版本构建），并查找 “failed” 或 “skipped”。“ignored” 的 Port 要么完全不适用于我们（例如我们不支持的架构），要么因为需要大量移植而无人处理。
+你可以查看 [thor](https://thor.dragonflybsd.org/dports/)（基于最新 master 构建）与 [loki](https://loki.dragonflybsd.org/dports/)（基于我们最新的发行版本构建），并查找“failed”或“skipped”。“ignored”的 Port 要么完全不适用于我们（例如我们不支持的架构），要么因为需要大量移植而无人处理。
 
 ##### 设置环境
 

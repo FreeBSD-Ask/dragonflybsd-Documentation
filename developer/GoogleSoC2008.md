@@ -22,7 +22,7 @@
 
 - **Dashu Huang**，导师 Hasso Tepper
 
-- TCP/IP 应用的标准 API 是 “sockets” 接口。该 API 早在 1980 年代早期就为 Unix 开发，如今已在 DragonFly BSD 上实现，并支持 IPv6 应用。随着新需求出现，支持 IPv6 应用的 API 标准也从 RFC2292 演变为 RFC3542。然而，DragonFly BSD 目前只支持 RFC2292，不支持 RFC3542 的高级套接字 API；为跟上变化，我们需要让它支持 RFC3542。为此，我的工作将研究 DragonFly BSD 现有的 IPv6 栈，弄清其工作原理，并理解相关 RFC，以及 FreeBSD、OpenBSD 等其他 BSD 如何合并 RFC3542。这样一来，就能找出旧 IPv6 栈中需要改进的部分。最后，我将更新旧 IPv6 栈，使其支持 RFC3542。
+- TCP/IP 应用的标准 API 是“sockets”接口。该 API 早在 1980 年代早期就为 Unix 开发，如今已在 DragonFly BSD 上实现，并支持 IPv6 应用。随着新需求出现，支持 IPv6 应用的 API 标准也从 RFC2292 演变为 RFC3542。然而，DragonFly BSD 目前只支持 RFC2292，不支持 RFC3542 的高级套接字 API；为跟上变化，我们需要让它支持 RFC3542。为此，我的工作将研究 DragonFly BSD 现有的 IPv6 栈，弄清其工作原理，并理解相关 RFC，以及 FreeBSD、OpenBSD 等其他 BSD 如何合并 RFC3542。这样一来，就能找出旧 IPv6 栈中需要改进的部分。最后，我将更新旧 IPv6 栈，使其支持 RFC3542。
 
 ### 比例份额用户态调度算法
 

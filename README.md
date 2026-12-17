@@ -47,7 +47,7 @@ dragonflybsd-Documentation/
 ## 翻译规范
 
 - 术语以 [yi-zhe-shuo-ming.md](yi-zhe-shuo-ming.md) 为准；`Port` 保持首字母大写，集合/复数写作 `Ports`。
-- 第二人称用“你”；引号用 “”，不用「」；中英文之间加半角空格。
+- 第二人称用“你”；引号用“”，不用「」；中英文之间加半角空格。
 - 代码、命令、版本号、URL、IP 不改动；中文页图片全部本地化。
 - 禁止 HTML；表格使用 Markdown。
 - 详细规则见 [AGENTS.md](AGENTS.md)。

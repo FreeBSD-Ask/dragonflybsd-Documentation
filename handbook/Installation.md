@@ -1,6 +1,6 @@
 # 安装 DragonFly BSD
 
-本文档介绍 DragonFly BSD 的安装。此过程使用可启动的 DragonFly CD 或 USB 磁盘镜像，通常称为 “Live CD” 或 “USB 磁盘镜像”。这些镜像可从任一当前镜像站点获取；各镜像站点通过多种协议分发镜像。
+本文档介绍 DragonFly BSD 的安装。此过程使用可启动的 DragonFly CD 或 USB 磁盘镜像，通常称为“Live CD”或“USB 磁盘镜像”。这些镜像可从任一当前镜像站点获取；各镜像站点通过多种协议分发镜像。
 
 建议使用 USB 安装 DragonFly，因为 USB 更快、更灵活。
 
@@ -128,13 +128,13 @@ d: * * HAMMER
 # pw -V /mnt/etc userdel installer
 ```
 
-最后，编辑 “/mnt/boot/loader.conf”、“/mnt/etc/fstab” 与 “/mnt/etc/rc.conf”，使其指向你的磁盘。至少需要在 “/mnt/boot/loader.conf” 中包含以下行（我们建议按序列号配置，序列号可从 dmesg 输出中获得；如果你不想这样，则使用驱动器名称，可能类似 `da0s1d`）：
+最后，编辑“/mnt/boot/loader.conf”、“/mnt/etc/fstab”与“/mnt/etc/rc.conf”，使其指向你的磁盘。至少需要在“/mnt/boot/loader.conf”中包含以下行（我们建议按序列号配置，序列号可从 dmesg 输出中获得；如果你不想这样，则使用驱动器名称，可能类似 `da0s1d`）：
 
 ```ini
 vfs.root.mountfrom="hammer:serno/SERIALNUMOFDISK.s1d" # HAMMER2 请使用 vfs.root.mountfrom="hammer2:serno/SERIALNUMOFDISK.s1d"
 ```
 
-你的 “/etc/fstab” 文件应包含类似以下内容：
+你的“/etc/fstab”文件应包含类似以下内容：
 
 ```ini
 serno/SERIALNUMOFDISK.s1a    /boot           ufs     rw              1 1
@@ -154,7 +154,7 @@ serno/SERIALNUMOFDISK.s1d    /               hammer  rw              1 1
 
 ## 手动加密安装
 
-要设置加密系统，请按上面的通用非加密步骤操作。确保启动驱动器上有 “/boot/kernel/initrd.img.gz” 文件，因为系统需要通过 MD0 引导才能挂载加密的根。在本例中，我也加密了交换分区。
+要设置加密系统，请按上面的通用非加密步骤操作。确保启动驱动器上有“/boot/kernel/initrd.img.gz”文件，因为系统需要通过 MD0 引导才能挂载加密的根。在本例中，我也加密了交换分区。
 
 如果你的驱动器分区此前包含未加密数据并希望擦除，可以把 /dev/urandom 用 dd 写到目标分区。这可能需要很多小时，因此你可能会决定跳过这个可选步骤：
 
@@ -195,7 +195,7 @@ serno/SERIALNUMOFDISK.s1d    /               hammer  rw              1 1
 # pw -V /mnt/etc userdel installer
 ```
 
-最后，编辑 “/mnt/boot/loader.conf”、“/mnt/etc/fstab” 与 “/mnt/etc/rc.conf”，使其指向你的磁盘。至少需要在 “/mnt/boot/loader.conf” 中包含以下行（我们建议按序列号配置，序列号可从 dmesg 输出中获得；如果你不想这样，则使用驱动器名称，可能类似 `da0s1d`）：
+最后，编辑“/mnt/boot/loader.conf”、“/mnt/etc/fstab”与“/mnt/etc/rc.conf”，使其指向你的磁盘。至少需要在“/mnt/boot/loader.conf”中包含以下行（我们建议按序列号配置，序列号可从 dmesg 输出中获得；如果你不想这样，则使用驱动器名称，可能类似 `da0s1d`）：
 
 ```ini
 initrd.img_load="YES"
@@ -208,7 +208,7 @@ dm_target_crypt_load="YES"
 
 你可能会注意到，在 HAMMER2 的情况下我们使用 rootd，这是因为无法向 initrd 中的 rcmount_crypt 脚本传递 HAMMER2 标签，因此映射名称必须以 d 结尾，以便 mount_hammer2 自动使用 ROOT 标签挂载。
 
-你的 “/etc/fstab” 文件应包含类似以下内容：
+你的“/etc/fstab”文件应包含类似以下内容：
 
 ```ini
 serno/SERIALNUMOFDISK.s1a    /boot           ufs     rw              1 1
@@ -217,7 +217,7 @@ serno/SERIALNUMOFDISK.s1a    /boot           ufs     rw              1 1
 #/dev/mapper/rootd              /               hammer2  rw              1 1
 ```
 
-可以在 “/etc/rc.local” 文件中用以下行设置加密交换分区：
+可以在“/etc/rc.local”文件中用以下行设置加密交换分区：
 
 ```sh
 # cryptsetup luksOpen /dev/serno/SERIALNUMOFDISK.s1b swap
@@ -320,7 +320,7 @@ nvme0: Disk nvme0 ns=1 blksize=512 lbacnt=1000215216 cap=476GB serno=S33UNB0J606
 # gpt label -i 1 -l "DragonFly BSD" nvme0
 ```
 
-现在可以在 DragonFly 切片上创建 disklabel 分区。通常希望磁盘布局包含用于 /boot 的 “a” 分区、用于交换空间的 “b” 分区以及用于根文件系统的 “d” 分区。
+现在可以在 DragonFly 切片上创建 disklabel 分区。通常希望磁盘布局包含用于 /boot 的“a”分区、用于交换空间的“b”分区以及用于根文件系统的“d”分区。
 
 为 DragonFly 切片创建标准的原始磁盘标签：
 
@@ -342,7 +342,7 @@ b: 16G * swap
 d: * * HAMMER2
 ```
 
-这样就指定了大小为 1 GiB、承载 UFS 文件系统的 “a” 分区，大小为 16 GiB 的交换分区 “b”，以及占据 DragonFly 切片剩余空间、用于根文件系统的 “d” 分区。[交换空间大小](https://itsfoss.com/swap-size)取决于可用内存。
+这样就指定了大小为 1 GiB、承载 UFS 文件系统的“a”分区，大小为 16 GiB 的交换分区“b”，以及占据 DragonFly 切片剩余空间、用于根文件系统的“d”分区。[交换空间大小](https://itsfoss.com/swap-size)取决于可用内存。
 
 现在可以继续为计划安装的其他操作系统添加切片。例如，添加 200 GiB 的 OpenBSD 切片：
 
@@ -529,9 +529,9 @@ tmpfs           /var/run/shm    tmpfs   rw          0 0
 procfs          /proc       procfs  rw          0 0
 ```
 
-前面以 “@” 开头的条目是 PFS。这个布局相对复杂，因为它为许多 UNIX 安装中单独挂载的目录使用独立 PFS。此外，不需要备份的文件系统挂载在 /build PFS 下，这有点像 DragonFly 中的暂存空间。/tmp 与 /var/tmp 用 tmpfs 实现。
+前面以“@”开头的条目是 PFS。这个布局相对复杂，因为它为许多 UNIX 安装中单独挂载的目录使用独立 PFS。此外，不需要备份的文件系统挂载在 /build PFS 下，这有点像 DragonFly 中的暂存空间。/tmp 与 /var/tmp 用 tmpfs 实现。
 
-下文假定你已经启动安装介质、以 root 登录、对硬盘分片并创建了用于 /boot 的 “a” 分区（用 UFS 格式化）、用于交换空间的 “b” 分区，以及用于 / 的 “d” 分区（用 HAMMER2 格式化）。还假定磁盘驱动器被识别为 nvme0。如果你的驱动器被识别为其他名称，例如 da0，只需在以下命令中用 da0 代替 nvme0。
+下文假定你已经启动安装介质、以 root 登录、对硬盘分片并创建了用于 /boot 的“a”分区（用 UFS 格式化）、用于交换空间的“b”分区，以及用于 / 的“d”分区（用 HAMMER2 格式化）。还假定磁盘驱动器被识别为 nvme0。如果你的驱动器被识别为其他名称，例如 da0，只需在以下命令中用 da0 代替 nvme0。
 
 注意：创建挂载点并挂载磁盘分区时，务必记住目录层级决定命令顺序。更具体地说，如果分区 B 要挂载到分区 A 的目录下，则必须先挂载分区 A，然后在 A 上创建分区 B 的挂载点，最后挂载分区 B。如果先创建挂载点再挂载分区而不遵守层级，就会遇到麻烦 :-)。请对此保持警惕。
 

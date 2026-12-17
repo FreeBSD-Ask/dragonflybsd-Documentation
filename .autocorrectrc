@@ -1,0 +1,30 @@
+# AutoCorrect 规则：按本项目《译文规范》固定，避免与全文风格冲突。
+# 规则值：0 关闭，1 报错，2 警告。
+rules:
+  # 中英文之间加空格。
+  space-word: 1
+  # 标点前后按需加空格。
+  space-punctuation: 1
+  # 半角括号与中文之间加空格。
+  space-bracket: 1
+  # 行内代码与中文之间加空格。
+  space-backticks: 1
+  # 连接号两侧不加空格（“编辑-编译-运行”）。
+  space-dash: 0
+  # 美元符号不强制加空格。
+  space-dollar: 0
+  # 中文语境使用全角标点。
+  fullwidth: 1
+  # 全角标点两侧不留空格。
+  no-space-fullwidth: 1
+  # 中文引号紧贴引文，两侧不留空格。
+  no-space-fullwidth-quote: 1
+  # 全角字母数字转半角。
+  halfwidth-word: 1
+  # 不在英文语境把中文全角标点转为半角（保留“ThinkPad：X200”一类写法）。
+  halfwidth-punctuation: 0
+  # 不做拼写检查。
+  spellcheck: 0
+context:
+  # 不改写代码块内容。
+  codeblock: 0

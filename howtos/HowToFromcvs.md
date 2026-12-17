@@ -1,6 +1,6 @@
 # 如何使用 fromcvs
 
-**fromcvs** 是一个 CVS 到 hg 的转换器。本 howto 展示如何测试 Simon “corecode” Schubert 的 ***fromcvs***。
+**fromcvs** 是一个 CVS 到 hg 的转换器。本 howto 展示如何测试 Simon“corecode”Schubert 的 ***fromcvs***。
 
 ------------------------------------------------------------------------
 

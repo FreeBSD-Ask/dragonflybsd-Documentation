@@ -11,7 +11,7 @@
 - 向 pkgsrc 添加新软件包。
 - 修改现有软件包。
 
-两种情况下，开始移植前都必须把软件包源代码解压到工作目录。修改原应用的源文件时，原始文件会以 “.orig” 扩展名保存。本文后面介绍的工具 mkpatches 会以原始文件为基础创建补丁。请注意，*带 .orig 扩展名的版本必须始终是原始发行包的版本*。
+两种情况下，开始移植前都必须把软件包源代码解压到工作目录。修改原应用的源文件时，原始文件会以“.orig”扩展名保存。本文后面介绍的工具 mkpatches 会以原始文件为基础创建补丁。请注意，*带 .orig 扩展名的版本必须始终是原始发行包的版本*。
 
 ### 添加新软件包
 
@@ -68,7 +68,7 @@ aclocal 工具会生成 aclocal.m4 文件，其中包含 configure 脚本的依�
 
 运行 configure 脚本时，会创建适合宿主机平台的设置。如果 DragonFly 不在受支持系统列表中，我们就得把它加进去。
 
-默认情况下，configure 用 uname -m 命令检测宿主机平台。在我们这里，它会返回 DragonFly 标签。host_os 变量会根据这个值定义，形式为 “dragonflyX”（X 是宿主系统版本，例如 2.8）。随后 configure 脚本用这些信息定义 OSARCH。开始移植时，一个好做法是添加以下定义：
+默认情况下，configure 用 uname -m 命令检测宿主机平台。在我们这里，它会返回 DragonFly 标签。host_os 变量会根据这个值定义，形式为“dragonflyX”（X 是宿主系统版本，例如 2.8）。随后 configure 脚本用这些信息定义 OSARCH。开始移植时，一个好做法是添加以下定义：
 
     case "${host_os}" in
          […]
@@ -76,12 +76,12 @@ aclocal 工具会生成 aclocal.m4 文件，其中包含 configure 脚本的依�
          OSARCH=DragonFly
          ;;
 
-host_os 变量通常由运行 config.guess 得到，也可以用 configure 脚本的 “build” 选项显式定义。
+host_os 变量通常由运行 config.guess 得到，也可以用 configure 脚本的“build”选项显式定义。
 
 然后可以继续搜索脚本，定位以下几类位置：
 
 - 包含 `case "$host_os"` 的其他位置。
-- “BSD” 字符串出现的地方。
+- “BSD”字符串出现的地方。
 - 对其他 BSD 系统（例如 NetBSD）所做的更改。如果软件已经移植到这些系统之一（情况往往如此），你可以借此快速找到 DragonFly 所需的许多修改。当然，不能想当然。
 
 理想情况下，你应审查整个 configure 脚本，确保做出所有必要更改。有些人更喜欢反复试验：先改明显的地方，再积极测试结果。
@@ -97,14 +97,14 @@ config.sub 文件包含 configure 脚本使用的一组子例程。如果该文�
     […]
     esac
 
-在我们这里，uname 的输出会包含字符串 DragonFly，没有 “BSD” 后缀。应搜索这一模式，并在序列之后显式加上 DragonFly：
+在我们这里，uname 的输出会包含字符串 DragonFly，没有“BSD”后缀。应搜索这一模式，并在序列之后显式加上 DragonFly：
 
     case "$uname" in
             *BSD*|DragonFly)
     […]
     esac
 
-要解决此问题，你可能想把 host_os 与 OSARCH 等变量强制设为 “DragonflyBSD”。但这可能比简单搜索 \*BSD 的出现处并做必要更改更难。
+要解决此问题，你可能想把 host_os 与 OSARCH 等变量强制设为“DragonflyBSD”。但这可能比简单搜索 \*BSD 的出现处并做必要更改更难。
 
 ### 重新生成 GNU 脚本
 
@@ -134,7 +134,7 @@ config.sub 文件包含 configure 脚本使用的一组子例程。如果该文�
 
 由于 DragonFly 是 FreeBSD 的分支，许多人使用 FreeBSD 构建目标来构建自己的 Port。虽然有时效果不错（例如 PostgreSQL），但这有风险，因为与 FreeBSD 的编译兼容性并不是 DragonFly 的目标之一。因此你得有心理准备：这条捷径会越来越不好用，甚至可能生成优化不佳的二进制文件。
 
-在该方法仍有效的情况下，GNU 脚本仍可能需要更改。如前所述，脚本有时会用 “\*BSD” 字符串捕获所有 BSD 变体。此时如果不做最小的更改，最终结果可能不完全符合 FreeBSD 的预期。
+在该方法仍有效的情况下，GNU 脚本仍可能需要更改。如前所述，脚本有时会用“\*BSD”字符串捕获所有 BSD 变体。此时如果不做最小的更改，最终结果可能不完全符合 FreeBSD 的预期。
 
 ## 使用 imake 与 xmkmf
 
@@ -169,7 +169,7 @@ X Window 通常附带 lib/X11/config 目录，其中包含用于 xmkmf 的宏文
 
 注意 Imakefile 与 makefile 的相似之处。可以把 Imakefile 看作带宏的 makefile。
 
-在上例中，ComplexCplusplusProgramTarget 宏利用它前面的那些参数，定义出生成 C++ “bar” 二进制文件的规则。注意参数 .SUFFIXES 表示源文件将使用 “.cpp” 扩展名。
+在上例中，ComplexCplusplusProgramTarget 宏利用它前面的那些参数，定义出生成 C++ “bar”二进制文件的规则。注意参数 .SUFFIXES 表示源文件将使用“.cpp”扩展名。
 
 在 DragonFly 中，安装 devel/imake 软件包即可使用 imake 与 xmkmf。更多信息见参考部分的链接。
 
@@ -263,7 +263,7 @@ pkgsrc 的*软件包目录*（默认 `/usr/pkgsrc/<category>/<package>`）中存
 
 源代码软件包可以用 gtk-send-pr 软件包（pr=Problem Report）提交，也可以访问 [NetBSD Problem Report](http://www.netbsd.org/support/send-pr.html) 页面。pkgsrc 开发者指南对该工具的说明总结如下：
 
-“在问题报告表单中，category 应为 “pkg”，synopsis 应包含软件包名与版本号，description 字段应包含软件包的简短描述（COMMENT 变量或 DESCR 文件的内容即可）。uuencode 编码的软件包数据应放入 “fix” 字段。”——http://www.netbsd.org/docs/pkgsrc/submit.html#submitting-your-package
+“在问题报告表单中，category 应为“pkg”，synopsis 应包含软件包名与版本号，description 字段应包含软件包的简短描述（COMMENT 变量或 DESCR 文件的内容即可）。uuencode 编码的软件包数据应放入“fix”字段。”——http://www.netbsd.org/docs/pkgsrc/submit.html#submitting-your-package
 
 也可以把新软件包导入 pkgsrc-wip。更多信息见 <http://pkgsrc-wip.sourceforge.net/>。
 
@@ -281,7 +281,7 @@ pkgsrc 的*软件包目录*（默认 `/usr/pkgsrc/<category>/<package>`）中存
 
 [GNU libtool](http://www.gnu.org/software/libtool/)
 
-[GNU “autobook”，即 “GNU AUTOCONF, AUTOMAKE, AND LIBTOOLS”，Gary V. Vaughan 著](http://sources.redhat.com/autobook/)
+[GNU “autobook”，即“GNU AUTOCONF, AUTOMAKE, AND LIBTOOLS”，Gary V. Vaughan 著](http://sources.redhat.com/autobook/)
 
 [imake](http://www.x.org/archive/X11R6.7.0/doc/imake.1.html)
 

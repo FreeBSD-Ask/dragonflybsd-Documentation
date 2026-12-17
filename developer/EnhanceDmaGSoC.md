@@ -52,7 +52,7 @@ dma 以 root 运行，现在把自己分成 3 个分支：
 
 **更智能的 smarthost 投递**
 
-为实现新的 smarthost 投递，我编写了新函数 deliver_smarthost。deliver 函数一次处理一个 qitem，而 deliver_smarthost 函数接收一个队列。该队列在 go_background 期间生成，是移除了本地收件人的主队列。deliver_remote 函数接收该队列，后者为每个 qitem 发送一个 “RCPT TO: xy@foo.bar”。
+为实现新的 smarthost 投递，我编写了新函数 deliver_smarthost。deliver 函数一次处理一个 qitem，而 deliver_smarthost 函数接收一个队列。该队列在 go_background 期间生成，是移除了本地收件人的主队列。deliver_remote 函数接收该队列，后者为每个 qitem 发送一个“RCPT TO: xy@foo.bar”。
 
 根据返回状态码（接受、临时错误、永久错误），deliver_smarthost 会把 qitem 复制到另外 3 个队列之一，在完成 deliver_remote 函数后再次处理这 3 个队列。已发送的 qitem 会被删除，临时失败的项会重试，永久失败的项会退信。
 

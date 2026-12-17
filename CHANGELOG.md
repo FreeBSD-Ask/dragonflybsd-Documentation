@@ -47,7 +47,7 @@
 - `developer/alexh_todo.md` 自行添加的 IRC 小节标题改为译者注，保持原文结构。
 - 核对全部页面：H1 数与原文一致或仅多出页标题，二至四级标题数与原文一致；`StandardsConformanceProject` 的表格分组标题属已说明的 GFM 适配例外。
 - 修复渲染失真的代码块：`HowToSetupATFTPServer`、`HowToFilteringBridge`、`howto_reinstall_hammer`、`Configuration`、`serial_communications`、`HowToKde`、`luxh`、`HowToFirefoxandFlashplayer`、`how_to_get_to_the_desktop`、`HowToBuildKernelFromLiveCD` 等页中的命令与配置恢复为代码块，`#` 提示符不再被解析为标题。
-- 清理正文中用作引号的 ASCII 单引号：技术标记改为行内代码，普通称谓改用 “”；代码内字面量保持原样。
+- 清理正文中用作引号的 ASCII 单引号：技术标记改为行内代码，普通称谓改用“”；代码内字面量保持原样。
 - 移除失效的页内脚注锚点与 `#index` 锚点，站内链接改指本地页面；处理规则记入 `yi-zhe-shuo-ming.md`。
 - 移除 `.gitignore` 中误加的 `/en` 忽略规则，确保 `en/` 英文源归档与 `en/SOURCE.md` 随仓库发布。
 - 复核标题、链接、图片、列表、数字与版本号、长英文残留及 CJK 空格；`sync-dfly-docs check` 与 markdownlint 均为零问题。

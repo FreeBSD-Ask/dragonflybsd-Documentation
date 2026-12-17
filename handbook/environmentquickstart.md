@@ -109,7 +109,7 @@ HAMMER2 现在是安装程序选择的默认文件系统。它不如 HAMMER 功�
 - `d`——用于 `/`，即标记为 ROOT 的 HAMMER 或 HAMMER2 文件系统
 - `e`——用于 `/build`，即（通常）标记为 DATA 的 HAMMER 或 HAMMER2 文件系统
 
-创建 HAMMER 文件系统时，必须给它一个标签。这里安装程序把它标记为 “ROOT”，并挂载为：
+创建 HAMMER 文件系统时，必须给它一个标签。这里安装程序把它标记为“ROOT”，并挂载为：
 
     ROOT                      288G    12G   276G     4%    /
 
@@ -125,7 +125,7 @@ HAMMER2 PFS 布局示例见[使用扩展 HAMMER2 磁盘布局的手动安装](In
 
 ## HAMMER1 PFS（仅适用于 HAMMER1）
 
-PFS 是 HAMMER 文件系统内部的伪文件系统。在其中创建 PFS 的 HAMMER 文件系统称为根文件系统。不要把 “root” 文件系统与标签 “ROOT” 混淆：标签可以是任何内容。安装程序把它标记为 ROOT，是因为它挂载在 `/`。
+PFS 是 HAMMER 文件系统内部的伪文件系统。在其中创建 PFS 的 HAMMER 文件系统称为根文件系统。不要把“root”文件系统与标签“ROOT”混淆：标签可以是任何内容。安装程序把它标记为 ROOT，是因为它挂载在 `/`。
 
 现在，在根 HAMMER 文件系统内部，从上面的 `df -h` 输出可以看到安装程序创建了 7 个 PFS。让我们看看它们在 `/etc/fstab` 中如何挂载：
 
@@ -234,7 +234,7 @@ PFS 是 HAMMER 文件系统内部的伪文件系统。在其中创建 PFS 的 HA
     0x0000000117ac6cb0      2010-10-13 11:43:04 IST -
     #
 
-关于快照、prune、rebalance、reblock、recopy 等，可阅读 [hammer(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=hammer&section=8)。尤其要查看 “cleanup \[filesystem ...\]” 标题下的内容。
+关于快照、prune、rebalance、reblock、recopy 等，可阅读 [hammer(8)](https://leaf.dragonflybsd.org/cgi/web-man?command=hammer&section=8)。尤其要查看“cleanup \[filesystem ...\]”标题下的内容。
 
 关于 PFS 镜像，可以在[这里](http://www.dragonflybsd.org/docs/how_to_implement_hammer_pseudo_file_system__40___pfs___41___slave_mirroring_from_pfs_master/)了解更多。
 

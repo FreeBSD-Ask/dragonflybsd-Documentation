@@ -31,7 +31,7 @@ $ git checkout DragonFly_RELEASE_X_X
 # git branch -r
 ```
 
-系统的前沿（开发主干）版本是 “master”。
+系统的前沿（开发主干）版本是“master”。
 
 ### 构建与升级过程
 
@@ -45,7 +45,7 @@ $ sync
 $ reboot
 ```
 
-如果计算机无法启动新内核，你始终可以在 loader 菜单中选择 “Boot DragonFly using kernel.old”，从而加载旧内核而不是新内核。`sync` 并非必需，但通常是个好主意（这里戴上我的系统管理员帽子），只是为了确保在任何
+如果计算机无法启动新内核，你始终可以在 loader 菜单中选择“Boot DragonFly using kernel.old”，从而加载旧内核而不是新内核。`sync` 并非必需，但通常是个好主意（这里戴上我的系统管理员帽子），只是为了确保在任何
 
 > **译者注：** 原文该句在此处截断，译文保留截断状态。
 

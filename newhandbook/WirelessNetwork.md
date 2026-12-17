@@ -387,7 +387,7 @@ EAP 本身不带加密方法。相反，EAP 嵌入在加密隧道内。EAP 认�
 2.  identity 字段包含加密 TLS 隧道内 EAP 认证的身份字符串。
 3.  password 字段包含 EAP 认证的口令。
 4.  ca_cert 字段表示 CA 证书文件的路径名。该文件用于验证服务器证书。
-5.  该字段指定加密 TLS 隧道中使用的认证方法。本示例使用带 MD5-Challenge 的 EAP。“内部认证”阶段通常称为 “phase2”。
+5.  该字段指定加密 TLS 隧道中使用的认证方法。本示例使用带 MD5-Challenge 的 EAP。“内部认证”阶段通常称为“phase2”。
 
 接下来，把以下行加入 */etc/rc.conf*：
 
@@ -440,7 +440,7 @@ PEAP 与 EAP-TTLS 类似，它使用服务器端证书，在客户端与认证�
 2.  identity 字段包含加密 TLS 隧道内 EAP 认证的身份字符串。
 3.  password 字段包含 EAP 认证的口令。
 4.  ca_cert 字段表示 CA 证书文件的路径名。该文件用于验证服务器证书。
-5.  该字段包含认证第一阶段（TLS 隧道）的参数。根据所用认证服务器，指定认证的特定标签。大多数时候标签是 “client EAP encryption”，通过 peaplabel=0 设置。更多信息见 wpa_supplicant.conf(5)。
+5.  该字段包含认证第一阶段（TLS 隧道）的参数。根据所用认证服务器，指定认证的特定标签。大多数时候标签是“client EAP encryption”，通过 peaplabel=0 设置。更多信息见 wpa_supplicant.conf(5)。
 6.  该字段指定加密 TLS 隧道中使用的认证协议。对于 PEAP，为 auth=MSCHAPV2。
 
 把以下内容加入 */etc/rc.conf*：
@@ -744,4 +744,4 @@ rc.conf：
 
 最重要的结论是：在 rc.conf 中对 wlan0 接口进行任何 ifconfig 操作都会破坏事情。请在 hostapd 完成其工作*之后*使用 ifconfig 配置接口。
 
-在 rc.conf 中任何形式的 “ifconfig_wlan0=...” 搭配 `hostapd_enable="YES"`，如果你使用 Tenda 311u+ 并想要 wpa/wpa2，都会破坏事情。
+在 rc.conf 中任何形式的“ifconfig_wlan0=...”搭配 `hostapd_enable="YES"`，如果你使用 Tenda 311u+ 并想要 wpa/wpa2，都会破坏事情。

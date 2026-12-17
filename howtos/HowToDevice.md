@@ -30,7 +30,7 @@
 
 ### Synaptics 触摸板
 
-你可以在 Xorg 中使用 Synaptics 触摸板。你的 “Input Device” 段应包含这些行：
+你可以在 Xorg 中使用 Synaptics 触摸板。你的“Input Device”段应包含这些行：
 
         Option "Protocol"    "Auto"
         Option "Protocol"    "/dev/psm0"
@@ -70,7 +70,7 @@ estd 会根据当前 CPU 使用率自动设置处理器速度。要使用 estd�
 
 - 使用 ipw2200 必须已编译 if_iwi 模块。
 
-- 必须已编译 wpa_supplicant。它自 2006 年 6 月 25 日起包含在 DragonFlyBSD 中。如果使用更早的 DragonFlyBSD 版本，必须从 http://leaf.dragonflybsd.org/~sephe/wpa/ 下载必要文件（包括所有子目录），放到机器上的子目录中，进入 wpa_supp，执行 “make”，把 wpa_supplicant 文件复制到 /usr/bin/，并对其执行 “chown root:wheel”（make install 已损坏）。
+- 必须已编译 wpa_supplicant。它自 2006 年 6 月 25 日起包含在 DragonFlyBSD 中。如果使用更早的 DragonFlyBSD 版本，必须从 http://leaf.dragonflybsd.org/~sephe/wpa/ 下载必要文件（包括所有子目录），放到机器上的子目录中，进入 wpa_supp，执行“make”，把 wpa_supplicant 文件复制到 /usr/bin/，并对其执行“chown root:wheel”（make install 已损坏）。
 
 - 用 pkgsrc 软件包 sysutils/iwi-firmware 安装固件。
 
