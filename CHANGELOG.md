@@ -85,6 +85,12 @@
 - 复核中修复 3 处越界改动：`developer/GoogleSoCStudent.md` 多余空行（回退）、`howtos/swapcache.md` 警告改回规范提示块、`user/DragonFlyOnLaptops.md` 与 `developer/GEMdrmKMS.md` 回正偏离原意的措辞。
 - `handbook/Users.md` 按英文源恢复 `adduser`、`rmuser`、`chpass`、`passwd`、`pw` 示例块中的逐行空行，保持代码块输出原样。
 
+### CI 修复
+
+- 按 AutoCorrect `--lint` 报告修正 12 处 CJK 空格与标点：拉丁文密集行改用半角标点、中文引号紧贴引文、连字符两侧加空格。
+- 移除 `md-padding` 检查步骤：该工具会改写 URL 查询串（`?view=revision` → `?view = revision`）、缩进代码块内容（`bt=bugtracker` → `bt = bugtracker`），并给强调与链接强加空格，不适合作为硬门禁。
+- `md-padding.yml` 更名为 `cjk-check.yml`，保留 AutoCorrect 检查；同步更新 `AGENTS.md` 的 CI 表。
+
 ### 术语调整：谷歌编程之夏
 
 - 全仓库统一把 Google Summer of Code、GSoC 及裸 SoC/Summer of Code 译为“谷歌编程之夏”，页面正文、`SUMMARY.md`、`mu-lu.md` 与 `documentation/index.md` 一并更新。

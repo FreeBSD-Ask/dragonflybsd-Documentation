@@ -120,7 +120,7 @@
 | `mulu.yml` | `SUMMARY.md` 变更 | 复制 `SUMMARY.md` → `mu-lu.md` |
 | `markdown-lint2.yml` | push/PR | markdownlint 检查 |
 | `file-name-check.yml` | push/PR | 检查 `SUMMARY.md` 引用文件存在 |
-| `md-padding.yml` | push/PR | AutoCorrect 与 `md-padding` 检查 CJK 空格和 Markdown 格式 |
+| `cjk-check.yml` | push/PR | AutoCorrect 检查 CJK 空格与标点 |
 | 本地链接 | 手动 | `sync-dfly-docs check` 校验站内相对链接、图片与 SUMMARY 覆盖；不检查外部 URL |
 
 ## 维护
